@@ -1,0 +1,45 @@
+/* Architectural Light Steel design tokens for Eden Electric Gates */
+:root {
+  --color-bg: #ffffff;
+  --color-surface-low: #f3f5f8;
+  --color-surface-mid: #e8edf4;
+
+  --color-primary: #002465;
+  --color-primary-hover: #14377a;
+  --color-primary-tint: #eef3fc;
+  --color-primary-border: #c5d6f5;
+
+  --color-anthracite: #1e242b;
+  --color-anthracite-soft: #2a323c;
+  --color-on-anthracite: #f8fafc;
+  --color-on-anthracite-muted: #cbd5e1;
+
+  --color-whatsapp: #15803d;
+  --color-whatsapp-hover: #146c34;
+  --color-whatsapp-tint: #ecfdf3;
+
+  --color-ink: #0b1c30;
+  --color-ink-secondary: #3f4b5b;
+  --color-ink-muted: #526072;
+  --color-border: #cbd5e1;
+  --color-border-subtle: #e2e8f0;
+  --color-input-border: #64748b;
+  --color-error: #b91c1c;
+  --color-error-tint: #fef2f2;
+
+  --font-display: 'Heebo', 'Assistant', sans-serif;
+  --font-body: 'Assistant', 'Heebo', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 2px 6px rgba(11, 28, 48, 0.06);
+  --shadow-md: 0 10px 28px rgba(11, 28, 48, 0.09);
+  --shadow-lg: 0 18px 42px rgba(11, 28, 48, 0.14);
+
+  --container-max: 1240px;
+  --header-height: 76px;
+}

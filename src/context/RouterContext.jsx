@@ -1,0 +1,215 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { normalizeRoutePath } from '../config/site.js';
+import { resolveRoute } from '../seo/routeMeta.js';
+
+const RouterContext = createContext(null);
+
+function prefersInstantScroll() {
+  if (typeof document === 'undefined') return true;
+  if (document.documentElement.classList.contains('a11y-stop-motion')) return true;
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+export function RouterProvider({ initialPath = '/', children }) {
+  const [pathname, setPathname] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return normalizeRoutePath(window.location.pathname);
+    }
+    return normalizeRoutePath(initialPath);
+  });
+
+  const [pendingHash, setPendingHash] = useState(() => {
+    if (typeof window !== 'undefined' && window.location.hash) {
+      return window.location.hash.slice(1);
+    }
+    return '';
+  });
+
+  const [navNonce, setNavNonce] = useState(0);
+  const [contactDraft, setContactDraft] = useState(null);
+
+  const route = useMemo(() => resolveRoute(pathname), [pathname]);
+
+  const navigate = useCallback((to, options = {}) => {
+    if (typeof window === 'undefined') return;
+    const [rawPath, hashPart = ''] = to.split('#');
+    const targetPath = normalizeRoutePath(rawPath || '/');
+    const currentPath = normalizeRoutePath(window.location.pathname);
+    const fullUrl = hashPart ? `${targetPath}#${hashPart}` : targetPath;
+
+    if (targetPath !== currentPath) {
+      window.history.pushState({}, '', fullUrl);
+      setPathname(targetPath);
+    } else if (hashPart || window.location.hash) {
+      window.history.replaceState({}, '', fullUrl);
+    }
+
+    if (hashPart) {
+      setPendingHash(hashPart);
+      setNavNonce((n) => n + 1);
+    } else {
+      setPendingHash('');
+      if (!options.preserveScroll) {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersInstantScroll() ? 'auto' : 'smooth',
+        });
+      }
+    }
+  }, []);
+
+  const clearContactDraft = useCallback(() => {
+    setContactDraft(null);
+  }, []);
+
+  const transferToContactForm = useCallback(
+    (draft) => {
+      setContactDraft({
+        ...draft,
+        nonce: Date.now(),
+      });
+      if (typeof window !== 'undefined') {
+        const contactEl = document.getElementById('contact');
+        if (contactEl) {
+          contactEl.scrollIntoView({
+            behavior: prefersInstantScroll() ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        } else {
+          navigate('/#contact');
+        }
+      }
+    },
+    [navigate]
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onPopState = () => {
+      const nextPath = normalizeRoutePath(window.location.pathname);
+      const nextHash = window.location.hash ? window.location.hash.slice(1) : '';
+      setPathname(nextPath);
+      setPendingHash(nextHash);
+      setNavNonce((n) => n + 1);
+      if (!nextHash) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !pendingHash) return undefined;
+    const frameId = window.requestAnimationFrame(() => {
+      const el = document.getElementById(pendingHash);
+      if (el) {
+        el.scrollIntoView({
+          behavior: prefersInstantScroll() ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      }
+      setPendingHash('');
+    });
+    return () => window.cancelAnimationFrame(frameId);
+  }, [pathname, pendingHash, navNonce]);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.title = route.title;
+
+    const setMeta = (selector, attrName, attrVal, content) => {
+      let el = document.querySelector(selector);
+      if (!content) {
+        if (el) el.remove();
+        return;
+      }
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attrName, attrVal);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    setMeta('meta[name="description"]', 'name', 'description', route.description);
+    setMeta('meta[name="robots"]', 'name', 'robots', route.robots);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', route.title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', route.description);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', route.canonical);
+    setMeta('meta[property="og:image"]', 'property', 'og:image', route.ogImage);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', route.title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', route.description);
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', route.ogImage);
+
+    let canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (route.canonical) {
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', route.canonical);
+    } else if (canonicalEl) {
+      canonicalEl.remove();
+    }
+
+    document.querySelectorAll('script[type="application/ld+json"]').forEach((node) => node.remove());
+    (route.schemas || []).forEach((schema) => {
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
+    });
+  }, [route]);
+
+  const value = useMemo(
+    () => ({
+      pathname,
+      route,
+      navigate,
+      contactDraft,
+      clearContactDraft,
+      transferToContactForm,
+    }),
+    [pathname, route, navigate, contactDraft, clearContactDraft, transferToContactForm]
+  );
+
+  return <RouterContext.Provider value={value}>{children}</RouterContext.Provider>;
+}
+
+export function useRouter() {
+  const ctx = useContext(RouterContext);
+  if (!ctx) throw new Error('useRouter must be used within RouterProvider');
+  return ctx;
+}
+
+export function RouteLink({ to, onClick, className, children, ...rest }) {
+  const { navigate } = useRouter();
+
+  const handleClick = (event) => {
+    if (
+      event.defaultPrevented ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    ) {
+      return;
+    }
+    if (onClick) onClick(event);
+    event.preventDefault();
+    navigate(to);
+  };
+
+  return (
+    <a href={to} onClick={handleClick} className={className} {...rest}>
+      {children}
+    </a>
+  );
+}

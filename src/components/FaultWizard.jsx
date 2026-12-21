@@ -1,0 +1,338 @@
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowLeft, ChevronLeft, FileText, MessageCircle } from 'lucide-react';
+import { buildWhatsAppUrl } from '../config/site.js';
+import { useRouter } from '../context/RouterContext.jsx';
+import { trackEvent, trackWhatsAppClick } from '../utils/analytics.js';
+
+const GATE_TYPES = [
+  {
+    id: 'garage-door',
+    label: 'דלת חניה מתרוממת / דלת מוסך',
+    sub: 'פנלים מבודדים, קפיצים, כבלים ומנוע תקרה',
+  },
+  {
+    id: 'electric-gate',
+    label: 'שער חשמלי (הזזה, כנף או קונזולי)',
+    sub: 'שער כניסה לבית פרטי, חניון או מפעל',
+  },
+  {
+    id: 'motor-control',
+    label: 'מנוע, לוח פיקוד, עיניות, שלט או פתיחה סלולרית',
+    sub: 'אבחון חשמלי, שדרוג מנוע או שכפול שלטים',
+  },
+  {
+    id: 'barrier-shutter',
+    label: 'מחסום זרוע, תריס גלילה חשמלי או תריס אש',
+    sub: 'לבנייני מגורים, חניונים, חנויות ומחסנים',
+  },
+];
+
+const FAULT_OPTIONS = [
+  {
+    id: 'stuck-urgent',
+    label: 'תקלה דחופה: השער או הדלת תקועים',
+    sub: 'לא נפתח, לא נסגר או חוסם רכב',
+  },
+  {
+    id: 'spring-track',
+    label: 'קפיץ שבור, כבל קרוע, מסילה או רעש חריג',
+    sub: 'תקלה מכנית הדורשת איזון או החלפת חלק',
+  },
+  {
+    id: 'motor-remote',
+    label: 'המנוע מזמזם, עיניות בטיחות או שלט לא מגיב',
+    sub: 'תקלת פיקוד, בקרה או קליטת שלטים',
+  },
+  {
+    id: 'new-install',
+    label: 'התקנה חדשה או שדרוג דלת / שער / מנוע',
+    sub: 'מדידה, התאמה אישית והצעת מחיר מסודרת',
+  },
+];
+
+export function isValidIsraeliPhone(raw) {
+  const digits = raw.replace(/\D/g, '');
+  const local = digits.startsWith('972')
+    ? digits.slice(3).replace(/^0/, '')
+    : digits.startsWith('0')
+      ? digits.slice(1)
+      : '';
+  return /^(?:[23489]\d{7}|[57]\d{8})$/.test(local);
+}
+
+export function FaultWizard() {
+  const { transferToContactForm } = useRouter();
+  const [step, setStep] = useState(1);
+  const [gateType, setGateType] = useState('');
+  const [faultType, setFaultType] = useState('');
+  const [customerName, setCustomerName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [city, setCity] = useState('');
+  const [error, setError] = useState('');
+  const [readyWaUrl, setReadyWaUrl] = useState('');
+
+  const handleSelectGate = (label) => {
+    setGateType(label);
+    setError('');
+    setReadyWaUrl('');
+    setStep(2);
+    trackEvent('wizard_step_1', { gate_type: label });
+  };
+
+  const handleSelectFault = (label) => {
+    setFaultType(label);
+    setError('');
+    setReadyWaUrl('');
+    setStep(3);
+    trackEvent('wizard_step_2', { gate_type: gateType, fault_type: label });
+  };
+
+  const buildStructuredMessage = () => {
+    const lines = [
+      'שלום עדן, פנייה מאשף האבחון באתר:',
+      `סוג מערכת: ${gateType}`,
+      `מהות הפנייה: ${faultType}`,
+      `שם: ${customerName.trim()}`,
+      `טלפון: ${phone.trim()}`,
+    ];
+    if (city.trim()) {
+      lines.push(`עיר / יישוב: ${city.trim()}`);
+    }
+    return lines.join('\n');
+  };
+
+  const validateStep3 = () => {
+    if (customerName.trim().length < 2) {
+      setError('אנא הזינו שם מלא (לפחות 2 תווים).');
+      setReadyWaUrl('');
+      return false;
+    }
+    if (!isValidIsraeliPhone(phone)) {
+      setError('אנא הזינו מספר טלפון ישראלי תקין (10 ספרות לנייד או 9 ספרות לנייח).');
+      setReadyWaUrl('');
+      return false;
+    }
+    setError('');
+    return true;
+  };
+
+  const handleSendWhatsApp = (event) => {
+    event.preventDefault();
+    if (!validateStep3()) return;
+    const waUrl = buildWhatsAppUrl(buildStructuredMessage());
+    setReadyWaUrl(waUrl);
+    trackEvent('wizard_complete', { method: 'whatsapp', gate_type: gateType });
+    trackWhatsAppClick('hero_wizard', gateType);
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleTransferToForm = () => {
+    if (!validateStep3()) return;
+    trackEvent('wizard_complete', { method: 'contact_form_transfer', gate_type: gateType });
+    transferToContactForm({
+      name: customerName.trim(),
+      phone: phone.trim(),
+      city: city.trim(),
+      service: gateType,
+      message: `סוג מערכת: ${gateType}\nמהות הפנייה: ${faultType}`,
+    });
+  };
+
+  const handleReset = () => {
+    setStep(1);
+    setGateType('');
+    setFaultType('');
+    setError('');
+    setReadyWaUrl('');
+  };
+
+  return (
+    <section className="wizard-panel" aria-labelledby="wizard-heading">
+      <div className="wizard-header">
+        <h2 id="wizard-heading">אבחון תקלה או הצעת מחיר ב-3 צעדים</h2>
+        <span className="wizard-step-pill tabular-nums">שלב {step} מתוך 3</span>
+      </div>
+
+      <div className="wizard-progress" aria-hidden="true">
+        <span className={`wizard-progress-bar${step >= 1 ? ' done' : ''}`} />
+        <span className={`wizard-progress-bar${step >= 2 ? ' done' : ''}`} />
+        <span className={`wizard-progress-bar${step >= 3 ? ' done' : ''}`} />
+      </div>
+
+      <AnimatePresence mode="wait" initial={false}>
+        {step === 1 && (
+          <motion.div
+            key="step-1"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+          >
+            <p className="wizard-question">1. באיזה שער או דלת מדובר?</p>
+            <div className="wizard-options">
+              {GATE_TYPES.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`wizard-option-btn${gateType === opt.label ? ' selected' : ''}`}
+                  onClick={() => handleSelectGate(opt.label)}
+                >
+                  <span>
+                    {opt.label}
+                    <span className="wizard-option-sub">{opt.sub}</span>
+                  </span>
+                  <ChevronLeft size={18} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+
+        {step === 2 && (
+          <motion.div
+            key="step-2"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+          >
+            <p className="wizard-question">2. מה התקלה או השירות הדרוש?</p>
+            <div className="wizard-options">
+              {FAULT_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`wizard-option-btn${faultType === opt.label ? ' selected' : ''}`}
+                  onClick={() => handleSelectFault(opt.label)}
+                >
+                  <span>
+                    {opt.label}
+                    <span className="wizard-option-sub">{opt.sub}</span>
+                  </span>
+                  <ChevronLeft size={18} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+            <div className="wizard-footer-row">
+              <button type="button" className="link-btn" onClick={() => setStep(1)}>
+                חזרה לשלב 1
+              </button>
+              <span>נבחר: {gateType}</span>
+            </div>
+          </motion.div>
+        )}
+
+        {step === 3 && (
+          <motion.form
+            key="step-3"
+            onSubmit={handleSendWhatsApp}
+            noValidate
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+          >
+            <p className="wizard-question">3. השאירו פרטים ונעביר הודעה מוכנה לעדן</p>
+
+            <div className="wizard-summary-box">
+              <div>
+                <strong>מערכת:</strong> {gateType}
+              </div>
+              <div>
+                <strong>פנייה:</strong> {faultType}
+              </div>
+            </div>
+
+            {error && (
+              <div className="field-error" role="alert">
+                {error}
+              </div>
+            )}
+
+            {readyWaUrl && (
+              <div className="form-status-success" role="status">
+                ההודעה מוכנה. אם וואטסאפ לא נפתח אוטומטית,{' '}
+                <a href={readyWaUrl} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 800 }}>
+                  לחצו כאן לפתיחה ישירה בוואטסאפ
+                </a>
+                .
+              </div>
+            )}
+
+            <div className="wizard-field">
+              <label htmlFor="wizard-name">שם מלא</label>
+              <input
+                id="wizard-name"
+                type="text"
+                className="field-input"
+                placeholder="לדוגמה: ישראל ישראלי"
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="wizard-field">
+              <label htmlFor="wizard-phone">טלפון נייד (ישראלי)</label>
+              <input
+                id="wizard-phone"
+                type="tel"
+                inputMode="tel"
+                dir="ltr"
+                className="field-input"
+                placeholder="050-000-0000"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="wizard-field">
+              <label htmlFor="wizard-city">עיר / יישוב (אופציונלי)</label>
+              <input
+                id="wizard-city"
+                type="text"
+                className="field-input"
+                placeholder="לדוגמה: מודיעין, רחובות, תל אביב..."
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+              />
+            </div>
+
+            <div className="wizard-actions">
+              <button type="submit" className="btn btn-whatsapp">
+                <MessageCircle size={18} aria-hidden="true" />
+                <span>שליחה מהירה לוואטסאפ של עדן</span>
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={handleTransferToForm}
+              >
+                <FileText size={17} aria-hidden="true" />
+                <span>העברה לטופס יצירת הקשר המלא</span>
+              </button>
+            </div>
+
+            <div className="wizard-footer-row">
+              <button type="button" className="link-btn" onClick={() => setStep(2)}>
+                חזרה לשלב 2
+              </button>
+              <button type="button" className="link-btn" onClick={handleReset}>
+                התחלה מחדש
+              </button>
+            </div>
+          </motion.form>
+        )}
+      </AnimatePresence>
+
+      {step === 1 && (
+        <div className="wizard-footer-row">
+          <span>ניתן לצרף תמונה או סרטון קצר מיד לאחר השליחה</span>
+          <ArrowLeft size={15} aria-hidden="true" />
+        </div>
+      )}
+    </section>
+  );
+}

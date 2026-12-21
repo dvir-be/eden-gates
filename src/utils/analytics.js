@@ -1,0 +1,46 @@
+export function trackEvent(eventName, params = {}) {
+  if (typeof window === 'undefined') return;
+
+  const payload = {
+    event: eventName,
+    page_path: window.location.pathname,
+    timestamp: new Date().toISOString(),
+    ...params,
+  };
+
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push(payload);
+  }
+
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', eventName, params);
+  }
+
+  try {
+    window.dispatchEvent(new CustomEvent('eden_gates_analytics', { detail: payload }));
+  } catch {
+    // Ignore CustomEvent issues in restricted environments
+  }
+}
+
+export function trackPhoneClick(source) {
+  trackEvent('tel_click', {
+    contact_method: 'phone',
+    source,
+  });
+}
+
+export function trackWhatsAppClick(source, context = '') {
+  trackEvent('whatsapp_click', {
+    contact_method: 'whatsapp',
+    source,
+    context,
+  });
+}
+
+export function trackFormSubmit(source, method = 'whatsapp') {
+  trackEvent('contact_form_submit', {
+    source,
+    delivery_method: method,
+  });
+}
