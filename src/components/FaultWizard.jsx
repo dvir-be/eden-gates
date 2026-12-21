@@ -148,10 +148,10 @@ export function FaultWizard() {
   };
 
   return (
-    <section className="wizard-panel" aria-labelledby="wizard-heading">
+    <div className="wizard-panel" aria-labelledby="wizard-panel-heading">
       <div className="wizard-header">
-        <h2 id="wizard-heading">אבחון תקלה או הצעת מחיר ב-3 צעדים</h2>
-        <span className="wizard-step-pill tabular-nums">שלב {step} מתוך 3</span>
+        <h3 id="wizard-panel-heading">בחירת מערכת ופרטי תקלה</h3>
+        <span className="wizard-step-pill tabular-nums">צעד {step} מתוך 3</span>
       </div>
 
       <div className="wizard-progress" aria-hidden="true">
@@ -333,6 +333,6 @@ export function FaultWizard() {
           <ArrowLeft size={15} aria-hidden="true" />
         </div>
       )}
-    </section>
+    </div>
   );
 }

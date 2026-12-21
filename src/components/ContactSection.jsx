@@ -158,7 +158,7 @@ export function ContactSection({ defaultService = '' }) {
   };
 
   return (
-    <section id="contact" className="section section-low" aria-labelledby="contact-heading">
+    <section id="contact" className="section section-concrete" aria-labelledby="contact-heading">
       <div className="container contact-grid">
         <div className="contact-form-box">
           <h2 id="contact-heading">צרו קשר עם עדן בניטה</h2>
@@ -265,25 +265,25 @@ export function ContactSection({ defaultService = '' }) {
               />
             </div>
 
-            <div className="hero-cta-row">
-              <button type="submit" className="btn btn-whatsapp" disabled={isSending}>
+            <div className="hero-cta-row" style={{ justifyContent: 'flex-start' }}>
+              <button type="submit" className="btn btn-primary" disabled={isSending}>
                 {SITE.formSubmitEmail ? (
-                  <Send size={17} aria-hidden="true" />
+                  <Send size={17} strokeWidth={1.6} aria-hidden="true" />
                 ) : (
-                  <MessageCircle size={17} aria-hidden="true" />
+                  <MessageCircle size={17} strokeWidth={1.6} aria-hidden="true" />
                 )}
                 <span>
                   {isSending
                     ? 'שולח פנייה...'
                     : SITE.formSubmitEmail
                       ? 'שליחת פנייה'
-                      : 'שליחת פנייה מסודרת בוואטסאפ'}
+                      : 'שליחה מסודרת לוואטסאפ'}
                 </span>
               </button>
 
               <button
                 type="button"
-                className="btn btn-ghost"
+                className="btn btn-outline"
                 onClick={handleCopySummary}
               >
                 {copied ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
@@ -295,10 +295,10 @@ export function ContactSection({ defaultService = '' }) {
 
         <div className="location-box">
           <div className="location-details-panel">
-            <h3>בסיס השירות ופרטי הגעה</h3>
+            <h3>{SITE.ownerName} | {SITE.brandName}</h3>
 
             <div className="location-row">
-              <MapPin size={19} aria-hidden="true" />
+              <MapPin size={18} strokeWidth={1.6} aria-hidden="true" />
               <div>
                 <strong>{SITE.location.fullAddressHebrew}</strong>
                 <div>{SITE.serviceAreaHeadline}</div>
@@ -306,7 +306,7 @@ export function ContactSection({ defaultService = '' }) {
             </div>
 
             <div className="location-row">
-              <Phone size={19} aria-hidden="true" />
+              <Phone size={18} strokeWidth={1.6} aria-hidden="true" />
               <div>
                 <strong>טלפון ווואטסאפ ישיר:</strong>{' '}
                 <a
@@ -321,7 +321,7 @@ export function ContactSection({ defaultService = '' }) {
             </div>
 
             <div className="location-row">
-              <Clock size={19} aria-hidden="true" />
+              <Clock size={18} strokeWidth={1.6} aria-hidden="true" />
               <div className="tabular-nums">
                 <div>
                   <strong>{SITE.hours.weekdaysLabel}:</strong> {SITE.hours.weekdaysTime}
@@ -334,29 +334,6 @@ export function ContactSection({ defaultService = '' }) {
                 </div>
               </div>
             </div>
-
-            <div className="map-actions-row">
-              <a
-                href={SITE.location.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
-                onClick={() => trackEvent('maps_click', { source: 'contact_card' })}
-              >
-                <MapPin size={17} aria-hidden="true" />
-                <span>פתיחה ב-Google Maps</span>
-              </a>
-              <a
-                href={SITE.location.wazeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline"
-                onClick={() => trackEvent('waze_click', { source: 'contact_card' })}
-              >
-                <Navigation size={17} aria-hidden="true" />
-                <span>ניווט ב-Waze</span>
-              </a>
-            </div>
           </div>
 
           <div className="map-embed-wrap">
@@ -367,6 +344,29 @@ export function ContactSection({ defaultService = '' }) {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
+          </div>
+
+          <div className="map-actions-row">
+            <a
+              href={SITE.location.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+              onClick={() => trackEvent('maps_click', { source: 'contact_card' })}
+            >
+              <MapPin size={16} strokeWidth={1.6} aria-hidden="true" />
+              <span>ניווט ב-Google Maps</span>
+            </a>
+            <a
+              href={SITE.location.wazeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+              onClick={() => trackEvent('waze_click', { source: 'contact_card' })}
+            >
+              <Navigation size={16} strokeWidth={1.6} aria-hidden="true" />
+              <span>ניווט ב-Waze</span>
+            </a>
           </div>
         </div>
       </div>

@@ -15,7 +15,7 @@ export function AreaPage({ area }) {
 
   return (
     <>
-      <section className="inner-hero">
+      <section className="inner-hero-dark">
         <div className="container">
           <nav className="breadcrumbs" aria-label="פירורי לחם">
             <RouteLink to="/">דף הבית</RouteLink>
@@ -31,19 +31,19 @@ export function AreaPage({ area }) {
 
               <div className="direct-answer-box">
                 <div className="direct-answer-label">
-                  <Info size={16} aria-hidden="true" />
+                  <Info size={16} strokeWidth={1.6} aria-hidden="true" />
                   <span>שירות מקומי {area.inLabel}</span>
                 </div>
                 <p>{area.directAnswer}</p>
               </div>
 
-              <div className="hero-cta-row">
+              <div className="hero-cta-row" style={{ justifyContent: 'flex-start' }}>
                 <a
                   href={SITE.phoneHref}
-                  className="btn btn-primary"
+                  className="btn btn-stone"
                   onClick={() => trackPhoneClick(`area_hero_${area.slug}`)}
                 >
-                  <Phone size={18} aria-hidden="true" />
+                  <Phone size={17} strokeWidth={1.6} aria-hidden="true" />
                   <span>
                     חייגו עכשיו <span className="phone-ltr">{SITE.phoneDisplay}</span>
                   </span>
@@ -52,10 +52,10 @@ export function AreaPage({ area }) {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-whatsapp"
+                  className="btn btn-outline-light"
                   onClick={() => trackWhatsAppClick(`area_hero_${area.slug}`, area.name)}
                 >
-                  <MessageCircle size={18} aria-hidden="true" />
+                  <MessageCircle size={17} strokeWidth={1.6} aria-hidden="true" />
                   <span>שליחת הודעה בוואטסאפ</span>
                 </a>
               </div>
@@ -73,17 +73,17 @@ export function AreaPage({ area }) {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section-stone">
         <div className="container">
           <div className="section-head">
             <h2>יישובים וערים מרכזיות {area.inLabel}</h2>
             <p>{area.localContext}</p>
           </div>
 
-          <div className="city-tags-wrap" style={{ marginBottom: 44 }}>
+          <div className="city-tags-wrap" style={{ marginBottom: 48 }}>
             {area.cities.map((city) => (
               <span key={city} className="city-tag">
-                <MapPin size={14} style={{ color: 'var(--color-primary)' }} aria-hidden="true" />
+                <MapPin size={14} strokeWidth={1.6} style={{ color: 'var(--c-accent)' }} aria-hidden="true" />
                 <span>{city}</span>
               </span>
             ))}
@@ -98,9 +98,9 @@ export function AreaPage({ area }) {
               <RouteLink key={service.slug} to={service.path} className="area-link-card">
                 <h3>{service.shortTitle}</h3>
                 <p className="area-cities-preview">{service.summary}</p>
-                <span className="service-card-cta">
+                <span className="editorial-link" style={{ marginTop: 'auto' }}>
                   <span>לפירוט השירות</span>
-                  <ArrowLeft size={15} aria-hidden="true" />
+                  <ArrowLeft size={15} strokeWidth={1.6} aria-hidden="true" />
                 </span>
               </RouteLink>
             ))}
@@ -108,16 +108,16 @@ export function AreaPage({ area }) {
         </div>
       </section>
 
-      <section className="section section-low">
-        <div className="container">
-          <div className="section-head">
+      <section className="section section-concrete">
+        <div className="container faq-split">
+          <div className="section-head" style={{ marginBottom: 0 }}>
             <h2>שאלות נפוצות {area.inLabel}</h2>
           </div>
           <FaqAccordion items={area.faqs} />
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section-stone">
         <div className="container">
           <div className="section-head">
             <h2>אזורי שירות נוספים בפריסה הארצית</h2>

@@ -10,7 +10,7 @@ export function GuidesPage() {
 
   return (
     <>
-      <section className="inner-hero">
+      <section className="inner-hero-dark">
         <div className="container">
           <nav className="breadcrumbs" aria-label="פירורי לחם">
             <RouteLink to="/">דף הבית</RouteLink>
@@ -19,13 +19,13 @@ export function GuidesPage() {
           </nav>
 
           <h1 style={{ marginBottom: 14 }}>מדריכים מקצועיים לתיקון ותחזוקת שערים ודלתות מוסך</h1>
-          <p style={{ color: 'var(--color-ink-secondary)', maxWidth: '68ch', fontSize: '1.1rem' }}>
+          <p style={{ color: 'var(--color-on-dark-muted)', maxWidth: '60ch', fontSize: '1.08rem' }}>
             תשובות מקצועיות וישירות לשאלות הנפוצות ביותר של בעלי בתים פרטיים, ועדי בתים ועסקים על קפיצים, מנועים, עיניות בטיחות ותחזוקה נכונה.
           </p>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section-stone">
         <div className="container">
           <div className="guides-list">
             {GUIDES.map((guide) => (
@@ -33,9 +33,9 @@ export function GuidesPage() {
                 <span className="guide-category">{guide.category}</span>
                 <h2>{guide.title}</h2>
 
-                <div className="direct-answer-box">
+                <div className="direct-answer-box-light">
                   <div className="direct-answer-label">
-                    <Info size={16} aria-hidden="true" />
+                    <Info size={16} strokeWidth={1.6} aria-hidden="true" />
                     <span>תשובה קצרה</span>
                   </div>
                   <p>{guide.directAnswer}</p>
@@ -47,19 +47,19 @@ export function GuidesPage() {
                   ))}
                 </ul>
 
-                <div className="hero-cta-row">
+                <div className="hero-cta-row" style={{ justifyContent: 'flex-start' }}>
                   <RouteLink to={guide.relatedServicePath} className="btn btn-outline">
                     <span>לעמוד השירות המלא</span>
-                    <ArrowLeft size={16} aria-hidden="true" />
+                    <ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" />
                   </RouteLink>
                   <a
                     href={waHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-whatsapp"
+                    className="btn btn-primary"
                     onClick={() => trackWhatsAppClick('guides_page', guide.slug)}
                   >
-                    <MessageCircle size={17} aria-hidden="true" />
+                    <MessageCircle size={16} strokeWidth={1.6} aria-hidden="true" />
                     <span>שלחו לנו תמונה להתייעצות</span>
                   </a>
                   <a
@@ -67,7 +67,7 @@ export function GuidesPage() {
                     className="btn btn-ghost"
                     onClick={() => trackPhoneClick('guides_page')}
                   >
-                    <Phone size={16} aria-hidden="true" />
+                    <Phone size={16} strokeWidth={1.6} aria-hidden="true" />
                     <span className="phone-ltr">{SITE.phoneDisplay}</span>
                   </a>
                 </div>

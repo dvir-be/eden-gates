@@ -10,11 +10,11 @@ import { ServicePage } from './pages/ServicePage.jsx';
 import { AreaPage } from './pages/AreaPage.jsx';
 import { GuidesPage } from './pages/GuidesPage.jsx';
 
-function PageView() {
+function PageView({ stopMotion }) {
   const { route } = useRouter();
 
   if (route.type === 'home') {
-    return <HomePage />;
+    return <HomePage stopMotion={stopMotion} />;
   }
   if (route.type === 'service') {
     return <ServicePage key={route.service.slug} service={route.service} />;
@@ -27,15 +27,15 @@ function PageView() {
   }
 
   return (
-    <section className="section">
+    <section className="inner-hero-dark">
       <div className="container" style={{ maxWidth: 680 }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: 14 }}>
+        <h1 style={{ fontSize: '2.2rem', fontWeight: 600, marginBottom: 14 }}>
           העמוד שחיפשתם לא נמצא
         </h1>
-        <p style={{ color: 'var(--color-ink-secondary)', marginBottom: 24 }}>
+        <p style={{ color: 'var(--color-on-dark-muted)', marginBottom: 24 }}>
           ייתכן שהקישור השתנה. תוכלו לחזור לדף הבית או לפנות ישירות לעדן שערים חשמליים.
         </p>
-        <RouteLink to="/" className="btn btn-primary">
+        <RouteLink to="/" className="btn btn-stone">
           חזרה לדף הבית
         </RouteLink>
       </div>
@@ -49,13 +49,16 @@ export function App({ initialPath = '/' }) {
   return (
     <MotionConfig reducedMotion={stopMotion ? 'always' : 'user'}>
       <RouterProvider initialPath={initialPath}>
+        <div className="noise-overlay" aria-hidden="true" />
         <a href="#main-content" className="skip-link">
           דילוג לתוכן המרכזי
         </a>
         <Header />
-        <main id="main-content" tabIndex={-1}>
-          <PageView />
-        </main>
+        <div className="page-curtain">
+          <main id="main-content" tabIndex={-1}>
+            <PageView stopMotion={stopMotion} />
+          </main>
+        </div>
         <Footer />
         <MobileStickyBar />
         <AccessibilityWidget onStopMotionChange={setStopMotion} />

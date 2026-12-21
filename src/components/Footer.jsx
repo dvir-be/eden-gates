@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { SITE } from '../config/site.js';
+import { ArrowLeft } from 'lucide-react';
+import { SITE, buildWhatsAppUrl } from '../config/site.js';
 import { SERVICES } from '../data/services.js';
 import { AREAS } from '../data/areas.js';
 import { RouteLink } from '../context/RouterContext.jsx';
@@ -22,13 +23,45 @@ export function Footer() {
     { key: 'tiktok', label: 'טיקטוק', url: SITE.socialLinks.tiktok },
   ].filter((item) => item.url && item.url.trim().startsWith('http'));
 
+  const waHref = buildWhatsAppUrl('שלום עדן, אשמח לייעוץ או הצעת מחיר לשער חשמלי / דלת מוסך.');
+
   return (
-    <footer className="site-footer">
+    <footer className="footer-reveal">
       <div className="container">
+        <div className="footer-hero-block">
+          <p className="footer-owner-line">
+            {SITE.ownerName} | עסק שומר שבת | פריסה ארצית
+          </p>
+          <h2 className="footer-brand-title">{SITE.brandName}</h2>
+          <a
+            href={SITE.phoneHref}
+            className="footer-mega-phone phone-ltr"
+            onClick={() => trackPhoneClick('footer_mega')}
+          >
+            {SITE.phoneDisplay}
+          </a>
+          <div className="footer-hero-actions">
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-link"
+              onClick={() => trackWhatsAppClick('footer_mega', 'general')}
+            >
+              <span>דברו איתנו בוואטסאפ</span>
+              <ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" />
+            </a>
+            <RouteLink to="/#contact" className="editorial-link">
+              <span>השאירו פרטים ונחזור אליכם</span>
+              <ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" />
+            </RouteLink>
+          </div>
+        </div>
+
         <div className="footer-grid">
           <div className="footer-col">
-            <RouteLink to="/" aria-label={SITE.brandName}>
-              <BrandLogo inverted />
+            <RouteLink to="/" className="brand-link" aria-label={SITE.brandName}>
+              <BrandLogo />
             </RouteLink>
             <p className="footer-desc">
               תיקון, שדרוג והתקנה של דלתות חניה מתרוממות, שערים חשמליים, מנועים, מחסומי זרוע ותריסי גלילה בפריסה ארצית מהבסיס במודיעין-מכבים-רעות.
@@ -61,28 +94,8 @@ export function Footer() {
           </div>
 
           <div className="footer-col">
-            <h2>פרטי התקשרות</h2>
+            <h2>בסיס השירות והגעה</h2>
             <ul className="footer-links">
-              <li>{SITE.ownerName}</li>
-              <li>
-                <a
-                  href={SITE.phoneHref}
-                  className="phone-ltr"
-                  onClick={() => trackPhoneClick('footer')}
-                >
-                  {SITE.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE.whatsappBaseUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick('footer', 'general')}
-                >
-                  פנייה ישירה בוואטסאפ
-                </a>
-              </li>
               <li>{SITE.location.fullAddressHebrew}</li>
               <li className="tabular-nums">{SITE.hours.summaryHebrew}</li>
               <li>
@@ -120,7 +133,9 @@ export function Footer() {
           <span>
             © {year} {SITE.brandName} ({SITE.ownerName}). כל הזכויות שמורות.
           </span>
-          <span>עסק שומר שבת | שירות בפריסה ארצית</span>
+          <span>
+            נגישות: ניווט מלא במקלדת, הגדלת טקסט וניגודיות גבוהה דרך כפתור הנגישות.
+          </span>
         </div>
       </div>
     </footer>

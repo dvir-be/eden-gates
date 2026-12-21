@@ -51,6 +51,7 @@ export function Header() {
       <div className="container header-inner">
         <RouteLink
           to="/"
+          className="brand-link"
           aria-label={`${SITE.brandName} - מעבר לדף הבית`}
           onClick={() => setMenuOpen(false)}
         >
@@ -76,20 +77,19 @@ export function Header() {
         <div className="header-actions">
           <a
             href={SITE.phoneHref}
-            className="btn btn-primary"
+            className="header-phone-btn"
             onClick={() => trackPhoneClick('header')}
           >
-            <Phone size={17} aria-hidden="true" />
+            <Phone size={15} strokeWidth={1.6} aria-hidden="true" />
             <span className="phone-ltr">{SITE.phoneDisplay}</span>
           </a>
           <a
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-whatsapp"
+            className="header-wa-link"
             onClick={() => trackWhatsAppClick('header', 'general')}
           >
-            <MessageCircle size={17} aria-hidden="true" />
             <span>וואטסאפ</span>
           </a>
           <button
@@ -101,7 +101,11 @@ export function Header() {
             aria-controls="mobile-nav-drawer"
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+            {menuOpen ? (
+              <X size={21} strokeWidth={1.6} aria-hidden="true" />
+            ) : (
+              <Menu size={21} strokeWidth={1.6} aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -152,10 +156,10 @@ export function Header() {
           <div className="mobile-nav-ctas">
             <a
               href={SITE.phoneHref}
-              className="btn btn-primary"
+              className="btn btn-stone"
               onClick={() => trackPhoneClick('mobile_drawer')}
             >
-              <Phone size={17} aria-hidden="true" />
+              <Phone size={16} strokeWidth={1.6} aria-hidden="true" />
               <span className="phone-ltr">{SITE.phoneDisplay}</span>
             </a>
             <a
@@ -165,7 +169,7 @@ export function Header() {
               className="btn btn-whatsapp"
               onClick={() => trackWhatsAppClick('mobile_drawer', 'general')}
             >
-              <MessageCircle size={17} aria-hidden="true" />
+              <MessageCircle size={16} strokeWidth={1.6} aria-hidden="true" />
               <span>וואטסאפ</span>
             </a>
           </div>
