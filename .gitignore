@@ -1,0 +1,9 @@
+node_modules/
+build/
+dist/
+.vercel/
+.DS_Store
+*.log
+worktrees/
+.env
+.env.*
