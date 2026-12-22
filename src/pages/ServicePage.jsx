@@ -31,7 +31,7 @@ export function ServicePage({ service }) {
               <div className="direct-answer-box">
                 <div className="direct-answer-label">
                   <Info size={16} strokeWidth={1.6} aria-hidden="true" />
-                  <span>תשובה מהירה על השירות</span>
+                  <span>בקצרה על השירות</span>
                 </div>
                 <p>{service.directAnswer}</p>
               </div>
@@ -112,7 +112,7 @@ export function ServicePage({ service }) {
 
             <div>
               <h2 style={{ fontSize: '1.7rem', fontWeight: 600, marginBottom: 16 }}>
-                צעדי בדיקה ראשוניים ובטיחות לפני הגעת טכנאי
+                מה כדאי לבדוק לבד לפני שמזמינים טכנאי
               </h2>
               <ol className="troubleshoot-list">
                 {service.troubleshootingSteps.map((step, index) => (
@@ -148,7 +148,7 @@ export function ServicePage({ service }) {
           <div className="section-head">
             <h2 id="related-services-heading">שירותים נוספים ואזורי פעילות</h2>
             <p>
-              אנו זמינים בפריסה ארצית מהבסיס במודיעין-מכבים-רעות לכל שירותי השערים והדלתות.
+              אנו זמינים בפריסה ארצית ממודיעין-מכבים-רעות לכל שירותי השערים ודלתות המוסך.
             </p>
           </div>
 
@@ -178,7 +178,7 @@ export function ServicePage({ service }) {
       <section className="bottom-cta-band">
         <div className="container bottom-cta-inner">
           <div>
-            <h2>זקוקים לעזרה או הצעת מחיר עבור {service.shortTitle}?</h2>
+            <h2>זקוקים לעזרה או הצעת מחיר בנושא {service.shortTitle}?</h2>
             <p>
               דברו ישירות עם {SITE.ownerName} בטלפון או שלחו תמונה קצרה בוואטסאפ. <HoursSummary />.
             </p>

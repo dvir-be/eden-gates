@@ -99,6 +99,7 @@ export function App({ initialPath = '/' }) {
             setMenuOpen={setMenuOpen}
             a11yOpen={a11yOpen}
             onOpenA11y={handleOpenA11y}
+            stopMotion={stopMotion}
           />
         </div>
         <div ref={curtainRef} className="page-curtain">

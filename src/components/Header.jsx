@@ -4,6 +4,7 @@ import { SITE, buildWhatsAppUrl } from '../config/site.js';
 import { RouteLink, useRouter } from '../context/RouterContext.jsx';
 import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics.js';
 import { BrandLogo } from './BrandLogo.jsx';
+import { ScrollProgressBar } from './MotionEffects.jsx';
 
 const NAV_ITEMS = [
   { label: 'דלתות מוסך', to: '/garage-doors/' },
@@ -26,6 +27,7 @@ export function Header({
   setMenuOpen: setControlledMenuOpen,
   a11yOpen = false,
   onOpenA11y,
+  stopMotion = false,
 }) {
   const { pathname } = useRouter();
   const [internalMenuOpen, setInternalMenuOpen] = useState(false);
@@ -243,6 +245,7 @@ export function Header({
           </div>
         </div>
       )}
+      <ScrollProgressBar stopMotion={stopMotion} />
     </header>
   );
 }

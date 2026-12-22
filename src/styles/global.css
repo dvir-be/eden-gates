@@ -234,8 +234,20 @@ html.overlay-open body {
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out;
+  transition:
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    color 160ms ease-out,
+    transform 120ms ease-out;
   white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+.btn svg {
+  flex-shrink: 0;
 }
 
 .btn-primary {
@@ -313,10 +325,14 @@ html.overlay-open body {
   font-size: 0.94rem;
   font-weight: 500;
   text-decoration: none;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 3px;
   width: max-content;
   transition: opacity 150ms ease;
+}
+
+.editorial-link > span {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
 }
 
 .editorial-link svg,
@@ -341,6 +357,17 @@ html.overlay-open body {
 
 .site-header.menu-open {
   z-index: 120;
+}
+
+.scroll-progress-bar {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 2px;
+  background-color: var(--c-bg);
+  transform-origin: 100% 50%;
+  pointer-events: none;
+  opacity: 0.85;
 }
 
 .header-inner {
@@ -545,6 +572,34 @@ html.overlay-open body {
   position: absolute;
   inset: 0;
   overflow: hidden;
+}
+
+.hero-media-motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+@keyframes heroRiseIn {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-rise-in {
+  animation: heroRiseIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-cta-wrap,
+.hero-meta-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .hero-bg-img {
@@ -905,7 +960,7 @@ select.field-input {
 
 .stack-card-slot {
   position: sticky;
-  top: 94px;
+  top: 86px;
   margin-bottom: 44px;
 }
 
@@ -914,15 +969,24 @@ select.field-input {
 }
 
 .stack-card-inner {
+  position: relative;
   background-color: var(--c-dark-card);
   border: 1px solid var(--color-border-dark);
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
-  min-height: 590px;
+  min-height: 540px;
   height: auto;
   overflow: hidden;
   box-shadow: var(--shadow-card);
   transform-origin: center top;
+}
+
+.stack-card-dim {
+  position: absolute;
+  inset: 0;
+  background-color: #000000;
+  pointer-events: none;
+  z-index: 3;
 }
 
 .stack-card-content {
@@ -974,9 +1038,14 @@ select.field-input {
   gap: 8px;
 }
 
+.stack-card-cta {
+  width: max-content;
+  max-width: 100%;
+}
+
 .stack-card-img-wrap {
   position: relative;
-  min-height: 590px;
+  min-height: 540px;
   overflow: hidden;
 }
 
@@ -1000,7 +1069,7 @@ select.field-input {
   border-top: 1px solid var(--color-border-dark);
 }
 
-.secondary-dark-block > h3 {
+.secondary-dark-block h3 {
   font-size: 1.55rem;
   font-weight: 600;
   color: #ffffff;
@@ -1013,7 +1082,12 @@ select.field-input {
   gap: 20px;
 }
 
+.secondary-dark-grid > div {
+  display: flex;
+}
+
 .secondary-dark-card {
+  width: 100%;
   display: flex;
   flex-direction: column;
   background-color: var(--c-dark-card);
@@ -1163,7 +1237,12 @@ select.field-input {
   gap: 16px;
 }
 
+.area-card-reveal {
+  display: flex;
+}
+
 .area-link-card {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1181,10 +1260,9 @@ select.field-input {
 
 .area-link-top {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 
 .area-link-card h3 {
@@ -1202,6 +1280,10 @@ select.field-input {
 .area-cities-preview {
   font-size: 0.92rem;
   color: var(--color-ink-secondary);
+}
+
+.faq-intro-head {
+  margin-bottom: 0;
 }
 
 /* Minimalist Hairline FAQ Section */
@@ -1941,6 +2023,14 @@ html.a11y-large-text .btn {
   text-align: center;
 }
 
+html.a11y-large-text .stack-card-slot {
+  position: static !important;
+}
+
+html.a11y-large-text .stack-card-inner {
+  min-height: 0;
+}
+
 html.a11y-readable-spacing body {
   letter-spacing: 0.03em;
   line-height: 1.85;
@@ -1948,6 +2038,10 @@ html.a11y-readable-spacing body {
 
 html.a11y-underline-links a {
   text-decoration: underline !important;
+}
+
+html.a11y-underline-links .editorial-link {
+  text-decoration: none !important;
 }
 
 html.a11y-stop-motion,
@@ -1960,7 +2054,23 @@ html.a11y-stop-motion *::after {
   scroll-behavior: auto !important;
 }
 
+html.a11y-stop-motion .hero-rise-in {
+  animation: none !important;
+}
+
+html.a11y-stop-motion .btn:active {
+  transform: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-rise-in {
+    animation: none !important;
+  }
+
+  .btn:active {
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {
@@ -2113,6 +2223,15 @@ html.a11y-high-contrast .a11y-toggle-btn[aria-pressed='true'] {
   border-color: #facc15 !important;
 }
 
+html.a11y-high-contrast .scroll-progress-bar {
+  background-color: #facc15 !important;
+}
+
+html.a11y-high-contrast .hero-media::after,
+html.a11y-high-contrast .stack-card-dim {
+  display: none !important;
+}
+
 html.a11y-high-contrast .btn-primary span,
 html.a11y-high-contrast .btn-stone span,
 html.a11y-high-contrast .btn-whatsapp span,
@@ -2157,33 +2276,12 @@ html.a11y-high-contrast .a11y-fab svg {
     gap: 36px;
   }
 
-  .stack-card-inner {
-    grid-template-columns: 1fr;
-    min-height: 0;
-    height: auto;
-  }
-
-  .stack-card-slot {
-    position: static;
-    margin-bottom: 28px;
-  }
-
-  .stack-card-img-wrap {
-    order: -1;
-    min-height: 0;
-    aspect-ratio: 4 / 3;
-  }
-
-  .stack-card-img-wrap-wide {
-    aspect-ratio: 16 / 9;
+  .stack-card-content {
+    padding: 32px 28px;
   }
 
   .inner-hero-photo {
     order: -1;
-  }
-
-  .stack-card-content {
-    padding: 32px;
   }
 
   .secondary-dark-grid {
@@ -2204,6 +2302,35 @@ html.a11y-high-contrast .a11y-fab svg {
 
   .checklist-panel {
     position: static;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 679px) {
+  .stack-card-slot {
+    position: static !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .stack-card-inner {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    height: auto;
+  }
+
+  .stack-card-slot {
+    position: static;
+    margin-bottom: 24px;
+  }
+
+  .stack-card-img-wrap {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .stack-card-img-wrap-wide {
+    aspect-ratio: 16 / 9;
   }
 }
 
@@ -2281,10 +2408,17 @@ html.a11y-high-contrast .a11y-fab svg {
   }
 
   .hero-section {
-    min-height: auto;
-    display: block;
+    min-height: calc(100svh - 68px);
+    display: flex;
+    flex-direction: column;
     padding-top: 64px;
     padding-bottom: 0;
+  }
+
+  .hero-section > .container {
+    flex: 1;
+    display: flex;
+    align-items: center;
   }
 
   .hero-media {
@@ -2292,7 +2426,17 @@ html.a11y-high-contrast .a11y-fab svg {
     inset: auto;
     width: 100%;
     aspect-ratio: 16 / 9;
-    border-bottom: 1px solid var(--color-border-dark);
+    border-bottom: none;
+  }
+
+  .hero-media::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 30%;
+    background: linear-gradient(to bottom, rgba(18, 18, 18, 0) 0%, #121212 100%);
+    pointer-events: none;
   }
 
   .hero-bg-img {
@@ -2308,10 +2452,16 @@ html.a11y-high-contrast .a11y-fab svg {
   }
 
   .hero-content {
-    padding-block: 24px 32px;
-    gap: 16px;
+    width: 100%;
+    padding-block: 16px 28px;
+    gap: 14px;
     text-align: start;
     align-items: stretch;
+  }
+
+  .hero-cta-wrap,
+  .hero-meta-wrap {
+    justify-content: flex-start;
   }
 
   .hero-title {
@@ -2320,8 +2470,8 @@ html.a11y-high-contrast .a11y-fab svg {
   }
 
   .hero-subtitle {
-    font-size: 0.98rem;
-    line-height: 1.65;
+    font-size: 0.96rem;
+    line-height: 1.62;
   }
 
   .hero-cta-row {
@@ -2342,7 +2492,7 @@ html.a11y-high-contrast .a11y-fab svg {
     gap: 8px 18px;
     margin-top: 6px;
     padding-top: 14px;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
   }
 
   .stack-section {
@@ -2351,7 +2501,7 @@ html.a11y-high-contrast .a11y-fab svg {
 
   .stack-header {
     text-align: start;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
 
   .stack-header p {
@@ -2363,8 +2513,48 @@ html.a11y-high-contrast .a11y-fab svg {
     margin-bottom: 20px;
   }
 
+  .stack-card-inner {
+    min-height: 0;
+  }
+
   .stack-card-content {
-    padding: 22px 18px;
+    padding: 16px 16px 18px;
+    gap: 12px;
+  }
+
+  .stack-card-heading-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .stack-card-num {
+    font-size: 1.5rem;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .stack-card-content h3 {
+    font-size: 1.18rem;
+    margin-bottom: 0;
+    line-height: 1.24;
+  }
+
+  .stack-card-desc {
+    font-size: 0.9rem;
+    line-height: 1.52;
+  }
+
+  .stack-card-points {
+    display: none;
+  }
+
+  .stack-card-cta {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
   }
 
   .secondary-dark-block {
@@ -2414,9 +2604,20 @@ html.a11y-high-contrast .a11y-fab svg {
 
   .map-actions-row {
     display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px 14px;
+  }
+
+  .map-actions-row .btn {
+    padding: 10px 8px;
+    gap: 6px;
+    font-size: 0.88rem;
+  }
+
+  html.a11y-large-text .map-actions-row,
+  html.a11y-readable-spacing .map-actions-row {
     grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 16px 18px;
   }
 
   .bottom-cta-band {
@@ -2502,6 +2703,17 @@ html.a11y-high-contrast .a11y-fab svg {
   }
 }
 
+@media (max-width: 540px) and (min-height: 640px) {
+  .stack-card-slot {
+    position: sticky;
+    top: 72px;
+  }
+
+  .stack-card-inner {
+    min-height: 468px;
+  }
+}
+
 @media (max-width: 520px) {
   .mobile-nav-ctas {
     grid-template-columns: 1fr;
@@ -2509,6 +2721,10 @@ html.a11y-high-contrast .a11y-fab svg {
 }
 
 @media (max-width: 380px) {
+  .map-actions-row {
+    grid-template-columns: 1fr;
+  }
+
   .brand-inner {
     gap: 8px;
   }

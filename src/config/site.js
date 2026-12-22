@@ -58,7 +58,7 @@ export const SITE = {
       },
     ],
   },
-  serviceAreaHeadline: 'שירות בפריסה ארצית מהבסיס במודיעין-מכבים-רעות',
+  serviceAreaHeadline: 'שירות בפריסה ארצית ממודיעין-מכבים-רעות לכל הארץ',
   ogImage: `${SITE_URL}/images/hero-garage-door.jpg`,
 };
 

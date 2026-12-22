@@ -65,7 +65,7 @@ export function Footer() {
               <BrandLogo />
             </RouteLink>
             <p className="footer-desc">
-              תיקון, שדרוג והתקנה של דלתות חניה מתרוממות, שערים חשמליים, מנועים, מחסומי זרוע ותריסי גלילה בפריסה ארצית מהבסיס במודיעין-מכבים-רעות.
+              תיקון, שדרוג והתקנה של דלתות חניה מתרוממות, שערים חשמליים, מנועים, מחסומי זרוע ותריסי גלילה בפריסה ארצית ממודיעין-מכבים-רעות.
             </p>
           </div>
 
@@ -95,7 +95,7 @@ export function Footer() {
           </div>
 
           <div className="footer-col">
-            <h2>בסיס השירות והגעה</h2>
+            <h2>כתובת ושעות פעילות</h2>
             <ul className="footer-links">
               <li>{SITE.location.fullAddressHebrew}</li>
               <li className="tabular-nums">
@@ -108,7 +108,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('maps_click', { source: 'footer' })}
                 >
-                  פרופיל Google Maps
+                  מיקום ב-Google Maps
                 </a>
               </li>
               <li>

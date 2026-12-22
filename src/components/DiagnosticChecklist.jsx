@@ -80,7 +80,7 @@ export function DiagnosticChecklist({ serviceTitle, items }) {
           onClick={handleWhatsAppClick}
         >
           <MessageCircle size={18} aria-hidden="true" />
-          <span>שליחת הסיכום + תמונה בוואטסאפ</span>
+          <span>שליחה לוואטסאפ (אפשר לצרף תמונה)</span>
         </a>
         <button type="button" className="btn btn-outline" onClick={handleTransferForm}>
           <FileText size={17} aria-hidden="true" />

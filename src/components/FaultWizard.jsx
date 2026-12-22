@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ChevronLeft, FileText, MessageCircle } from 'lucide-react';
+import { ChevronLeft, FileText, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../config/site.js';
 import { useRouter } from '../context/RouterContext.jsx';
 import { trackEvent, trackWhatsAppClick } from '../utils/analytics.js';
@@ -134,9 +134,9 @@ export function FaultWizard() {
 
   const buildStructuredMessage = () => {
     const lines = [
-      'שלום עדן, פנייה מאשף האבחון באתר:',
-      `סוג מערכת: ${gateType}`,
-      `מהות הפנייה: ${faultType}`,
+      'שלום עדן, פנייה מהאתר (בדיקה מהירה):',
+      `סוג שער / דלת: ${gateType}`,
+      `התקלה או השירות: ${faultType}`,
       `שם: ${customerName.trim()}`,
       `טלפון: ${phone.trim()}`,
     ];
@@ -184,7 +184,7 @@ export function FaultWizard() {
       phone: phone.trim(),
       city: city.trim(),
       service: gateType,
-      message: `סוג מערכת: ${gateType}\nמהות הפנייה: ${faultType}`,
+      message: `סוג שער / דלת: ${gateType}\nהתקלה או השירות: ${faultType}`,
     });
   };
 
@@ -201,8 +201,8 @@ export function FaultWizard() {
   return (
     <div className="wizard-panel" aria-labelledby="wizard-panel-heading">
       <div className="wizard-header">
-        <h3 id="wizard-panel-heading">בחירת מערכת ופרטי תקלה</h3>
-        <span className="wizard-step-pill tabular-nums">צעד {step} מתוך 3</span>
+        <h3 id="wizard-panel-heading">בחרו מערכת וסוג תקלה</h3>
+        <span className="wizard-step-pill tabular-nums">שלב {step} מתוך 3</span>
       </div>
 
       <div className="wizard-progress" aria-hidden="true">
@@ -221,7 +221,7 @@ export function FaultWizard() {
             transition={{ duration: 0.16, ease: 'easeOut' }}
           >
             <StepQuestion shouldFocus={hasInteractedStepRef.current}>
-              1. באיזה שער או דלת מדובר?
+              1. על איזה שער או דלת מדובר?
             </StepQuestion>
             <div className="wizard-options">
               {GATE_TYPES.map((opt) => (
@@ -251,7 +251,7 @@ export function FaultWizard() {
             transition={{ duration: 0.16, ease: 'easeOut' }}
           >
             <StepQuestion shouldFocus={hasInteractedStepRef.current}>
-              2. מה התקלה או השירות הדרוש?
+              2. מה התקלה או השירות שאתם צריכים?
             </StepQuestion>
             <div className="wizard-options">
               {FAULT_OPTIONS.map((opt) => (
@@ -289,7 +289,7 @@ export function FaultWizard() {
             transition={{ duration: 0.16, ease: 'easeOut' }}
           >
             <StepQuestion shouldFocus={hasInteractedStepRef.current}>
-              3. השאירו פרטים ונעביר הודעה מוכנה לעדן
+              3. השאירו שם וטלפון ונפתח הודעה מוכנה לעדן
             </StepQuestion>
 
             <div className="wizard-summary-box">
@@ -338,7 +338,7 @@ export function FaultWizard() {
             </div>
 
             <div className="wizard-field">
-              <label htmlFor="wizard-phone">טלפון נייד (ישראלי)</label>
+              <label htmlFor="wizard-phone">טלפון לחזרה</label>
               <input
                 ref={phoneInputRef}
                 id="wizard-phone"
@@ -378,7 +378,7 @@ export function FaultWizard() {
             <div className="wizard-actions">
               <button type="submit" className="btn btn-whatsapp">
                 <MessageCircle size={18} aria-hidden="true" />
-                <span>שליחה מהירה לוואטסאפ של עדן</span>
+                <span>שליחה לוואטסאפ של עדן</span>
               </button>
               <button
                 type="button"
@@ -386,7 +386,7 @@ export function FaultWizard() {
                 onClick={handleTransferToForm}
               >
                 <FileText size={17} aria-hidden="true" />
-                <span>העברה לטופס יצירת הקשר המלא</span>
+                <span>העברה לטופס יצירת הקשר</span>
               </button>
             </div>
 
@@ -404,8 +404,7 @@ export function FaultWizard() {
 
       {step === 1 && (
         <div className="wizard-footer-row">
-          <span>ניתן לצרף תמונה או סרטון קצר מיד לאחר השליחה</span>
-          <ArrowLeft size={15} aria-hidden="true" />
+          <span>אפשר לצרף תמונה או סרטון קצר מיד אחרי השליחה בוואטסאפ</span>
         </div>
       )}
     </div>

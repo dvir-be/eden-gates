@@ -319,7 +319,11 @@ export function ContactSection({ defaultService = '' }) {
             </div>
 
             <div className="hero-cta-row" style={{ justifyContent: 'flex-start' }}>
-              <button type="submit" className="btn btn-primary" disabled={isSending}>
+              <button
+                type="submit"
+                className={`btn ${SITE.formSubmitEmail ? 'btn-primary' : 'btn-whatsapp'}`}
+                disabled={isSending}
+              >
                 {SITE.formSubmitEmail ? (
                   <Send size={17} strokeWidth={1.6} aria-hidden="true" />
                 ) : (
@@ -330,7 +334,7 @@ export function ContactSection({ defaultService = '' }) {
                     ? 'שולח פנייה...'
                     : SITE.formSubmitEmail
                       ? 'שליחת פנייה'
-                      : 'שליחה מסודרת לוואטסאפ'}
+                      : 'שליחה לוואטסאפ של עדן'}
                 </span>
               </button>
 
@@ -340,7 +344,7 @@ export function ContactSection({ defaultService = '' }) {
                 onClick={handleCopySummary}
               >
                 {copied ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
-                <span>{copied ? 'ההודעה הועתקה' : 'העתקת סיכום הפנייה'}</span>
+                <span>{copied ? 'ההודעה הועתקה' : 'העתקת ההודעה'}</span>
               </button>
             </div>
           </form>
@@ -361,7 +365,7 @@ export function ContactSection({ defaultService = '' }) {
             <div className="location-row">
               <Phone size={18} strokeWidth={1.6} aria-hidden="true" />
               <div>
-                <strong>טלפון ווואטסאפ ישיר:</strong>{' '}
+                <strong>טלפון / וואטסאפ ישיר:</strong>{' '}
                 <a
                   href={SITE.phoneHref}
                   className="phone-ltr"
@@ -401,16 +405,6 @@ export function ContactSection({ defaultService = '' }) {
 
           <div className="map-actions-row">
             <a
-              href={SITE.location.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline"
-              onClick={() => trackEvent('maps_click', { source: 'contact_card' })}
-            >
-              <MapPin size={16} strokeWidth={1.6} aria-hidden="true" />
-              <span>ניווט ב-Google Maps</span>
-            </a>
-            <a
               href={SITE.location.wazeUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -419,6 +413,16 @@ export function ContactSection({ defaultService = '' }) {
             >
               <Navigation size={16} strokeWidth={1.6} aria-hidden="true" />
               <span>ניווט ב-Waze</span>
+            </a>
+            <a
+              href={SITE.location.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+              onClick={() => trackEvent('maps_click', { source: 'contact_card' })}
+            >
+              <MapPin size={16} strokeWidth={1.6} aria-hidden="true" />
+              <span>Google Maps</span>
             </a>
           </div>
         </div>

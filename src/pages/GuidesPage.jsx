@@ -36,7 +36,7 @@ export function GuidesPage() {
                 <div className="direct-answer-box-light">
                   <div className="direct-answer-label">
                     <Info size={16} strokeWidth={1.6} aria-hidden="true" />
-                    <span>תשובה קצרה</span>
+                    <span>התשובה בקצרה</span>
                   </div>
                   <p>{guide.directAnswer}</p>
                 </div>
@@ -56,7 +56,7 @@ export function GuidesPage() {
                     href={waHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-primary"
+                    className="btn btn-whatsapp"
                     onClick={() => trackWhatsAppClick('guides_page', guide.slug)}
                   >
                     <MessageCircle size={16} strokeWidth={1.6} aria-hidden="true" />
