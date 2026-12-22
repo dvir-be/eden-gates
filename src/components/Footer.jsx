@@ -66,7 +66,7 @@ export function Footer() {
           <div className="footer-col">
             <h2>פרטי התקשרות ושעות</h2>
             <ul className="footer-links">
-              <li>{SITE.ownerName}</li>
+              <li>מענה אישי: {SITE.ownerName}</li>
               <li>
                 <a
                   href={SITE.phoneHref}
@@ -123,7 +123,7 @@ export function Footer() {
 
         <div className="footer-bottom">
           <span>
-            © {year} {SITE.brandName} ({SITE.ownerName}). כל הזכויות שמורות.
+            © {year} {SITE.brandName}. כל הזכויות שמורות.
           </span>
           <span>
             עסק שומר שבת | ניווט מלא במקלדת והתאמות נגישות דרך כפתור הנגישות

@@ -190,7 +190,7 @@ export function ContactSection({ defaultService = '' }) {
     <section id="contact" className="section" aria-labelledby="contact-heading">
       <div className="container contact-grid">
         <div className="contact-form-box">
-          <h2 id="contact-heading">צרו קשר עם עדן בניטה</h2>
+          <h2 id="contact-heading">צרו קשר עם עדן</h2>
           <p className="contact-form-sub">
             השאירו פרטים לתיאום תיקון, מדידה או הצעת מחיר. השליחה מעבירה הודעה מסודרת ישירות לוואטסאפ של עדן כדי שתוכלו לצרף גם תמונה של השער או הדלת.
           </p>

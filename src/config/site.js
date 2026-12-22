@@ -4,7 +4,7 @@ export const INDEXNOW_KEY = 'e7b49d2a6c1f8053b9e2d4a7c601f83e';
 export const SITE = {
   brandName: 'עדן שערים חשמליים',
   brandEnglish: 'Eden Electric Gates',
-  ownerName: 'עדן בניטה',
+  ownerName: 'עדן',
   tagline: 'דלתות חניה מתרוממות, שערים חשמליים, מנועים ותיקונים בפריסה ארצית',
   phoneDisplay: '050-627-2090',
   phoneE164: '+972506272090',

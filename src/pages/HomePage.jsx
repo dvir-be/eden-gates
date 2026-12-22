@@ -55,7 +55,7 @@ const SEGMENTS = [
 const TRUST_POINTS = [
   {
     Icon: Wrench,
-    title: 'קשר אישי וישיר עם עדן בניטה',
+    title: 'קשר אישי וישיר עם עדן',
     body: 'מדברים ישירות עם הטכנאי שמגיע לשטח, בלי מוקדים ובלי טלפון שבור מהשיחה הראשונה ועד למסירה.',
   },
   {
@@ -110,7 +110,8 @@ export function HomePage({ stopMotion = false }) {
           <div className="hero-copy-col">
             <HeroEntrance delay={0}>
               <h1 className="hero-title">
-                דלתות חניה מתרוממות ושערים חשמליים:{' '}
+                <span className="hero-title-line">דלתות חניה מתרוממות</span>
+                <span className="hero-title-line">ושערים חשמליים</span>
                 <span className="hero-title-accent">תיקון מהיר והתקנה בהתאמה אישית</span>
               </h1>
             </HeroEntrance>

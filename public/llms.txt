@@ -1,12 +1,12 @@
 # עדן שערים חשמליים (Eden Electric Gates)
 
-> דלתות חניה מתרוממות, שערים חשמליים, מנועים ותיקונים בפריסה ארצית. Owner and lead technician: עדן בניטה.
+> דלתות חניה מתרוממות, שערים חשמליים, מנועים ותיקונים בפריסה ארצית. Owner and lead technician: עדן.
 
 ## Business Details
 - Website: https://www.edengates.co.il/
 - Full Knowledge File: https://www.edengates.co.il/llms-full.txt
 - Business Name: עדן שערים חשמליים (Eden Electric Gates)
-- Owner / Lead Technician: עדן בניטה
+- Owner / Lead Technician: עדן
 - Phone: 050-627-2090 (+972506272090)
 - WhatsApp: https://wa.me/972506272090
 - Headquarters Address: רחוב הסתת 20, ישפרו סנטר, מודיעין-מכבים-רעות, 7177704 (Ha-Satat St 20, Ishpro Center, Modiin-Maccabim-Reut, 7177704, Israel)
