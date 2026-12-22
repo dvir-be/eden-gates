@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ChevronLeft, FileText, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../config/site.js';
@@ -61,6 +61,23 @@ export function isValidIsraeliPhone(raw) {
   return /^(?:[23489]\d{7}|[57]\d{8})$/.test(local);
 }
 
+function StepQuestion({ shouldFocus, children }) {
+  const headingRef = useRef(null);
+  const initialFocusRef = useRef(shouldFocus);
+
+  useEffect(() => {
+    if (initialFocusRef.current) {
+      headingRef.current?.focus({ preventScroll: true });
+    }
+  }, []);
+
+  return (
+    <p ref={headingRef} tabIndex={-1} className="wizard-question">
+      {children}
+    </p>
+  );
+}
+
 export function FaultWizard() {
   const { transferToContactForm } = useRouter();
   const [step, setStep] = useState(1);
@@ -70,19 +87,46 @@ export function FaultWizard() {
   const [phone, setPhone] = useState('');
   const [city, setCity] = useState('');
   const [error, setError] = useState('');
+  const [errorField, setErrorField] = useState('');
   const [readyWaUrl, setReadyWaUrl] = useState('');
+  const hasInteractedStepRef = useRef(false);
+  const nameInputRef = useRef(null);
+  const phoneInputRef = useRef(null);
+
+  const focusInvalidField = (inputRef) => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    const instant =
+      typeof document !== 'undefined' &&
+      (document.documentElement.classList.contains('a11y-stop-motion') ||
+        (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches));
+    el.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'center' });
+  };
+
+  const clearStep3Status = () => {
+    if (readyWaUrl) setReadyWaUrl('');
+    if (error) {
+      setError('');
+      setErrorField('');
+    }
+  };
 
   const handleSelectGate = (label) => {
+    hasInteractedStepRef.current = true;
     setGateType(label);
     setError('');
+    setErrorField('');
     setReadyWaUrl('');
     setStep(2);
     trackEvent('wizard_step_1', { gate_type: label });
   };
 
   const handleSelectFault = (label) => {
+    hasInteractedStepRef.current = true;
     setFaultType(label);
     setError('');
+    setErrorField('');
     setReadyWaUrl('');
     setStep(3);
     trackEvent('wizard_step_2', { gate_type: gateType, fault_type: label });
@@ -105,15 +149,20 @@ export function FaultWizard() {
   const validateStep3 = () => {
     if (customerName.trim().length < 2) {
       setError('אנא הזינו שם מלא (לפחות 2 תווים).');
+      setErrorField('name');
       setReadyWaUrl('');
+      focusInvalidField(nameInputRef);
       return false;
     }
     if (!isValidIsraeliPhone(phone)) {
       setError('אנא הזינו מספר טלפון ישראלי תקין (10 ספרות לנייד או 9 ספרות לנייח).');
+      setErrorField('phone');
       setReadyWaUrl('');
+      focusInvalidField(phoneInputRef);
       return false;
     }
     setError('');
+    setErrorField('');
     return true;
   };
 
@@ -140,10 +189,12 @@ export function FaultWizard() {
   };
 
   const handleReset = () => {
+    hasInteractedStepRef.current = true;
     setStep(1);
     setGateType('');
     setFaultType('');
     setError('');
+    setErrorField('');
     setReadyWaUrl('');
   };
 
@@ -169,7 +220,9 @@ export function FaultWizard() {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
           >
-            <p className="wizard-question">1. באיזה שער או דלת מדובר?</p>
+            <StepQuestion shouldFocus={hasInteractedStepRef.current}>
+              1. באיזה שער או דלת מדובר?
+            </StepQuestion>
             <div className="wizard-options">
               {GATE_TYPES.map((opt) => (
                 <button
@@ -197,7 +250,9 @@ export function FaultWizard() {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
           >
-            <p className="wizard-question">2. מה התקלה או השירות הדרוש?</p>
+            <StepQuestion shouldFocus={hasInteractedStepRef.current}>
+              2. מה התקלה או השירות הדרוש?
+            </StepQuestion>
             <div className="wizard-options">
               {FAULT_OPTIONS.map((opt) => (
                 <button
@@ -233,7 +288,9 @@ export function FaultWizard() {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
           >
-            <p className="wizard-question">3. השאירו פרטים ונעביר הודעה מוכנה לעדן</p>
+            <StepQuestion shouldFocus={hasInteractedStepRef.current}>
+              3. השאירו פרטים ונעביר הודעה מוכנה לעדן
+            </StepQuestion>
 
             <div className="wizard-summary-box">
               <div>
@@ -245,7 +302,7 @@ export function FaultWizard() {
             </div>
 
             {error && (
-              <div className="field-error" role="alert">
+              <div id="wizard-form-error" className="field-error" role="alert">
                 {error}
               </div>
             )}
@@ -263,12 +320,19 @@ export function FaultWizard() {
             <div className="wizard-field">
               <label htmlFor="wizard-name">שם מלא</label>
               <input
+                ref={nameInputRef}
                 id="wizard-name"
                 type="text"
+                autoComplete="name"
                 className="field-input"
                 placeholder="לדוגמה: ישראל ישראלי"
                 value={customerName}
-                onChange={(e) => setCustomerName(e.target.value)}
+                aria-invalid={errorField === 'name' ? 'true' : undefined}
+                aria-describedby={errorField === 'name' ? 'wizard-form-error' : undefined}
+                onChange={(e) => {
+                  setCustomerName(e.target.value);
+                  clearStep3Status();
+                }}
                 required
               />
             </div>
@@ -276,14 +340,21 @@ export function FaultWizard() {
             <div className="wizard-field">
               <label htmlFor="wizard-phone">טלפון נייד (ישראלי)</label>
               <input
+                ref={phoneInputRef}
                 id="wizard-phone"
                 type="tel"
                 inputMode="tel"
+                autoComplete="tel"
                 dir="ltr"
                 className="field-input"
                 placeholder="050-000-0000"
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                aria-invalid={errorField === 'phone' ? 'true' : undefined}
+                aria-describedby={errorField === 'phone' ? 'wizard-form-error' : undefined}
+                onChange={(e) => {
+                  setPhone(e.target.value);
+                  clearStep3Status();
+                }}
                 required
               />
             </div>
@@ -293,10 +364,14 @@ export function FaultWizard() {
               <input
                 id="wizard-city"
                 type="text"
+                autoComplete="address-level2"
                 className="field-input"
                 placeholder="לדוגמה: מודיעין, רחובות, תל אביב..."
                 value={city}
-                onChange={(e) => setCity(e.target.value)}
+                onChange={(e) => {
+                  setCity(e.target.value);
+                  clearStep3Status();
+                }}
               />
             </div>
 

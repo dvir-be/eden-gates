@@ -19,7 +19,7 @@ export function MobileStickyBar() {
         href={waHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn btn-primary"
+        className="btn btn-whatsapp"
         onClick={() => trackWhatsAppClick('mobile_sticky_bar', 'quick_cta')}
       >
         <MessageCircle size={17} strokeWidth={1.6} aria-hidden="true" />

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Check,
   Clock,
@@ -37,10 +37,33 @@ export function ContactSection({ defaultService = '' }) {
   const [service, setService] = useState(defaultService || SERVICE_SELECT_OPTIONS[0]);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [errorField, setErrorField] = useState('');
   const [statusNote, setStatusNote] = useState('');
   const [fallbackWaUrl, setFallbackWaUrl] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [copied, setCopied] = useState(false);
+  const nameInputRef = useRef(null);
+  const phoneInputRef = useRef(null);
+
+  const focusInvalidField = (inputRef) => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    const instant =
+      typeof document !== 'undefined' &&
+      (document.documentElement.classList.contains('a11y-stop-motion') ||
+        (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches));
+    el.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'center' });
+  };
+
+  const clearSubmissionState = () => {
+    if (fallbackWaUrl) setFallbackWaUrl('');
+    if (statusNote) setStatusNote('');
+    if (error) {
+      setError('');
+      setErrorField('');
+    }
+  };
 
   useEffect(() => {
     if (defaultService) {
@@ -58,6 +81,7 @@ export function ContactSection({ defaultService = '' }) {
     setStatusNote('הפרטים הועברו לטופס בהצלחה. בדקו והשלימו את השליחה.');
     setFallbackWaUrl('');
     setError('');
+    setErrorField('');
     clearContactDraft();
   }, [contactDraft, clearContactDraft]);
 
@@ -76,17 +100,22 @@ export function ContactSection({ defaultService = '' }) {
   const validate = () => {
     if (name.trim().length < 2) {
       setError('אנא הזינו שם מלא.');
+      setErrorField('name');
       setStatusNote('');
       setFallbackWaUrl('');
+      focusInvalidField(nameInputRef);
       return false;
     }
     if (!isValidIsraeliPhone(phone)) {
       setError('אנא הזינו מספר טלפון ישראלי תקין (10 ספרות לנייד או 9 ספרות לנייח).');
+      setErrorField('phone');
       setStatusNote('');
       setFallbackWaUrl('');
+      focusInvalidField(phoneInputRef);
       return false;
     }
     setError('');
+    setErrorField('');
     return true;
   };
 
@@ -185,7 +214,7 @@ export function ContactSection({ defaultService = '' }) {
           )}
 
           {error && (
-            <div className="field-error" role="alert">
+            <div id="contact-form-error" className="field-error" role="alert">
               {error}
             </div>
           )}
@@ -195,12 +224,19 @@ export function ContactSection({ defaultService = '' }) {
               <div className="wizard-field">
                 <label htmlFor="contact-name">שם מלא</label>
                 <input
+                  ref={nameInputRef}
                   id="contact-name"
                   type="text"
+                  autoComplete="name"
                   className="field-input"
                   placeholder="השם שלכם"
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  aria-invalid={errorField === 'name' ? 'true' : undefined}
+                  aria-describedby={errorField === 'name' ? 'contact-form-error' : undefined}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    clearSubmissionState();
+                  }}
                   required
                 />
               </div>
@@ -208,14 +244,21 @@ export function ContactSection({ defaultService = '' }) {
               <div className="wizard-field">
                 <label htmlFor="contact-phone">טלפון לחזרה</label>
                 <input
+                  ref={phoneInputRef}
                   id="contact-phone"
                   type="tel"
                   inputMode="tel"
+                  autoComplete="tel"
                   dir="ltr"
                   className="field-input"
                   placeholder="050-000-0000"
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  aria-invalid={errorField === 'phone' ? 'true' : undefined}
+                  aria-describedby={errorField === 'phone' ? 'contact-form-error' : undefined}
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+                    clearSubmissionState();
+                  }}
                   required
                 />
               </div>
@@ -227,10 +270,14 @@ export function ContactSection({ defaultService = '' }) {
                 <input
                   id="contact-city"
                   type="text"
+                  autoComplete="address-level2"
                   className="field-input"
                   placeholder="מודיעין, תל אביב, רחובות..."
                   value={city}
-                  onChange={(e) => setCity(e.target.value)}
+                  onChange={(e) => {
+                    setCity(e.target.value);
+                    clearSubmissionState();
+                  }}
                 />
               </div>
 
@@ -240,7 +287,10 @@ export function ContactSection({ defaultService = '' }) {
                   id="contact-service"
                   className="field-input"
                   value={service}
-                  onChange={(e) => setService(e.target.value)}
+                  onChange={(e) => {
+                    setService(e.target.value);
+                    clearSubmissionState();
+                  }}
                 >
                   {SERVICE_SELECT_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -261,7 +311,10 @@ export function ContactSection({ defaultService = '' }) {
                 className="field-input form-textarea"
                 placeholder="ספרו בקצרה מה קרה (למשל: קפיץ נשבר בדלת מוסך, השער לא נסגר, מידות לפתח חדש...)"
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                onChange={(e) => {
+                  setMessage(e.target.value);
+                  clearSubmissionState();
+                }}
               />
             </div>
 

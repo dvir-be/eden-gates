@@ -7,6 +7,7 @@ import { FaultWizard } from '../components/FaultWizard.jsx';
 import { StickyServiceStack } from '../components/StickyServiceStack.jsx';
 import { FaqAccordion } from '../components/FaqAccordion.jsx';
 import { ContactSection } from '../components/ContactSection.jsx';
+import { HoursSummary } from '../components/HoursSummary.jsx';
 import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics.js';
 
 const PHILOSOPHY_POINTS = [
@@ -32,7 +33,7 @@ const PHILOSOPHY_POINTS = [
   },
   {
     title: 'עסק שומר שבת',
-    body: "זמינים א'-ה' בין 07:00 ל-20:00 ובימי שישי 07:00-14:00. בשבת ובחגים העסק סגור.",
+    body: "זמינים א'-ה' בין 07:00 ל-20:00 ובימי שישי בין 07:00 ל-14:00. בשבת ובחגים העסק סגור.",
   },
 ];
 
@@ -67,15 +68,18 @@ export function HomePage({ stopMotion = false }) {
   return (
     <>
       <section className="hero-section">
-        <img
-          src="/images/hero-garage-door.jpg"
-          alt="דלת חניה מתרוממת מפנלים חלקים בגוון אנתרציט בבית פרטי מודרני בישראל"
-          className="hero-bg-img"
-          width="1440"
-          height="810"
-          loading="eager"
-        />
-        <div className="hero-scrim" aria-hidden="true" />
+        <div className="hero-media">
+          <img
+            src="/images/hero-garage-door.jpg"
+            alt="דלת חניה מתרוממת מפנלים חלקים בגוון אנתרציט בבית פרטי מודרני בישראל"
+            className="hero-bg-img"
+            width="1440"
+            height="810"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <div className="hero-scrim" aria-hidden="true" />
+        </div>
 
         <div className="container">
           <div className="hero-content">
@@ -115,7 +119,9 @@ export function HomePage({ stopMotion = false }) {
               </span>
               <span className="hero-meta-item tabular-nums">
                 <Clock size={16} strokeWidth={1.6} aria-hidden="true" />
-                <span>{SITE.hours.summaryHebrew}</span>
+                <span>
+                  <HoursSummary />
+                </span>
               </span>
             </div>
           </div>

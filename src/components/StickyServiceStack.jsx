@@ -10,6 +10,7 @@ function StackCard({ service, index, total, trackProgress, enableMotion }) {
   const end = Math.min(1, (index + 1) / total);
   const scale = useTransform(trackProgress, [start, end], [1, isLast ? 1 : 0.94]);
   const numLabel = String(index + 1).padStart(2, '0');
+  const isWideImage = service.imageWidth / service.imageHeight > 1.5;
 
   return (
     <div className="stack-card-slot">
@@ -41,13 +42,13 @@ function StackCard({ service, index, total, trackProgress, enableMotion }) {
           </RouteLink>
         </div>
 
-        <div className="stack-card-img-wrap">
+        <div className={`stack-card-img-wrap${isWideImage ? ' stack-card-img-wrap-wide' : ''}`}>
           <img
             src={service.image}
             alt={service.imageAlt}
             className="stack-card-img"
-            width="960"
-            height="640"
+            width={service.imageWidth}
+            height={service.imageHeight}
             loading="lazy"
           />
         </div>
@@ -108,59 +109,71 @@ export function StickyServiceStack({ stopMotion = false }) {
           <h3>פתרונות משלימים לבניינים, מסחר ותעשייה</h3>
           <div className="secondary-dark-grid">
             <RouteLink to={barrierService.path} className="secondary-dark-card">
-              <img
-                src={barrierService.image}
-                alt={barrierService.imageAlt}
-                className="secondary-dark-thumb"
-                width="640"
-                height="360"
-                loading="lazy"
-              />
-              <ShieldCheck size={24} strokeWidth={1.5} aria-hidden="true" />
-              <h4>{barrierService.shortTitle}</h4>
-              <p>{barrierService.summary}</p>
-              <span className="editorial-link" style={{ marginTop: 'auto' }}>
-                <span>לעמוד מחסומי זרוע</span>
-                <ArrowLeft size={15} strokeWidth={1.6} aria-hidden="true" />
-              </span>
+              <div className="secondary-dark-thumb-wrap">
+                <img
+                  src={barrierService.image}
+                  alt={barrierService.imageAlt}
+                  className="secondary-dark-thumb secondary-dark-thumb-barrier"
+                  width={barrierService.imageWidth}
+                  height={barrierService.imageHeight}
+                  loading="lazy"
+                />
+              </div>
+              <div className="secondary-dark-body">
+                <ShieldCheck size={24} strokeWidth={1.5} aria-hidden="true" />
+                <h4>{barrierService.shortTitle}</h4>
+                <p>{barrierService.summary}</p>
+                <span className="editorial-link" style={{ marginTop: 'auto' }}>
+                  <span>לעמוד מחסומי זרוע</span>
+                  <ArrowLeft size={15} strokeWidth={1.6} aria-hidden="true" />
+                </span>
+              </div>
             </RouteLink>
 
             <RouteLink to={shutterService.path} className="secondary-dark-card">
-              <img
-                src={shutterService.image}
-                alt={shutterService.imageAlt}
-                className="secondary-dark-thumb"
-                width="640"
-                height="360"
-                loading="lazy"
-              />
-              <Layers size={24} strokeWidth={1.5} aria-hidden="true" />
-              <h4>{shutterService.shortTitle}</h4>
-              <p>{shutterService.summary}</p>
-              <span className="editorial-link" style={{ marginTop: 'auto' }}>
-                <span>לעמוד תריסי גלילה ותריסי אש</span>
-                <ArrowLeft size={15} strokeWidth={1.6} aria-hidden="true" />
-              </span>
+              <div className="secondary-dark-thumb-wrap">
+                <img
+                  src={shutterService.image}
+                  alt={shutterService.imageAlt}
+                  className="secondary-dark-thumb"
+                  width={shutterService.imageWidth}
+                  height={shutterService.imageHeight}
+                  loading="lazy"
+                />
+              </div>
+              <div className="secondary-dark-body">
+                <Layers size={24} strokeWidth={1.5} aria-hidden="true" />
+                <h4>{shutterService.shortTitle}</h4>
+                <p>{shutterService.summary}</p>
+                <span className="editorial-link" style={{ marginTop: 'auto' }}>
+                  <span>לעמוד תריסי גלילה ותריסי אש</span>
+                  <ArrowLeft size={15} strokeWidth={1.6} aria-hidden="true" />
+                </span>
+              </div>
             </RouteLink>
 
             <RouteLink to="/electric-gates/" className="secondary-dark-card">
-              <img
-                src="/images/sliding-electric-gate.jpg"
-                alt="שער כניסה חשמלי תעשייתי ופרטי מאלומיניום שחור מט"
-                className="secondary-dark-thumb"
-                width="640"
-                height="360"
-                loading="lazy"
-              />
-              <Factory size={24} strokeWidth={1.5} aria-hidden="true" />
-              <h4>שערים ודלתות למסחר ותעשייה</h4>
-              <p>
-                שערים כבדים, שערי הזזה קונזוליים, מנועים טבולי שמן לעומס גבוה ודלתות למחסנים ולמתחמים מסחריים בכל הארץ.
-              </p>
-              <span className="editorial-link" style={{ marginTop: 'auto' }}>
-                <span>לפתרונות שערים כבדים ותעשייה</span>
-                <ArrowLeft size={15} strokeWidth={1.6} aria-hidden="true" />
-              </span>
+              <div className="secondary-dark-thumb-wrap">
+                <img
+                  src="/images/sliding-electric-gate.jpg"
+                  alt="שער כניסה חשמלי תעשייתי ופרטי מאלומיניום שחור מט"
+                  className="secondary-dark-thumb"
+                  width={1440}
+                  height={1080}
+                  loading="lazy"
+                />
+              </div>
+              <div className="secondary-dark-body">
+                <Factory size={24} strokeWidth={1.5} aria-hidden="true" />
+                <h4>שערים ודלתות למסחר ותעשייה</h4>
+                <p>
+                  שערים כבדים, שערי הזזה קונזוליים, מנועים טבולי שמן לעומס גבוה ודלתות למחסנים ולמתחמים מסחריים בכל הארץ.
+                </p>
+                <span className="editorial-link" style={{ marginTop: 'auto' }}>
+                  <span>לפתרונות שערים כבדים ותעשייה</span>
+                  <ArrowLeft size={15} strokeWidth={1.6} aria-hidden="true" />
+                </span>
+              </div>
             </RouteLink>
           </div>
         </div>

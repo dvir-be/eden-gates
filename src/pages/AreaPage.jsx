@@ -61,12 +61,14 @@ export function AreaPage({ area }) {
               </div>
             </div>
 
-            <div className="inner-hero-photo">
+            <div className="inner-hero-photo inner-hero-photo-wide">
               <img
                 src="/images/hero-garage-door.jpg"
                 alt={`שירות דלתות חניה ושערים חשמליים ${area.inLabel}`}
-                width="960"
-                height="540"
+                width={1440}
+                height={810}
+                loading="eager"
+                fetchpriority="high"
               />
             </div>
           </div>

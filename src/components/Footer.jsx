@@ -5,6 +5,7 @@ import { SERVICES } from '../data/services.js';
 import { AREAS } from '../data/areas.js';
 import { RouteLink } from '../context/RouterContext.jsx';
 import { BrandLogo } from './BrandLogo.jsx';
+import { HoursSummary } from './HoursSummary.jsx';
 import { trackEvent, trackPhoneClick, trackWhatsAppClick } from '../utils/analytics.js';
 
 const BUILD_YEAR = 2026;
@@ -21,7 +22,7 @@ export function Footer() {
     { key: 'instagram', label: 'אינסטגרם', url: SITE.socialLinks.instagram },
     { key: 'youtube', label: 'יוטיוב', url: SITE.socialLinks.youtube },
     { key: 'tiktok', label: 'טיקטוק', url: SITE.socialLinks.tiktok },
-  ].filter((item) => item.url && item.url.trim().startsWith('http'));
+  ].filter((item) => item.url && item.url.trim().startsWith('https://'));
 
   const waHref = buildWhatsAppUrl('שלום עדן, אשמח לייעוץ או הצעת מחיר לשער חשמלי / דלת מוסך.');
 
@@ -97,7 +98,9 @@ export function Footer() {
             <h2>בסיס השירות והגעה</h2>
             <ul className="footer-links">
               <li>{SITE.location.fullAddressHebrew}</li>
-              <li className="tabular-nums">{SITE.hours.summaryHebrew}</li>
+              <li className="tabular-nums">
+                <HoursSummary />
+              </li>
               <li>
                 <a
                   href={SITE.location.googleMapsUrl}

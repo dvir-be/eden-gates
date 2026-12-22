@@ -25,12 +25,46 @@ function sanitizePrefs(parsed) {
   };
 }
 
-export function AccessibilityWidget({ onStopMotionChange }) {
-  const [open, setOpen] = useState(false);
+export function AccessibilityWidget({
+  open: controlledOpen,
+  onOpen,
+  onClose,
+  returnFocusRef,
+  onStopMotionChange,
+}) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = typeof controlledOpen === 'boolean' ? controlledOpen : internalOpen;
   const [prefs, setPrefs] = useState(DEFAULT_PREFS);
   const hasInteractedRef = useRef(false);
+  const wasOpenRef = useRef(false);
   const triggerRef = useRef(null);
   const dialogRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  const isVisibleFocusable = (el) => {
+    if (!el || !el.isConnected || typeof window === 'undefined') return false;
+    if (el.getClientRects().length === 0) return false;
+    return window.getComputedStyle(el).visibility !== 'hidden';
+  };
+
+  useEffect(() => {
+    if (open) {
+      wasOpenRef.current = true;
+      return;
+    }
+    if (!wasOpenRef.current) return;
+    wasOpenRef.current = false;
+
+    const candidates = [
+      returnFocusRef?.current,
+      triggerRef.current,
+      typeof document !== 'undefined' ? document.querySelector('.header-a11y-btn') : null,
+      typeof document !== 'undefined' ? document.getElementById('main-content') : null,
+    ];
+    const target = candidates.find(isVisibleFocusable);
+    target?.focus();
+  }, [open, returnFocusRef]);
 
   useEffect(() => {
     try {
@@ -74,34 +108,41 @@ export function AccessibilityWidget({ onStopMotionChange }) {
       'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
     const focusables = dialogEl.querySelectorAll(focusableSelectors);
     const firstEl = focusables[0];
-    const lastEl = focusables[focusables.length - 1];
     if (firstEl) firstEl.focus();
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        setOpen(false);
-        triggerRef.current?.focus();
+        if (onCloseRef.current) {
+          onCloseRef.current();
+        } else {
+          setInternalOpen(false);
+        }
         return;
       }
-      if (event.key === 'Tab' && focusables.length > 0) {
-        const active = document.activeElement;
-        if (!dialogEl.contains(active)) {
-          event.preventDefault();
-          (event.shiftKey ? lastEl : firstEl).focus();
-        } else if (event.shiftKey && active === firstEl) {
-          event.preventDefault();
-          lastEl.focus();
-        } else if (!event.shiftKey && active === lastEl) {
-          event.preventDefault();
-          firstEl.focus();
+      if (event.key === 'Tab') {
+        const currentFocusables = dialogEl.querySelectorAll(focusableSelectors);
+        if (currentFocusables.length > 0) {
+          const first = currentFocusables[0];
+          const last = currentFocusables[currentFocusables.length - 1];
+          const active = document.activeElement;
+          if (!dialogEl.contains(active)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+          } else if (event.shiftKey && active === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && active === last) {
+            event.preventDefault();
+            first.focus();
+          }
         }
       }
     };
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [open]);
+  }, [open, returnFocusRef]);
 
   const togglePref = (key) => {
     hasInteractedRef.current = true;
@@ -113,9 +154,20 @@ export function AccessibilityWidget({ onStopMotionChange }) {
     setPrefs(DEFAULT_PREFS);
   };
 
+  const openDialog = (triggerEl) => {
+    if (onOpen) {
+      onOpen(triggerEl);
+    } else {
+      setInternalOpen(true);
+    }
+  };
+
   const closeDialog = () => {
-    setOpen(false);
-    triggerRef.current?.focus();
+    if (onCloseRef.current) {
+      onCloseRef.current();
+    } else {
+      setInternalOpen(false);
+    }
   };
 
   const toggles = [
@@ -135,7 +187,7 @@ export function AccessibilityWidget({ onStopMotionChange }) {
         aria-label="פתיחת תפריט נגישות והצהרת נגישות"
         aria-haspopup="dialog"
         aria-expanded={open}
-        onClick={() => setOpen(true)}
+        onClick={(event) => openDialog(event.currentTarget)}
       >
         <Accessibility size={18} aria-hidden="true" />
         <span>נגישות</span>

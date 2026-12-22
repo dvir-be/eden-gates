@@ -35,6 +35,8 @@ export const SITE = {
   },
   hours: {
     summaryHebrew: "א'-ה' 07:00-20:00 | ו' 07:00-14:00 | עסק שומר\u00A0שבת",
+    // Same text split into parts that must never break across lines on phones.
+    summarySegments: ["א'-ה' 07:00-20:00", "ו' 07:00-14:00", 'עסק שומר שבת'],
     weekdaysLabel: "ימים א'-ה'",
     weekdaysTime: '07:00-20:00',
     fridayLabel: "יום ו' וערבי חג",
@@ -68,7 +70,7 @@ export function buildWhatsAppUrl(message) {
 export function getActiveSocialUrls() {
   const urls = [SITE.location.googleMapsUrl];
   Object.values(SITE.socialLinks).forEach((val) => {
-    if (typeof val === 'string' && val.trim().startsWith('http')) {
+    if (typeof val === 'string' && val.trim().startsWith('https://')) {
       urls.push(val.trim());
     }
   });

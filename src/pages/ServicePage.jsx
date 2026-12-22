@@ -6,11 +6,13 @@ import { RouteLink } from '../context/RouterContext.jsx';
 import { DiagnosticChecklist } from '../components/DiagnosticChecklist.jsx';
 import { FaqAccordion } from '../components/FaqAccordion.jsx';
 import { ContactSection } from '../components/ContactSection.jsx';
+import { HoursSummary } from '../components/HoursSummary.jsx';
 import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics.js';
 
 export function ServicePage({ service }) {
   const otherServices = SERVICES.filter((s) => s.slug !== service.slug);
   const waHref = buildWhatsAppUrl(`שלום עדן, אשמח לשירות או הצעת מחיר בנושא: ${service.shortTitle}.`);
+  const isWideImage = service.imageWidth / service.imageHeight > 1.5;
 
   return (
     <>
@@ -58,13 +60,14 @@ export function ServicePage({ service }) {
               </div>
             </div>
 
-            <div className="inner-hero-photo">
+            <div className={`inner-hero-photo${isWideImage ? ' inner-hero-photo-wide' : ''}`}>
               <img
                 src={service.image}
                 alt={service.imageAlt}
-                width="960"
-                height="720"
+                width={service.imageWidth}
+                height={service.imageHeight}
                 loading="eager"
+                fetchpriority="high"
               />
             </div>
           </div>
@@ -177,7 +180,7 @@ export function ServicePage({ service }) {
           <div>
             <h2>זקוקים לעזרה או הצעת מחיר עבור {service.shortTitle}?</h2>
             <p>
-              דברו ישירות עם {SITE.ownerName} בטלפון או שלחו תמונה קצרה בוואטסאפ. {SITE.hours.summaryHebrew}.
+              דברו ישירות עם {SITE.ownerName} בטלפון או שלחו תמונה קצרה בוואטסאפ. <HoursSummary />.
             </p>
           </div>
           <div className="hero-cta-row">

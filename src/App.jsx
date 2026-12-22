@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { RouterProvider, RouteLink, useRouter } from './context/RouterContext.jsx';
 import { Header } from './components/Header.jsx';
@@ -43,8 +43,48 @@ function PageView({ stopMotion }) {
   );
 }
 
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 export function App({ initialPath = '/' }) {
   const [stopMotion, setStopMotion] = useState(false);
+  const [a11yOpen, setA11yOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const a11yReturnFocusRef = useRef(null);
+  const headerWrapRef = useRef(null);
+  const curtainRef = useRef(null);
+  const footerWrapRef = useRef(null);
+  const stickyBarWrapRef = useRef(null);
+
+  const handleOpenA11y = useCallback((triggerEl) => {
+    a11yReturnFocusRef.current = triggerEl || null;
+    setMenuOpen(false);
+    setA11yOpen(true);
+  }, []);
+
+  const handleCloseA11y = useCallback(() => {
+    setA11yOpen(false);
+  }, []);
+
+  const isOverlayOpen = menuOpen || a11yOpen;
+
+  useIsomorphicLayoutEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+    const root = document.documentElement;
+    root.classList.toggle('overlay-open', isOverlayOpen);
+
+    if (headerWrapRef.current) headerWrapRef.current.inert = a11yOpen;
+    [curtainRef.current, footerWrapRef.current, stickyBarWrapRef.current].forEach((el) => {
+      if (el) el.inert = isOverlayOpen;
+    });
+
+    return () => {
+      root.classList.remove('overlay-open');
+      if (headerWrapRef.current) headerWrapRef.current.inert = false;
+      [curtainRef.current, footerWrapRef.current, stickyBarWrapRef.current].forEach((el) => {
+        if (el) el.inert = false;
+      });
+    };
+  }, [isOverlayOpen, a11yOpen]);
 
   return (
     <MotionConfig reducedMotion={stopMotion ? 'always' : 'user'}>
@@ -53,15 +93,32 @@ export function App({ initialPath = '/' }) {
         <a href="#main-content" className="skip-link">
           דילוג לתוכן המרכזי
         </a>
-        <Header />
-        <div className="page-curtain">
+        <div ref={headerWrapRef}>
+          <Header
+            menuOpen={menuOpen}
+            setMenuOpen={setMenuOpen}
+            a11yOpen={a11yOpen}
+            onOpenA11y={handleOpenA11y}
+          />
+        </div>
+        <div ref={curtainRef} className="page-curtain">
           <main id="main-content" tabIndex={-1}>
             <PageView stopMotion={stopMotion} />
           </main>
         </div>
-        <Footer />
-        <MobileStickyBar />
-        <AccessibilityWidget onStopMotionChange={setStopMotion} />
+        <div ref={footerWrapRef}>
+          <Footer />
+        </div>
+        <div ref={stickyBarWrapRef}>
+          <MobileStickyBar />
+        </div>
+        <AccessibilityWidget
+          open={a11yOpen}
+          onOpen={handleOpenA11y}
+          onClose={handleCloseA11y}
+          returnFocusRef={a11yReturnFocusRef}
+          onStopMotionChange={setStopMotion}
+        />
       </RouterProvider>
     </MotionConfig>
   );

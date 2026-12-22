@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { normalizeRoutePath } from '../config/site.js';
 import { resolveRoute } from '../seo/routeMeta.js';
 
@@ -12,6 +12,19 @@ function prefersInstantScroll() {
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
+}
+
+function scrollToTopInstant() {
+  if (typeof window === 'undefined') return;
+  try {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  } catch {
+    const root = document.documentElement;
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
+  }
 }
 
 export function RouterProvider({ initialPath = '/', children }) {
@@ -31,6 +44,8 @@ export function RouterProvider({ initialPath = '/', children }) {
 
   const [navNonce, setNavNonce] = useState(0);
   const [contactDraft, setContactDraft] = useState(null);
+  const prevPathnameRef = useRef(pathname);
+  const skipNextTopScrollRef = useRef(false);
 
   const route = useMemo(() => resolveRoute(pathname), [pathname]);
 
@@ -42,6 +57,7 @@ export function RouterProvider({ initialPath = '/', children }) {
     const fullUrl = hashPart ? `${targetPath}#${hashPart}` : targetPath;
 
     if (targetPath !== currentPath) {
+      skipNextTopScrollRef.current = Boolean(hashPart || options.preserveScroll);
       window.history.pushState({}, '', fullUrl);
       setPathname(targetPath);
     } else if (hashPart || window.location.hash) {
@@ -53,11 +69,12 @@ export function RouterProvider({ initialPath = '/', children }) {
       setNavNonce((n) => n + 1);
     } else {
       setPendingHash('');
-      if (!options.preserveScroll) {
-        window.scrollTo({
-          top: 0,
-          behavior: prefersInstantScroll() ? 'auto' : 'smooth',
-        });
+      if (targetPath === currentPath && !options.preserveScroll) {
+        if (prefersInstantScroll()) {
+          scrollToTopInstant();
+        } else {
+          window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+        }
       }
     }
   }, []);
@@ -92,16 +109,34 @@ export function RouterProvider({ initialPath = '/', children }) {
     const onPopState = () => {
       const nextPath = normalizeRoutePath(window.location.pathname);
       const nextHash = window.location.hash ? window.location.hash.slice(1) : '';
+      skipNextTopScrollRef.current = Boolean(nextHash);
       setPathname(nextPath);
       setPendingHash(nextHash);
       setNavNonce((n) => n + 1);
-      if (!nextHash) {
-        window.scrollTo({ top: 0, behavior: 'auto' });
+      if (!nextHash && nextPath === prevPathnameRef.current) {
+        scrollToTopInstant();
       }
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (prevPathnameRef.current === pathname) return;
+    prevPathnameRef.current = pathname;
+
+    if (skipNextTopScrollRef.current) {
+      skipNextTopScrollRef.current = false;
+      return;
+    }
+
+    scrollToTopInstant();
+    const mainEl = document.getElementById('main-content');
+    if (mainEl) {
+      mainEl.focus({ preventScroll: true });
+    }
+  }, [pathname]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !pendingHash) return undefined;

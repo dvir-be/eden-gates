@@ -43,6 +43,7 @@ a {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -94,14 +95,26 @@ textarea {
   outline-offset: 4px;
 }
 
+#main-content:focus,
+.wizard-question:focus {
+  outline: none;
+}
+
 .site-header :focus-visible,
 .hero-section :focus-visible,
 .stack-section :focus-visible,
 .moss-section :focus-visible,
 .inner-hero-dark :focus-visible,
 .bottom-cta-band :focus-visible,
-.footer-reveal :focus-visible {
+.footer-reveal :focus-visible,
+.mobile-sticky-bar :focus-visible,
+.a11y-fab:focus-visible {
   outline-color: #facc15;
+}
+
+html.overlay-open,
+html.overlay-open body {
+  overflow: hidden;
 }
 
 .phone-ltr {
@@ -110,10 +123,15 @@ textarea {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .skip-link {
@@ -156,7 +174,8 @@ textarea {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: 28px;
+  padding-left: max(28px, env(safe-area-inset-left));
+  padding-right: max(28px, env(safe-area-inset-right));
 }
 
 .section {
@@ -289,6 +308,7 @@ textarea {
   align-items: center;
   gap: 8px;
   min-height: 44px;
+  max-width: 100%;
   font-family: var(--font-display);
   font-size: 0.94rem;
   font-weight: 500;
@@ -297,6 +317,11 @@ textarea {
   padding-bottom: 3px;
   width: max-content;
   transition: opacity 150ms ease;
+}
+
+.editorial-link svg,
+.hero-meta-item svg {
+  flex-shrink: 0;
 }
 
 .editorial-link:hover {
@@ -309,9 +334,13 @@ textarea {
   top: 0;
   inset-inline: 0;
   z-index: 95;
-  background-color: rgba(18, 18, 18, 0.92);
+  background-color: var(--c-dark);
   color: #ffffff;
   border-bottom: 1px solid rgba(227, 225, 220, 0.14);
+}
+
+.site-header.menu-open {
+  z-index: 120;
 }
 
 .header-inner {
@@ -349,6 +378,7 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 1px;
+  min-width: 0;
 }
 
 .brand-name {
@@ -357,6 +387,8 @@ textarea {
   font-weight: 600;
   color: #ffffff;
   line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .brand-sub {
@@ -432,6 +464,7 @@ textarea {
   border-bottom-color: #ffffff;
 }
 
+.header-a11y-btn,
 .mobile-menu-btn {
   display: none;
   align-items: center;
@@ -442,6 +475,13 @@ textarea {
   background: transparent;
   color: #ffffff;
   cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.header-a11y-btn:hover,
+.mobile-menu-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
 }
 
 .mobile-nav-drawer {
@@ -499,6 +539,12 @@ textarea {
   color: #ffffff;
   padding-top: calc(var(--header-height) + 48px);
   padding-bottom: 64px;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 }
 
 .hero-bg-img {
@@ -632,8 +678,9 @@ textarea {
 }
 
 .wizard-step-pill {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--c-accent);
   white-space: nowrap;
@@ -717,6 +764,7 @@ textarea {
   flex-direction: column;
   gap: 6px;
   margin-bottom: 14px;
+  min-width: 0;
 }
 
 .wizard-field label {
@@ -744,6 +792,17 @@ textarea {
 
 .field-input[dir='ltr'] {
   text-align: right;
+}
+
+select.field-input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: 40px;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 14px center;
+  background-size: 16px;
 }
 
 .field-input:focus {
@@ -839,7 +898,8 @@ textarea {
   width: 100%;
   max-width: 1320px;
   margin: 0 auto;
-  padding-inline: 28px;
+  padding-left: max(28px, env(safe-area-inset-left));
+  padding-right: max(28px, env(safe-area-inset-right));
   position: relative;
 }
 
@@ -858,7 +918,8 @@ textarea {
   border: 1px solid var(--color-border-dark);
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
-  height: 590px;
+  min-height: 590px;
+  height: auto;
   overflow: hidden;
   box-shadow: var(--shadow-card);
   transform-origin: center top;
@@ -915,10 +976,13 @@ textarea {
 
 .stack-card-img-wrap {
   position: relative;
+  min-height: 590px;
   overflow: hidden;
 }
 
 .stack-card-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -952,10 +1016,10 @@ textarea {
 .secondary-dark-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
   background-color: var(--c-dark-card);
   border: 1px solid var(--color-border-dark);
-  padding: 28px;
+  padding: 0;
+  overflow: hidden;
   text-decoration: none;
   color: var(--color-on-dark);
   transition: border-color 160ms ease, background-color 160ms ease;
@@ -964,6 +1028,36 @@ textarea {
 .secondary-dark-card:hover {
   border-color: var(--c-bg);
   background-color: #202020;
+}
+
+.secondary-dark-thumb-wrap {
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.secondary-dark-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.secondary-dark-thumb-barrier {
+  object-position: center 65%;
+}
+
+.secondary-dark-card:hover .secondary-dark-thumb {
+  transform: scale(1.04);
+}
+
+.secondary-dark-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
 }
 
 .secondary-dark-card h4 {
@@ -976,13 +1070,6 @@ textarea {
   color: var(--color-on-dark-muted);
   font-size: 0.94rem;
   font-weight: 300;
-}
-
-.secondary-dark-thumb {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Service Philosophy / Trust Proof (Editorial Hairline Grid on Stone #E3E1DC) */
@@ -1221,7 +1308,7 @@ textarea {
 
 .form-grid-2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -1375,8 +1462,14 @@ textarea {
 
 .inner-hero-photo img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: center;
+}
+
+.inner-hero-photo-wide img {
+  aspect-ratio: 16 / 9;
 }
 
 .inner-two-col {
@@ -1762,6 +1855,7 @@ a.city-tag:hover {
   max-width: 400px;
   max-height: 85vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--c-bg);
   color: var(--c-dark);
   border: 1.5px solid var(--c-dark);
@@ -1856,6 +1950,7 @@ html.a11y-underline-links a {
   text-decoration: underline !important;
 }
 
+html.a11y-stop-motion,
 html.a11y-stop-motion *,
 html.a11y-stop-motion *::before,
 html.a11y-stop-motion *::after {
@@ -1911,7 +2006,10 @@ html.a11y-high-contrast .inner-hero-dark,
 html.a11y-high-contrast .site-header,
 html.a11y-high-contrast .mobile-nav-drawer,
 html.a11y-high-contrast .mobile-sticky-bar,
+html.a11y-high-contrast .header-a11y-btn,
 html.a11y-high-contrast .mobile-menu-btn,
+html.a11y-high-contrast .hero-media,
+html.a11y-high-contrast .secondary-dark-thumb-wrap,
 html.a11y-high-contrast .wizard-panel,
 html.a11y-high-contrast .wizard-option-btn,
 html.a11y-high-contrast .wizard-summary-box,
@@ -1989,9 +2087,18 @@ html.a11y-high-contrast .field-input::placeholder {
   opacity: 1;
 }
 
+html.a11y-high-contrast :focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 3px;
+}
+
 html.a11y-high-contrast .field-input:focus {
   outline: 3px solid #ffffff !important;
   outline-offset: 2px;
+}
+
+html.a11y-high-contrast select.field-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 html.a11y-high-contrast .step-badge,
@@ -2052,6 +2159,7 @@ html.a11y-high-contrast .a11y-fab svg {
 
   .stack-card-inner {
     grid-template-columns: 1fr;
+    min-height: 0;
     height: auto;
   }
 
@@ -2062,7 +2170,16 @@ html.a11y-high-contrast .a11y-fab svg {
 
   .stack-card-img-wrap {
     order: -1;
-    aspect-ratio: 16 / 10;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .stack-card-img-wrap-wide {
+    aspect-ratio: 16 / 9;
+  }
+
+  .inner-hero-photo {
+    order: -1;
   }
 
   .stack-card-content {
@@ -2096,17 +2213,26 @@ html.a11y-high-contrast .a11y-fab svg {
   }
 
   body {
-    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  html.a11y-large-text body {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
 
   .container,
   .stack-cards-track {
-    padding-inline: 16px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
   }
 
   .section,
   .wizard-split-section {
-    padding-block: 60px;
+    padding-block: 48px;
+  }
+
+  .section-head {
+    margin-bottom: 28px;
   }
 
   .btn {
@@ -2117,6 +2243,14 @@ html.a11y-high-contrast .a11y-fab svg {
   .header-inner {
     gap: 10px;
     min-height: 64px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-a11y-btn {
+    display: inline-flex;
   }
 
   .brand-svg {
@@ -2135,22 +2269,133 @@ html.a11y-high-contrast .a11y-fab svg {
   }
 
   .mobile-nav-drawer {
-    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    position: fixed;
+    top: var(--header-height);
+    inset-inline: 0;
+    bottom: 0;
+    max-height: none;
+    z-index: 120;
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
   }
 
   .hero-section {
-    min-height: 88svh;
-    padding-top: calc(64px + 36px);
-    padding-bottom: 48px;
+    min-height: auto;
+    display: block;
+    padding-top: 64px;
+    padding-bottom: 0;
+  }
+
+  .hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+
+  .hero-bg-img {
+    position: static;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-scrim {
+    display: none;
+  }
+
+  .hero-content {
+    padding-block: 24px 32px;
+    gap: 16px;
+    text-align: start;
+    align-items: stretch;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8.6vw, 2.6rem);
+    line-height: 1.14;
+  }
+
+  .hero-subtitle {
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .hero-cta-row .btn,
+  .map-actions-row .btn {
+    width: 100%;
+  }
+
+  .hero-meta-strip {
+    justify-content: flex-start;
+    gap: 8px 18px;
+    margin-top: 6px;
+    padding-top: 14px;
+    font-size: 0.86rem;
+  }
+
+  .stack-section {
+    padding-block: 52px 48px;
+  }
+
+  .stack-header {
+    text-align: start;
+    margin-bottom: 32px;
+  }
+
+  .stack-header p {
+    margin-inline: 0;
   }
 
   .stack-card-slot {
     position: static;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
   .stack-card-content {
-    padding: 24px 20px;
+    padding: 22px 18px;
+  }
+
+  .secondary-dark-block {
+    margin-top: 44px;
+    padding-top: 36px;
+  }
+
+  .secondary-dark-body {
+    padding: 20px 18px 22px;
+  }
+
+  .inner-hero-dark {
+    padding-top: calc(64px + 14px);
+    padding-bottom: 36px;
+  }
+
+  .inner-hero-grid {
+    gap: 22px;
+  }
+
+  .breadcrumbs {
+    margin-bottom: 10px;
+    gap: 6px;
+    font-size: 0.84rem;
+  }
+
+  .direct-answer-box,
+  .direct-answer-box-light {
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    font-size: 0.96rem;
   }
 
   .philosophy-cards,
@@ -2168,26 +2413,54 @@ html.a11y-high-contrast .a11y-fab svg {
   }
 
   .map-actions-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
     padding: 16px 18px;
+  }
+
+  .bottom-cta-band {
+    padding-block: 44px;
+  }
+
+  .bottom-cta-inner {
+    gap: 18px;
   }
 
   .footer-reveal {
     position: relative;
-    padding-top: 56px;
+    padding-top: 44px;
+    padding-bottom: 24px;
+  }
+
+  .footer-hero-block {
+    padding-bottom: 32px;
+  }
+
+  .footer-hero-actions {
+    gap: 14px 20px;
+    margin-top: 18px;
+  }
+
+  .footer-grid {
+    padding-block: 28px;
+    gap: 24px;
   }
 
   .a11y-fab {
-    bottom: calc(82px + env(safe-area-inset-bottom));
-    inset-inline-end: 12px;
-    width: 44px;
-    height: 44px;
-    min-height: 44px;
-    padding: 0;
-    justify-content: center;
+    display: none;
   }
 
-  .a11y-fab span {
-    display: none;
+  .a11y-backdrop {
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .a11y-dialog {
+    max-height: 82vh;
+    max-height: 82svh;
+    padding: 20px;
   }
 
   .mobile-sticky-bar {
@@ -2196,9 +2469,10 @@ html.a11y-high-contrast .a11y-fab svg {
     inset-inline: 0;
     z-index: 110;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 8px;
-    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    padding: 10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
     background: var(--c-dark);
     border-top: 1px solid var(--color-border-dark);
   }
@@ -2206,16 +2480,45 @@ html.a11y-high-contrast .a11y-fab svg {
   .mobile-sticky-bar .btn {
     width: 100%;
     min-height: 46px;
+    padding: 10px 12px;
+    line-height: 1.3;
     font-size: 0.92rem;
+  }
+
+  .mobile-sticky-bar .btn-whatsapp {
+    border-color: rgba(236, 234, 228, 0.22);
+  }
+}
+
+@media (max-width: 680px) {
+  html.a11y-large-text .header-phone-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-phone-btn {
+    display: none;
   }
 }
 
 @media (max-width: 520px) {
-  .header-phone-btn {
-    display: none;
-  }
-
   .mobile-nav-ctas {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-inner {
+    gap: 8px;
+  }
+
+  .brand-svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .brand-name {
+    font-size: 0.88rem;
   }
 }

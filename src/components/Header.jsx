@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { Accessibility, Menu, Phone, MessageCircle, X } from 'lucide-react';
 import { SITE, buildWhatsAppUrl } from '../config/site.js';
 import { RouteLink, useRouter } from '../context/RouterContext.jsx';
 import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics.js';
@@ -21,33 +21,88 @@ function isNavItemActive(pathname, targetTo) {
   return pathname === targetTo;
 }
 
-export function Header() {
+export function Header({
+  menuOpen: controlledMenuOpen,
+  setMenuOpen: setControlledMenuOpen,
+  a11yOpen = false,
+  onOpenA11y,
+}) {
   const { pathname } = useRouter();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [internalMenuOpen, setInternalMenuOpen] = useState(false);
+  const menuOpen = typeof controlledMenuOpen === 'boolean' ? controlledMenuOpen : internalMenuOpen;
+  const setMenuOpen = setControlledMenuOpen || setInternalMenuOpen;
+  const headerRef = useRef(null);
+  const drawerRef = useRef(null);
   const menuBtnRef = useRef(null);
 
   useEffect(() => {
     setMenuOpen(false);
-  }, [pathname]);
+  }, [pathname, setMenuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
+    const drawerEl = drawerRef.current;
+    const headerEl = headerRef.current;
+    const focusableSelector =
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    if (drawerEl) {
+      const firstLink = drawerEl.querySelector(focusableSelector);
+      if (firstLink) firstLink.focus();
+    }
+
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         setMenuOpen(false);
         menuBtnRef.current?.focus();
+        return;
+      }
+      if (event.key === 'Tab' && headerEl) {
+        const focusables = Array.from(headerEl.querySelectorAll(focusableSelector)).filter(
+          (el) =>
+            el.isConnected &&
+            el.getClientRects().length > 0 &&
+            window.getComputedStyle(el).visibility !== 'hidden'
+        );
+        if (focusables.length > 0) {
+          const firstEl = focusables[0];
+          const lastEl = focusables[focusables.length - 1];
+          const active = document.activeElement;
+          if (!headerEl.contains(active)) {
+            event.preventDefault();
+            (event.shiftKey ? lastEl : firstEl).focus();
+          } else if (event.shiftKey && active === firstEl) {
+            event.preventDefault();
+            lastEl.focus();
+          } else if (!event.shiftKey && active === lastEl) {
+            event.preventDefault();
+            firstEl.focus();
+          }
+        }
       }
     };
+
+    const onPointerDown = (event) => {
+      if (headerEl && !headerEl.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    };
+
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [menuOpen]);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [menuOpen, setMenuOpen]);
 
   const waHref = buildWhatsAppUrl(
     'שלום עדן, אשמח לייעוץ או הצעת מחיר בנושא שער חשמלי / דלת מוסך.'
   );
 
   return (
-    <header className="site-header">
+    <header ref={headerRef} className={`site-header${menuOpen ? ' menu-open' : ''}`}>
       <div className="container header-inner">
         <RouteLink
           to="/"
@@ -93,12 +148,25 @@ export function Header() {
             <span>וואטסאפ</span>
           </a>
           <button
+            type="button"
+            className="header-a11y-btn"
+            aria-label="פתיחת תפריט נגישות והצהרת נגישות"
+            aria-haspopup="dialog"
+            aria-expanded={a11yOpen}
+            onClick={(event) => {
+              setMenuOpen(false);
+              onOpenA11y?.(event.currentTarget);
+            }}
+          >
+            <Accessibility size={20} strokeWidth={1.6} aria-hidden="true" />
+          </button>
+          <button
             ref={menuBtnRef}
             type="button"
             className="mobile-menu-btn"
             aria-label={menuOpen ? 'סגירת תפריט ניווט' : 'פתיחת תפריט ניווט'}
             aria-expanded={menuOpen}
-            aria-controls="mobile-nav-drawer"
+            aria-controls={menuOpen ? 'mobile-nav-drawer' : undefined}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
             {menuOpen ? (
@@ -111,7 +179,7 @@ export function Header() {
       </div>
 
       {menuOpen && (
-        <div id="mobile-nav-drawer" className="mobile-nav-drawer">
+        <div ref={drawerRef} id="mobile-nav-drawer" className="mobile-nav-drawer">
           <nav className="mobile-nav-list" aria-label="תפריט מובייל">
             <RouteLink
               to="/"
