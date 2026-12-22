@@ -199,9 +199,9 @@ export function FaultWizard() {
   };
 
   return (
-    <div className="wizard-panel" aria-labelledby="wizard-panel-heading">
+    <section className="wizard-panel" aria-labelledby="wizard-panel-heading">
       <div className="wizard-header">
-        <h3 id="wizard-panel-heading">בחרו מערכת וסוג תקלה</h3>
+        <h2 id="wizard-panel-heading">בדיקה מהירה או הצעת מחיר</h2>
         <span className="wizard-step-pill tabular-nums">שלב {step} מתוך 3</span>
       </div>
 
@@ -407,6 +407,6 @@ export function FaultWizard() {
           <span>אפשר לצרף תמונה או סרטון קצר מיד אחרי השליחה בוואטסאפ</span>
         </div>
       )}
-    </div>
+    </section>
   );
 }

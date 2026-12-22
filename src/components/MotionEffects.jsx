@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useInView, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 
 const EASE_ARCH = [0.22, 1, 0.36, 1];
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -26,36 +26,6 @@ export function ScrollProgressBar({ stopMotion = false }) {
       style={{ scaleX }}
       aria-hidden="true"
     />
-  );
-}
-
-export function HeroParallaxMedia({ stopMotion = false, children }) {
-  const ref = useRef(null);
-  const prefersReduced = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
-  const active = mounted && !stopMotion && !prefersReduced;
-
-  return (
-    <div ref={ref} className="hero-media">
-      <motion.div
-        className="hero-media-motion"
-        style={active ? { y, scale } : { y: '0%', scale: 1 }}
-      >
-        {children}
-      </motion.div>
-    </div>
   );
 }
 
@@ -103,7 +73,7 @@ export function RevealInView({
       transition={
         shouldHide || stopMotion || prefersReduced
           ? { duration: 0 }
-          : { duration: 0.48, delay, ease: EASE_ARCH }
+          : { duration: 0.38, delay, ease: EASE_ARCH }
       }
     >
       {children}

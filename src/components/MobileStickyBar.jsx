@@ -9,10 +9,10 @@ export function MobileStickyBar() {
     <div className="mobile-sticky-bar" role="region" aria-label="פעולות התקשרות מהירות">
       <a
         href={SITE.phoneHref}
-        className="btn btn-stone"
+        className="btn btn-primary"
         onClick={() => trackPhoneClick('mobile_sticky_bar')}
       >
-        <Phone size={17} strokeWidth={1.6} aria-hidden="true" />
+        <Phone size={18} aria-hidden="true" />
         <span>חייגו עכשיו</span>
       </a>
       <a
@@ -22,7 +22,7 @@ export function MobileStickyBar() {
         className="btn btn-whatsapp"
         onClick={() => trackWhatsAppClick('mobile_sticky_bar', 'quick_cta')}
       >
-        <MessageCircle size={17} strokeWidth={1.6} aria-hidden="true" />
+        <MessageCircle size={18} aria-hidden="true" />
         <span>וואטסאפ</span>
       </a>
     </div>

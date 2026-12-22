@@ -1,40 +1,77 @@
-import { ArrowLeft, Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
+import {
+  ArrowLeft,
+  Building2,
+  CheckCircle2,
+  Clock,
+  Factory,
+  Home,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+  Store,
+  Truck,
+  Wrench,
+} from 'lucide-react';
 import { SITE, buildWhatsAppUrl } from '../config/site.js';
+import { PRIMARY_SERVICES, SECONDARY_SERVICES } from '../data/services.js';
 import { AREAS } from '../data/areas.js';
 import { HOME_FAQS } from '../data/homeFaqs.js';
 import { RouteLink } from '../context/RouterContext.jsx';
 import { FaultWizard } from '../components/FaultWizard.jsx';
-import { StickyServiceStack } from '../components/StickyServiceStack.jsx';
 import { FaqAccordion } from '../components/FaqAccordion.jsx';
 import { ContactSection } from '../components/ContactSection.jsx';
 import { HoursSummary } from '../components/HoursSummary.jsx';
-import { HeroEntrance, HeroParallaxMedia, RevealInView } from '../components/MotionEffects.jsx';
+import { HeroEntrance, RevealInView } from '../components/MotionEffects.jsx';
 import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics.js';
 
-const PHILOSOPHY_POINTS = [
+const SEGMENTS = [
   {
-    title: 'ניידת שירות מאובזרת',
-    body: 'מגיעים עם ציוד אבחון וחלפים נפוצים (קפיצים, כבלים, עיניות בטיחות, קבלים ושלטים) לטיפול מהיר במקום.',
+    title: 'בתים פרטיים ווילות',
+    desc: 'דלתות חניה מתרוממות ושערי כניסה מעוצבים',
+    to: '/garage-doors/',
+    Icon: Home,
   },
   {
-    title: 'הצעת מחיר ברורה מראש',
-    body: 'מסבירים בפשטות מה התקלה ומה נדרש לתקן או להתקין, ונותנים הצעת מחיר מסודרת לפני שמתחילים לעבוד.',
+    title: 'בנייני מגורים וועדי בתים',
+    desc: 'מחסומי זרוע, פתיחה סלולרית ומנועים לעומס גבוה',
+    to: '/arm-barriers/',
+    Icon: Building2,
   },
   {
-    title: 'בטיחות לפני הכול',
-    body: 'כל תיקון או התקנה מסתיימים בבדיקת תנועה חלקה, איזון משקל, האטה רכה וכיול עיניות בטיחות.',
+    title: 'עסקים ומתחמי מסחר',
+    desc: 'תריסי גלילה חשמליים, תריסי אש ושירות שוטף',
+    to: '/rolling-shutters/',
+    Icon: Store,
   },
   {
-    title: 'קשר אישי בלי מתווכים',
-    body: 'בלי מוקדים ובלי טלפון שבור: מדברים ישירות עם עדן בניטה מהשיחה הראשונה ועד למסירה.',
+    title: 'מפעלים ותעשייה',
+    desc: 'שערים כבדים, קונזוליים ותיקוני מנועים ובקרה',
+    to: '/electric-gates/',
+    Icon: Factory,
+  },
+];
+
+const TRUST_POINTS = [
+  {
+    Icon: Wrench,
+    title: 'קשר אישי וישיר עם עדן בניטה',
+    body: 'מדברים ישירות עם הטכנאי שמגיע לשטח, בלי מוקדים ובלי טלפון שבור מהשיחה הראשונה ועד למסירה.',
   },
   {
-    title: 'פריסה ארצית ממודיעין',
-    body: 'מרכז השירות בישפרו סנטר מודיעין (סמוך לכביש 431 וכביש 1) מאפשר הגעה מהירה לכל אזורי הארץ.',
+    Icon: Truck,
+    title: 'ניידת שירות מאובזרת וטיפול מהיר במקום',
+    body: 'מגיעים עם ציוד אבחון וחלפים נפוצים (קפיצים, כבלים, עיניות בטיחות, קבלים, שלטים ומנועים) כדי לפתור את התקלה בביקור אחד.',
   },
   {
-    title: 'עסק שומר שבת',
-    body: "זמינים א'-ה' בין 07:00 ל-20:00 ובימי שישי בין 07:00 ל-14:00. בשבת ובחגים העסק סגור.",
+    Icon: ShieldCheck,
+    title: 'בטיחות מלאה והצעת מחיר ברורה מראש',
+    body: 'כל תיקון או התקנה מתחילים בהסבר פשוט והצעת מחיר מסודרת לפני שמתחילים לעבוד, ומסתיימים בבדיקת איזון, האטה רכה וכיול עיניות בטיחות.',
+  },
+  {
+    Icon: MapPin,
+    title: 'פריסה ארצית ממרכז השירות במודיעין',
+    body: 'מרכז השירות בישפרו סנטר מודיעין (סמוך לכביש 431 וכביש 1) מאפשר הגעה מהירה למודיעין, המרכז, השפלה, ירושלים ושאר הארץ.',
   },
 ];
 
@@ -42,12 +79,12 @@ const PROCESS_STEPS = [
   {
     num: '01',
     title: 'מדברים בטלפון או שולחים תמונה',
-    body: 'חייגו 050-627-2090 או שלחו תמונה או סרטון קצר בוואטסאפ. לרוב נזהה את התקלה כבר לפני ההגעה.',
+    body: 'חייגו 050-627-2090 או מלאו את הבדיקה המהירה ב-3 שלבים. תמונה או סרטון קצר בוואטסאפ עוזרים לזהות את התקלה כבר לפני ההגעה.',
   },
   {
     num: '02',
     title: 'אבחון והצעת מחיר מסודרת',
-    body: 'בודקים את השער או דלת המוסך ומסכמים מחיר ולוח זמנים ברור לפני תחילת העבודה.',
+    body: 'בודקים את השער או דלת המוסך, מסבירים בפשטות מה נדרש ומסכמים מחיר ולוח זמנים ברור לפני תחילת העבודה.',
   },
   {
     num: '03',
@@ -56,8 +93,8 @@ const PROCESS_STEPS = [
   },
   {
     num: '04',
-    title: 'בדיקת בטיחות ומסירה',
-    body: 'בדיקת פעולה שקטה, כיול גבולות ועיניות בטיחות, והסבר קצר על פתיחה ידנית בחירום.',
+    title: 'בדיקת בטיחות מלאה ומסירה',
+    body: 'בדיקת פעולה שקטה, איזון משקל, כיוון גבולות ועיניות בטיחות, והסבר קצר על פתיחה ידנית בחירום.',
   },
 ];
 
@@ -69,39 +106,29 @@ export function HomePage({ stopMotion = false }) {
   return (
     <>
       <section className="hero-section">
-        <HeroParallaxMedia stopMotion={stopMotion}>
-          <img
-            src="/images/hero-garage-door.jpg"
-            alt="דלת חניה מתרוממת מפנלים חלקים בגוון אנתרציט בבית פרטי מודרני בישראל"
-            className="hero-bg-img"
-            width="1440"
-            height="810"
-            loading="eager"
-            fetchpriority="high"
-          />
-          <div className="hero-scrim" aria-hidden="true" />
-        </HeroParallaxMedia>
-
-        <div className="container">
-          <div className="hero-content">
+        <div className="container hero-grid">
+          <div className="hero-copy-col">
             <HeroEntrance delay={0}>
-              <h1 className="hero-title">תיקון מהיר. התקנה מדויקת.</h1>
+              <h1 className="hero-title">
+                דלתות חניה מתרוממות ושערים חשמליים:{' '}
+                <span className="hero-title-accent">תיקון מהיר והתקנה בהתאמה אישית</span>
+              </h1>
             </HeroEntrance>
 
-            <HeroEntrance delay={0.08}>
+            <HeroEntrance delay={0.07}>
               <p className="hero-subtitle">
-                טכנאי שערים חשמליים ודלתות מוסך מתרוממות מפנלים מבודדים: תיקון תקלות, החלפת קפיצים ומנועים והתקנות בהתאמה אישית לבתים פרטיים, ועדי בתים ועסקים בכל הארץ.
+                טכנאי שערים חשמליים ודלתות מוסך מפנלים מבודדים בשירות אישי של {SITE.ownerName}, לבתים פרטיים, ועדי בתים ועסקים בכל הארץ. תיקון תקלות, החלפת קפיצים ומנועים, שלטים, עיניות בטיחות, מחסומי זרוע ותריסי גלילה.
               </p>
             </HeroEntrance>
 
-            <HeroEntrance delay={0.14} className="hero-cta-wrap">
+            <HeroEntrance delay={0.13}>
               <div className="hero-cta-row">
                 <a
                   href={SITE.phoneHref}
-                  className="btn btn-stone"
+                  className="btn btn-primary"
                   onClick={() => trackPhoneClick('hero')}
                 >
-                  <Phone size={17} strokeWidth={1.6} aria-hidden="true" />
+                  <Phone size={18} aria-hidden="true" />
                   <span>
                     חייגו עכשיו <span className="phone-ltr">{SITE.phoneDisplay}</span>
                   </span>
@@ -110,23 +137,23 @@ export function HomePage({ stopMotion = false }) {
                   href={heroWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-outline-light"
+                  className="btn btn-whatsapp"
                   onClick={() => trackWhatsAppClick('hero', 'photo_quote')}
                 >
-                  <MessageCircle size={17} strokeWidth={1.6} aria-hidden="true" />
+                  <MessageCircle size={18} aria-hidden="true" />
                   <span>שלחו תמונה בוואטסאפ</span>
                 </a>
               </div>
             </HeroEntrance>
 
-            <HeroEntrance delay={0.2} className="hero-meta-wrap">
+            <HeroEntrance delay={0.18}>
               <div className="hero-meta-strip">
                 <span className="hero-meta-item">
-                  <MapPin size={16} strokeWidth={1.6} aria-hidden="true" />
+                  <MapPin size={17} aria-hidden="true" />
                   <span>פריסה ארצית (מרכז שירות בישפרו סנטר מודיעין)</span>
                 </span>
                 <span className="hero-meta-item tabular-nums">
-                  <Clock size={16} strokeWidth={1.6} aria-hidden="true" />
+                  <Clock size={17} aria-hidden="true" />
                   <span>
                     <HoursSummary />
                   </span>
@@ -134,93 +161,213 @@ export function HomePage({ stopMotion = false }) {
               </div>
             </HeroEntrance>
           </div>
-        </div>
-      </section>
 
-      <section className="wizard-split-section" aria-labelledby="wizard-intro-heading">
-        <div className="container wizard-split-grid">
-          <RevealInView stopMotion={stopMotion} className="wizard-intro-col">
-            <h2 id="wizard-intro-heading">בדיקת תקלה או הצעת מחיר ב-3 שלבים פשוטים</h2>
-            <p className="wizard-intro-text">
-              השער החשמלי לא נפתח? קפיץ נשבר בדלת המוסך? מתכננים דלת חניה חדשה? בחרו את סוג המערכת והתקלה, ותקבלו הודעה מוכנה ישירות לוואטסאפ של {SITE.ownerName}.
-            </p>
-            <p className="wizard-safety-note">
-              חשוב לבטיחות: אם קפיץ נשבר, כבל נקרע או שהדלת עקומה, אל תפעילו את המנוע ואל תנסו להרים את הדלת בכוח.
-            </p>
-          </RevealInView>
-
-          <RevealInView stopMotion={stopMotion} delay={0.08}>
+          <HeroEntrance delay={0.1}>
             <FaultWizard />
+          </HeroEntrance>
+        </div>
+      </section>
+
+      <section className="hero-showcase-band" aria-label="תצוגת דלת חניה מתרוממת בבית פרטי בישראל">
+        <div className="container">
+          <RevealInView stopMotion={stopMotion}>
+            <figure className="hero-photo-frame" style={{ margin: 0 }}>
+              <img
+                src="/images/hero-garage-door.jpg"
+                alt="דלת חניה מתרוממת מפנלים חלקים בגוון אנתרציט בבית פרטי מודרני בישראל"
+                width="1440"
+                height="810"
+                loading="eager"
+                fetchpriority="high"
+              />
+              <figcaption className="hero-photo-caption">
+                <span>דלתות חניה מתרוממות, שערים חשמליים ומנועים בסטנדרט אדריכלי</span>
+                <RouteLink to="/garage-doors/" className="hero-caption-link">
+                  לעמוד דלתות מוסך
+                </RouteLink>
+              </figcaption>
+            </figure>
           </RevealInView>
         </div>
       </section>
 
-      <StickyServiceStack stopMotion={stopMotion} />
+      <nav className="segment-strip" aria-label="תחומי פעילות לפי סוג מבנה">
+        <div className="container">
+          <div className="segment-grid">
+            {SEGMENTS.map(({ title, desc, to, Icon }) => (
+              <RouteLink key={title} to={to} className="segment-item">
+                <span className="segment-icon" aria-hidden="true">
+                  <Icon size={21} />
+                </span>
+                <span>
+                  <span className="segment-title" style={{ display: 'block' }}>
+                    {title}
+                  </span>
+                  <span className="segment-desc" style={{ display: 'block' }}>
+                    {desc}
+                  </span>
+                </span>
+              </RouteLink>
+            ))}
+          </div>
+        </div>
+      </nav>
 
-      <section className="section section-stone" aria-labelledby="trust-heading">
-        <div className="container philosophy-grid">
-          <RevealInView stopMotion={stopMotion} className="philosophy-col">
-            <h2 id="trust-heading">שירות אישי ומקצועי של {SITE.ownerName}</h2>
-            <p className="philosophy-lead">
-              בין אם השער נתקע בבוקר בדרך לעבודה ובין אם אתם מתכננים דלת חניה מתרוממת חדשה לבית, אתם מדברים ישירות עם הטכנאי שמגיע אליכם לשטח. עבודה נקייה, חלקים איכותיים והצעת מחיר ברורה מראש.
+      <section id="services" className="section" aria-labelledby="services-heading">
+        <div className="container">
+          <RevealInView stopMotion={stopMotion} className="section-head">
+            <h2 id="services-heading">השירותים המרכזיים שלנו</h2>
+            <p>
+              בחרו את סוג השער או הדלת כדי לראות אילו תקלות אנחנו פותרים, מה אפשר לבדוק לבד לפני שמזמינים טכנאי ואיך לשלוח לנו תמונה מהירה בוואטסאפ.
             </p>
-            <a
-              href={SITE.phoneHref}
-              className="editorial-link"
-              onClick={() => trackPhoneClick('philosophy_section')}
-            >
-              <span>מדברים ישירות עם עדן</span>
-              <ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" />
-            </a>
           </RevealInView>
 
-          <div className="philosophy-cards">
-            {PHILOSOPHY_POINTS.map((item, idx) => (
+          <div className="primary-services-grid">
+            {PRIMARY_SERVICES.map((service, idx) => {
+              const isWide = service.imageWidth / service.imageHeight > 1.5;
+              return (
+                <RevealInView
+                  key={service.slug}
+                  stopMotion={stopMotion}
+                  delay={Math.min(idx * 0.06, 0.18)}
+                  className="card-reveal-cell"
+                >
+                  <RouteLink to={service.path} className="service-photo-card">
+                    <div
+                      className={`service-photo-wrap${isWide ? ' service-photo-wrap-wide' : ''}`}
+                    >
+                      <img
+                        src={service.image}
+                        alt={service.imageAlt}
+                        width={service.imageWidth}
+                        height={service.imageHeight}
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="service-card-body">
+                      <h3>{service.shortTitle}</h3>
+                      <p>{service.summary}</p>
+                      <span className="service-card-cta">
+                        <span>למדריך התקלות ופרטי השירות</span>
+                        <ArrowLeft size={16} aria-hidden="true" />
+                      </span>
+                    </div>
+                  </RouteLink>
+                </RevealInView>
+              );
+            })}
+          </div>
+
+          <h3 className="secondary-services-head">שירותים משלימים לבניינים, עסקים ותעשייה</h3>
+          <div className="secondary-services-grid">
+            {SECONDARY_SERVICES.map((service, idx) => (
               <RevealInView
-                key={item.title}
+                key={service.slug}
                 stopMotion={stopMotion}
-                delay={Math.min(idx * 0.05, 0.2)}
+                delay={idx * 0.07}
+                className="card-reveal-cell"
               >
-                <article className="philosophy-card">
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </article>
+                <RouteLink to={service.path} className="secondary-service-row">
+                  <img
+                    src={service.image}
+                    alt={service.imageAlt}
+                    width={service.imageWidth}
+                    height={service.imageHeight}
+                    className={
+                      service.slug === 'arm-barriers' ? 'secondary-img-barrier' : undefined
+                    }
+                    loading="lazy"
+                  />
+                  <div className="secondary-service-content">
+                    <h4>{service.shortTitle}</h4>
+                    <p>{service.summary}</p>
+                    <span className="service-card-cta">
+                      <span>לעמוד השירות המלא</span>
+                      <ArrowLeft size={15} aria-hidden="true" />
+                    </span>
+                  </div>
+                </RouteLink>
               </RevealInView>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section moss-section" aria-labelledby="process-heading">
+      <section className="section section-low" aria-labelledby="trust-heading">
         <div className="container">
           <RevealInView stopMotion={stopMotion} className="section-head">
-            <h2 id="process-heading">כך השירות עובד</h2>
+            <h2 id="trust-heading">למה לקוחות בוחרים בעדן שערים חשמליים</h2>
             <p>
-              מהשיחה או התמונה הראשונה בוואטסאפ ועד שהשער או הדלת עובדים חלק, שקט ובטוח.
+              עבודה נקייה, מקצועית ובטיחותית שנמדדת בתוצאה בשטח ובשער שעובד חלק ושקט לאורך שנים.
             </p>
           </RevealInView>
 
-          <ol className="process-list">
+          <div className="trust-split">
+            <RevealInView stopMotion={stopMotion} className="trust-visual-block">
+              <img
+                src="/images/gate-motor-hardware.jpg"
+                alt="מנוע חשמלי לשער הזזה עם פס שיניים מגולוון ועינית בטיחות"
+                width="1440"
+                height="1080"
+                loading="lazy"
+              />
+              <div className="trust-owner-note">
+                <strong>מענה אישי של {SITE.ownerName}:</strong> כל שער או דלת חניה עוברים בדיקת איזון, כיוון כוח ובדיקת עיניות בטיחות לפני המסירה.
+              </div>
+            </RevealInView>
+
+            <ul className="trust-list">
+              {TRUST_POINTS.map(({ Icon, title, body }, idx) => (
+                <li key={title} className="trust-list-item">
+                  <span className="trust-icon-box" aria-hidden="true">
+                    <Icon size={21} />
+                  </span>
+                  <RevealInView stopMotion={stopMotion} delay={Math.min(idx * 0.05, 0.15)}>
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                  </RevealInView>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-anthracite" aria-labelledby="process-heading">
+        <div className="container">
+          <RevealInView stopMotion={stopMotion} className="section-head">
+            <h2 id="process-heading">איך עובד השירות ב-4 שלבים ברורים</h2>
+            <p style={{ color: '#CBD5E1' }}>
+              מהרגע שפניתם ועד שהדלת או השער נפתחים חלק, שקט ובטוח.
+            </p>
+          </RevealInView>
+
+          <div className="process-grid">
             {PROCESS_STEPS.map((step, idx) => (
-              <li key={step.num} className="process-item">
-                <RevealInView stopMotion={stopMotion} delay={idx * 0.07}>
-                  <span className="process-num" aria-hidden="true">
+              <RevealInView
+                key={step.num}
+                stopMotion={stopMotion}
+                delay={idx * 0.06}
+                className="card-reveal-cell"
+              >
+                <div className="process-step">
+                  <span className="process-step-num" aria-hidden="true">
                     {step.num}
                   </span>
                   <h3>{step.title}</h3>
                   <p>{step.body}</p>
-                </RevealInView>
-              </li>
+                </div>
+              </RevealInView>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 
-      <section id="areas" className="section section-stone areas-band" aria-labelledby="areas-heading">
+      <section id="areas" className="section" aria-labelledby="areas-heading">
         <div className="container">
           <RevealInView stopMotion={stopMotion} className="section-head">
-            <h2 id="areas-heading">שירות בפריסה ארצית</h2>
-            <p className="areas-lead">
+            <h2 id="areas-heading">שירות בפריסה ארצית ממודיעין לכל הארץ</h2>
+            <p>
               יוצאים מרחוב הסתת 20 בישפרו סנטר מודיעין ומגיעים לבתים פרטיים, ועדי בתים ועסקים בכל הארץ. בחרו אזור לפרטים:
             </p>
           </RevealInView>
@@ -241,9 +388,9 @@ export function HomePage({ stopMotion = false }) {
                   <p className="area-cities-preview">
                     {area.cities.slice(0, 7).join(', ')} ועוד.
                   </p>
-                  <span className="editorial-link" style={{ marginTop: 'auto' }}>
+                  <span className="service-card-cta">
                     <span>לפרטים על האזור</span>
-                    <ArrowLeft size={15} strokeWidth={1.6} aria-hidden="true" />
+                    <ArrowLeft size={15} aria-hidden="true" />
                   </span>
                 </RouteLink>
               </RevealInView>
@@ -252,20 +399,21 @@ export function HomePage({ stopMotion = false }) {
         </div>
       </section>
 
-      <section id="faq" className="section section-stone" aria-labelledby="faq-heading">
-        <div className="container faq-split">
-          <RevealInView stopMotion={stopMotion} className="section-head faq-intro-head">
+      <section id="faq" className="section section-low" aria-labelledby="faq-heading">
+        <div className="container">
+          <RevealInView stopMotion={stopMotion} className="section-head">
             <h2 id="faq-heading">שאלות נפוצות</h2>
-            <p style={{ marginBottom: 20 }}>
-              לא בטוחים למה השער נתקע? שלחו תמונה או סרטון קצר בוואטסאפ ונכוון אתכם מיד.
+            <p>
+              תשובות ישירות לשאלות הנפוצות ביותר על תיקון והתקנת דלתות מוסך, שערים חשמליים, קפיצים, מנועים ושעות פעילות.
             </p>
-            <RouteLink to="/guides/" className="editorial-link">
-              <span>לכל המדריכים המקצועיים שלנו</span>
-              <ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" />
-            </RouteLink>
           </RevealInView>
-
           <FaqAccordion items={HOME_FAQS} />
+          <div style={{ marginTop: 24 }}>
+            <RouteLink to="/guides/" className="btn btn-outline faq-guides-cta">
+              <CheckCircle2 size={17} aria-hidden="true" />
+              <span>לכל המדריכים המקצועיים שלנו</span>
+            </RouteLink>
+          </div>
         </div>
       </section>
 

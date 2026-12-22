@@ -1,38 +1,45 @@
-/* Industrial-Minimalist Stone, Charcoal, and Deep Moss Tokens for Eden Electric Gates */
+/* Architectural Light Steel design tokens for Eden Electric Gates */
 :root {
-  --c-bg: #e3e1dc;
-  --c-bg-deep: #d8d6cf;
-  --c-bg-elevated: #eceae4;
-  --c-dark: #121212;
-  --c-dark-card: #1a1a1a;
-  --c-dark-footer: #111111;
-  --c-accent: #374336;
-  --c-accent-hover: #273226;
-  --c-accent-soft: #2e3a2d;
-  --c-whatsapp: #1e5631;
-  --c-whatsapp-hover: #174426;
+  --color-bg: #ffffff;
+  --color-surface-low: #f3f5f8;
+  --color-surface-mid: #e8edf4;
 
-  --color-ink: #121212;
-  --color-ink-secondary: #333531;
-  --color-ink-muted: #464843;
-  --color-on-dark: #eceae4;
-  --color-on-dark-muted: #c2bfb6;
-  --color-border: rgba(18, 18, 18, 0.22);
-  --color-border-subtle: rgba(18, 18, 18, 0.12);
-  --color-border-dark: rgba(236, 234, 228, 0.18);
-  --color-control-border: rgba(18, 18, 18, 0.54);
-  --color-input-border: #464843;
+  --color-primary: #002465;
+  --color-primary-hover: #14377a;
+  --color-primary-tint: #eef3fc;
+  --color-primary-border: #c5d6f5;
 
-  --color-error: #991b1b;
-  --color-error-tint: #f5e6e6;
-  --color-success-tint: #dce6dc;
+  --color-anthracite: #1e242b;
+  --color-anthracite-soft: #2a323c;
+  --color-on-anthracite: #f8fafc;
+  --color-on-anthracite-muted: #cbd5e1;
 
-  --font-display: 'Rubik', 'Heebo', sans-serif;
-  --font-body: 'Heebo', 'Rubik', sans-serif;
+  --color-whatsapp: #15803d;
+  --color-whatsapp-hover: #146c34;
+  --color-whatsapp-tint: #ecfdf3;
+
+  --color-ink: #0b1c30;
+  --color-ink-secondary: #3f4b5b;
+  --color-ink-muted: #526072;
+  --color-border: #cbd5e1;
+  --color-border-subtle: #e2e8f0;
+  --color-input-border: #64748b;
+  --color-error: #b91c1c;
+  --color-error-tint: #fef2f2;
+
+  --font-display: 'Heebo', 'Assistant', sans-serif;
+  --font-body: 'Assistant', 'Heebo', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
 
-  --shadow-card: 0 24px 50px -12px rgba(0, 0, 0, 0.65);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
 
-  --container-max: 1320px;
-  --header-height: 74px;
+  --shadow-sm: 0 2px 6px rgba(11, 28, 48, 0.06);
+  --shadow-md: 0 10px 28px rgba(11, 28, 48, 0.09);
+  --shadow-lg: 0 18px 42px rgba(11, 28, 48, 0.14);
+
+  --container-max: 1240px;
+  --header-height: 76px;
 }

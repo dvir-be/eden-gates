@@ -16,7 +16,7 @@ export function ServicePage({ service }) {
 
   return (
     <>
-      <section className="inner-hero-dark">
+      <section className="inner-hero">
         <div className="container">
           <nav className="breadcrumbs" aria-label="פירורי לחם">
             <RouteLink to="/">דף הבית</RouteLink>
@@ -30,19 +30,19 @@ export function ServicePage({ service }) {
 
               <div className="direct-answer-box">
                 <div className="direct-answer-label">
-                  <Info size={16} strokeWidth={1.6} aria-hidden="true" />
+                  <Info size={16} aria-hidden="true" />
                   <span>בקצרה על השירות</span>
                 </div>
                 <p>{service.directAnswer}</p>
               </div>
 
-              <div className="hero-cta-row" style={{ justifyContent: 'flex-start' }}>
+              <div className="hero-cta-row">
                 <a
                   href={SITE.phoneHref}
-                  className="btn btn-stone"
+                  className="btn btn-primary"
                   onClick={() => trackPhoneClick(`service_hero_${service.slug}`)}
                 >
-                  <Phone size={17} strokeWidth={1.6} aria-hidden="true" />
+                  <Phone size={18} aria-hidden="true" />
                   <span>
                     חייגו עכשיו <span className="phone-ltr">{SITE.phoneDisplay}</span>
                   </span>
@@ -51,10 +51,10 @@ export function ServicePage({ service }) {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-outline-light"
+                  className="btn btn-whatsapp"
                   onClick={() => trackWhatsAppClick(`service_hero_${service.slug}`, service.shortTitle)}
                 >
-                  <MessageCircle size={17} strokeWidth={1.6} aria-hidden="true" />
+                  <MessageCircle size={18} aria-hidden="true" />
                   <span>שליחת תמונה בוואטסאפ</span>
                 </a>
               </div>
@@ -74,20 +74,19 @@ export function ServicePage({ service }) {
         </div>
       </section>
 
-      <section className="section section-stone">
+      <section className="section">
         <div className="container inner-two-col">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 44 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
             <div>
-              <h2 style={{ fontSize: '1.7rem', fontWeight: 600, marginBottom: 16 }}>
+              <h2 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: 14 }}>
                 מה כולל השירות
               </h2>
               <ul className="troubleshoot-list">
                 {service.highlights.map((item) => (
                   <li key={item}>
                     <CheckCircle2
-                      size={19}
-                      strokeWidth={1.7}
-                      style={{ color: 'var(--c-accent)', marginTop: 2 }}
+                      size={20}
+                      style={{ color: 'var(--color-primary)', marginTop: 2 }}
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -97,7 +96,7 @@ export function ServicePage({ service }) {
             </div>
 
             <div>
-              <h2 style={{ fontSize: '1.7rem', fontWeight: 600, marginBottom: 16 }}>
+              <h2 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: 14 }}>
                 תקלות ושירותים נפוצים שאנו פותרים
               </h2>
               <div className="faults-list">
@@ -111,7 +110,7 @@ export function ServicePage({ service }) {
             </div>
 
             <div>
-              <h2 style={{ fontSize: '1.7rem', fontWeight: 600, marginBottom: 16 }}>
+              <h2 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: 14 }}>
                 מה כדאי לבדוק לבד לפני שמזמינים טכנאי
               </h2>
               <ol className="troubleshoot-list">
@@ -134,16 +133,16 @@ export function ServicePage({ service }) {
         </div>
       </section>
 
-      <section className="section section-concrete" aria-labelledby="service-faq-heading">
-        <div className="container faq-split">
-          <div className="section-head" style={{ marginBottom: 0 }}>
+      <section className="section section-low" aria-labelledby="service-faq-heading">
+        <div className="container">
+          <div className="section-head">
             <h2 id="service-faq-heading">שאלות נפוצות: {service.shortTitle}</h2>
           </div>
           <FaqAccordion items={service.faqs} />
         </div>
       </section>
 
-      <section className="section section-stone" aria-labelledby="related-services-heading">
+      <section className="section" aria-labelledby="related-services-heading">
         <div className="container">
           <div className="section-head">
             <h2 id="related-services-heading">שירותים נוספים ואזורי פעילות</h2>
@@ -152,14 +151,14 @@ export function ServicePage({ service }) {
             </p>
           </div>
 
-          <div className="areas-grid" style={{ marginBottom: 28 }}>
+          <div className="areas-grid" style={{ marginBottom: 24 }}>
             {otherServices.map((rel) => (
               <RouteLink key={rel.slug} to={rel.path} className="area-link-card">
                 <h3>{rel.shortTitle}</h3>
                 <p className="area-cities-preview">{rel.summary}</p>
-                <span className="editorial-link" style={{ marginTop: 'auto' }}>
+                <span className="service-card-cta">
                   <span>לעמוד השירות</span>
-                  <ArrowLeft size={15} strokeWidth={1.6} aria-hidden="true" />
+                  <ArrowLeft size={15} aria-hidden="true" />
                 </span>
               </RouteLink>
             ))}
@@ -186,20 +185,20 @@ export function ServicePage({ service }) {
           <div className="hero-cta-row">
             <a
               href={SITE.phoneHref}
-              className="btn btn-stone"
+              className="btn btn-outline-light"
               onClick={() => trackPhoneClick(`service_bottom_${service.slug}`)}
             >
-              <Phone size={17} strokeWidth={1.6} aria-hidden="true" />
+              <Phone size={18} aria-hidden="true" />
               <span className="phone-ltr">{SITE.phoneDisplay}</span>
             </a>
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline-light"
+              className="btn btn-whatsapp"
               onClick={() => trackWhatsAppClick(`service_bottom_${service.slug}`, service.shortTitle)}
             >
-              <MessageCircle size={17} strokeWidth={1.6} aria-hidden="true" />
+              <MessageCircle size={18} aria-hidden="true" />
               <span>פתיחת וואטסאפ</span>
             </a>
           </div>

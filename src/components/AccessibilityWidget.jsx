@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Accessibility, RotateCcw, X } from 'lucide-react';
 import { SITE } from '../config/site.js';
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 const DEFAULT_PREFS = {
   largeText: false,
@@ -27,6 +29,7 @@ function sanitizePrefs(parsed) {
 
 export function AccessibilityWidget({
   open: controlledOpen,
+  inertFab = false,
   onOpen,
   onClose,
   returnFocusRef,
@@ -41,6 +44,17 @@ export function AccessibilityWidget({
   const dialogRef = useRef(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+
+  useIsomorphicLayoutEffect(() => {
+    if (triggerRef.current) {
+      triggerRef.current.inert = Boolean(inertFab);
+    }
+    return () => {
+      if (triggerRef.current) {
+        triggerRef.current.inert = false;
+      }
+    };
+  }, [inertFab]);
 
   const isVisibleFocusable = (el) => {
     if (!el || !el.isConnected || typeof window === 'undefined') return false;

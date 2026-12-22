@@ -34,8 +34,7 @@ export const SITE = {
     wazeUrl: 'https://waze.com/ul?ll=31.8860792,34.9617894&navigate=yes',
   },
   hours: {
-    summaryHebrew: "א'-ה' 07:00-20:00 | ו' 07:00-14:00 | עסק שומר\u00A0שבת",
-    // Same text split into parts that must never break across lines on phones.
+    // Split into parts that must never break across lines on phones.
     summarySegments: ["א'-ה' 07:00-20:00", "ו' 07:00-14:00", 'עסק שומר שבת'],
     weekdaysLabel: "ימים א'-ה'",
     weekdaysTime: '07:00-20:00',

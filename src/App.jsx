@@ -27,15 +27,15 @@ function PageView({ stopMotion }) {
   }
 
   return (
-    <section className="inner-hero-dark">
+    <section className="inner-hero">
       <div className="container" style={{ maxWidth: 680 }}>
-        <h1 style={{ fontSize: '2.2rem', fontWeight: 600, marginBottom: 14 }}>
+        <h1 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: 14 }}>
           העמוד שחיפשתם לא נמצא
         </h1>
-        <p style={{ color: 'var(--color-on-dark-muted)', marginBottom: 24 }}>
+        <p style={{ color: 'var(--color-ink-secondary)', marginBottom: 24 }}>
           ייתכן שהקישור השתנה. תוכלו לחזור לדף הבית או לפנות ישירות לעדן שערים חשמליים.
         </p>
-        <RouteLink to="/" className="btn btn-stone">
+        <RouteLink to="/" className="btn btn-primary">
           חזרה לדף הבית
         </RouteLink>
       </div>
@@ -50,6 +50,7 @@ export function App({ initialPath = '/' }) {
   const [a11yOpen, setA11yOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const a11yReturnFocusRef = useRef(null);
+  const skipLinkRef = useRef(null);
   const headerWrapRef = useRef(null);
   const curtainRef = useRef(null);
   const footerWrapRef = useRef(null);
@@ -72,6 +73,7 @@ export function App({ initialPath = '/' }) {
     const root = document.documentElement;
     root.classList.toggle('overlay-open', isOverlayOpen);
 
+    if (skipLinkRef.current) skipLinkRef.current.inert = isOverlayOpen;
     if (headerWrapRef.current) headerWrapRef.current.inert = a11yOpen;
     [curtainRef.current, footerWrapRef.current, stickyBarWrapRef.current].forEach((el) => {
       if (el) el.inert = isOverlayOpen;
@@ -79,6 +81,7 @@ export function App({ initialPath = '/' }) {
 
     return () => {
       root.classList.remove('overlay-open');
+      if (skipLinkRef.current) skipLinkRef.current.inert = false;
       if (headerWrapRef.current) headerWrapRef.current.inert = false;
       [curtainRef.current, footerWrapRef.current, stickyBarWrapRef.current].forEach((el) => {
         if (el) el.inert = false;
@@ -89,8 +92,7 @@ export function App({ initialPath = '/' }) {
   return (
     <MotionConfig reducedMotion={stopMotion ? 'always' : 'user'}>
       <RouterProvider initialPath={initialPath}>
-        <div className="noise-overlay" aria-hidden="true" />
-        <a href="#main-content" className="skip-link">
+        <a ref={skipLinkRef} href="#main-content" className="skip-link">
           דילוג לתוכן המרכזי
         </a>
         <div ref={headerWrapRef}>
@@ -102,7 +104,7 @@ export function App({ initialPath = '/' }) {
             stopMotion={stopMotion}
           />
         </div>
-        <div ref={curtainRef} className="page-curtain">
+        <div ref={curtainRef}>
           <main id="main-content" tabIndex={-1}>
             <PageView stopMotion={stopMotion} />
           </main>
@@ -115,6 +117,7 @@ export function App({ initialPath = '/' }) {
         </div>
         <AccessibilityWidget
           open={a11yOpen}
+          inertFab={isOverlayOpen}
           onOpen={handleOpenA11y}
           onClose={handleCloseA11y}
           returnFocusRef={a11yReturnFocusRef}

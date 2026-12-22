@@ -15,9 +15,12 @@ const NAV_ITEMS = [
   { label: 'מדריכים', to: '/guides/' },
 ];
 
-function isNavItemActive(pathname, targetTo) {
+function isNavItemActive(pathname, targetTo, { includeDrawerAliases = true } = {}) {
   if (targetTo === '/areas/modiin/') {
     return pathname.startsWith('/areas/');
+  }
+  if (includeDrawerAliases && targetTo === '/arm-barriers/') {
+    return pathname === '/arm-barriers/' || pathname === '/rolling-shutters/';
   }
   return pathname === targetTo;
 }
@@ -36,10 +39,45 @@ export function Header({
   const headerRef = useRef(null);
   const drawerRef = useRef(null);
   const menuBtnRef = useRef(null);
+  const [drawerTop, setDrawerTop] = useState(null);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname, setMenuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen || typeof window === 'undefined') return undefined;
+    const mql = window.matchMedia('(min-width: 1081px)');
+    const syncDesktopClose = (event) => {
+      if (event.matches) setMenuOpen(false);
+    };
+    if (mql.matches) {
+      setMenuOpen(false);
+      return undefined;
+    }
+
+    const updateDrawerTop = () => {
+      if (headerRef.current) {
+        setDrawerTop(Math.round(headerRef.current.getBoundingClientRect().bottom));
+      }
+    };
+    updateDrawerTop();
+
+    if (mql.addEventListener) {
+      mql.addEventListener('change', syncDesktopClose);
+    } else if (mql.addListener) {
+      mql.addListener(syncDesktopClose);
+    }
+    window.addEventListener('resize', updateDrawerTop);
+    return () => {
+      if (mql.removeEventListener) {
+        mql.removeEventListener('change', syncDesktopClose);
+      } else if (mql.removeListener) {
+        mql.removeListener(syncDesktopClose);
+      }
+      window.removeEventListener('resize', updateDrawerTop);
+    };
+  }, [menuOpen, setMenuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -108,7 +146,7 @@ export function Header({
       <div className="container header-inner">
         <RouteLink
           to="/"
-          className="brand-link"
+          className="brand-route-link"
           aria-label={`${SITE.brandName} - מעבר לדף הבית`}
           onClick={() => setMenuOpen(false)}
         >
@@ -134,19 +172,20 @@ export function Header({
         <div className="header-actions">
           <a
             href={SITE.phoneHref}
-            className="header-phone-btn"
+            className="btn btn-primary"
             onClick={() => trackPhoneClick('header')}
           >
-            <Phone size={15} strokeWidth={1.6} aria-hidden="true" />
+            <Phone size={17} aria-hidden="true" />
             <span className="phone-ltr">{SITE.phoneDisplay}</span>
           </a>
           <a
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="header-wa-link"
+            className="btn btn-whatsapp"
             onClick={() => trackWhatsAppClick('header', 'general')}
           >
+            <MessageCircle size={17} aria-hidden="true" />
             <span>וואטסאפ</span>
           </a>
           <button
@@ -160,7 +199,7 @@ export function Header({
               onOpenA11y?.(event.currentTarget);
             }}
           >
-            <Accessibility size={20} strokeWidth={1.6} aria-hidden="true" />
+            <Accessibility size={20} aria-hidden="true" />
           </button>
           <button
             ref={menuBtnRef}
@@ -171,17 +210,18 @@ export function Header({
             aria-controls={menuOpen ? 'mobile-nav-drawer' : undefined}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {menuOpen ? (
-              <X size={21} strokeWidth={1.6} aria-hidden="true" />
-            ) : (
-              <Menu size={21} strokeWidth={1.6} aria-hidden="true" />
-            )}
+            {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {menuOpen && (
-        <div ref={drawerRef} id="mobile-nav-drawer" className="mobile-nav-drawer">
+        <div
+          ref={drawerRef}
+          id="mobile-nav-drawer"
+          className="mobile-nav-drawer"
+          style={drawerTop !== null ? { '--drawer-top': `${drawerTop}px` } : undefined}
+        >
           <nav className="mobile-nav-list" aria-label="תפריט מובייל">
             <RouteLink
               to="/"
@@ -192,7 +232,7 @@ export function Header({
               דף הבית
             </RouteLink>
             {NAV_ITEMS.map((item) => {
-              const active = isNavItemActive(pathname, item.to);
+              const active = isNavItemActive(pathname, item.to, { includeDrawerAliases: false });
               return (
                 <RouteLink
                   key={item.to}
@@ -226,10 +266,10 @@ export function Header({
           <div className="mobile-nav-ctas">
             <a
               href={SITE.phoneHref}
-              className="btn btn-stone"
+              className="btn btn-primary"
               onClick={() => trackPhoneClick('mobile_drawer')}
             >
-              <Phone size={16} strokeWidth={1.6} aria-hidden="true" />
+              <Phone size={17} aria-hidden="true" />
               <span className="phone-ltr">{SITE.phoneDisplay}</span>
             </a>
             <a
@@ -239,7 +279,7 @@ export function Header({
               className="btn btn-whatsapp"
               onClick={() => trackWhatsAppClick('mobile_drawer', 'general')}
             >
-              <MessageCircle size={16} strokeWidth={1.6} aria-hidden="true" />
+              <MessageCircle size={17} aria-hidden="true" />
               <span>וואטסאפ</span>
             </a>
           </div>
