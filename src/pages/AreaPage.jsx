@@ -20,8 +20,6 @@ export function AreaPage({ area }) {
           <nav className="breadcrumbs" aria-label="פירורי לחם">
             <RouteLink to="/">דף הבית</RouteLink>
             <span aria-hidden="true">/</span>
-            <RouteLink to="/#areas">אזורי שירות</RouteLink>
-            <span aria-hidden="true">/</span>
             <span aria-current="page">{area.name}</span>
           </nav>
 

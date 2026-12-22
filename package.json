@@ -13,7 +13,8 @@
     "build:ssr": "vite build --ssr src/entry-server.jsx --outDir dist-ssr",
     "prerender": "node scripts/prerender.mjs",
     "build": "npm run build:client && npm run build:ssr && npm run prerender",
-    "preview": "vite preview --port 4175 --strictPort"
+    "preview": "vite preview --port 4175 --strictPort",
+    "notify:indexnow": "node scripts/notify-indexnow.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.3",

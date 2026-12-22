@@ -171,27 +171,62 @@ export function RouterProvider({ initialPath = '/', children }) {
       el.setAttribute('content', content);
     };
 
+    const robotsValue =
+      route.robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
     setMeta('meta[name="description"]', 'name', 'description', route.description);
-    setMeta('meta[name="robots"]', 'name', 'robots', route.robots);
+    setMeta('meta[name="robots"]', 'name', 'robots', robotsValue);
     setMeta('meta[property="og:title"]', 'property', 'og:title', route.title);
     setMeta('meta[property="og:description"]', 'property', 'og:description', route.description);
     setMeta('meta[property="og:url"]', 'property', 'og:url', route.canonical);
     setMeta('meta[property="og:image"]', 'property', 'og:image', route.ogImage);
+    setMeta(
+      'meta[property="og:image:width"]',
+      'property',
+      'og:image:width',
+      route.ogImageWidth ? String(route.ogImageWidth) : ''
+    );
+    setMeta(
+      'meta[property="og:image:height"]',
+      'property',
+      'og:image:height',
+      route.ogImageHeight ? String(route.ogImageHeight) : ''
+    );
+    setMeta(
+      'meta[property="og:image:alt"]',
+      'property',
+      'og:image:alt',
+      route.ogImageAlt || route.title
+    );
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', route.title);
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', route.description);
     setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', route.ogImage);
 
-    let canonicalEl = document.querySelector('link[rel="canonical"]');
-    if (route.canonical) {
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
+    const setLink = (selector, attrs, href) => {
+      let el = document.querySelector(selector);
+      if (!href) {
+        if (el) el.remove();
+        return;
       }
-      canonicalEl.setAttribute('href', route.canonical);
-    } else if (canonicalEl) {
-      canonicalEl.remove();
-    }
+      if (!el) {
+        el = document.createElement('link');
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+        document.head.appendChild(el);
+      }
+      el.setAttribute('href', href);
+    };
+
+    setLink('link[rel="canonical"]', { rel: 'canonical' }, route.canonical);
+    setLink(
+      'link[rel="alternate"][hreflang="he-IL"]',
+      { rel: 'alternate', hreflang: 'he-IL' },
+      route.canonical
+    );
+    setLink(
+      'link[rel="alternate"][hreflang="x-default"]',
+      { rel: 'alternate', hreflang: 'x-default' },
+      route.canonical
+    );
 
     document.querySelectorAll('script[type="application/ld+json"]').forEach((node) => node.remove());
     (route.schemas || []).forEach((schema) => {

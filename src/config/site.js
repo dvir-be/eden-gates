@@ -1,4 +1,5 @@
 export const SITE_URL = 'https://www.edengates.co.il';
+export const INDEXNOW_KEY = 'e7b49d2a6c1f8053b9e2d4a7c601f83e';
 
 export const SITE = {
   brandName: 'עדן שערים חשמליים',

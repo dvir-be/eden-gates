@@ -13,6 +13,13 @@ export const ALL_ROUTES = [
 
 const BUSINESS_ID = `${SITE_URL}/#business`;
 
+const DEFAULT_OG_IMAGE_META = {
+  url: SITE.ogImage,
+  width: 1440,
+  height: 810,
+  alt: 'דלת חניה מתרוממת מפנלים חלקים בגוון אנתרציט בבית פרטי מודרני בישראל',
+};
+
 function buildPostalAddress() {
   return {
     '@type': 'PostalAddress',
@@ -34,6 +41,21 @@ function buildProviderReference() {
   };
 }
 
+const NON_CITY_PLACES = new Set([
+  'ישפרו סנטר',
+  'מושבי גזר',
+  'יישובי מטה יהודה',
+  'חיפה והקריות',
+  'יישובי לכיש',
+]);
+
+function toAreaServedEntry(label) {
+  return {
+    '@type': NON_CITY_PLACES.has(label) ? 'Place' : 'City',
+    name: label,
+  };
+}
+
 function buildLocalBusinessSchema() {
   const allCities = Array.from(new Set(AREAS.flatMap((a) => a.cities)));
   return {
@@ -44,15 +66,43 @@ function buildLocalBusinessSchema() {
     alternateName: SITE.brandEnglish,
     url: `${SITE_URL}/`,
     image: SITE.ogImage,
-    logo: `${SITE_URL}/favicon.svg`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}/logo-512.png`,
+      width: 512,
+      height: 512,
+    },
     description:
-      'טכנאי שערים חשמליים לתיקון, תחזוקה והתקנה של דלתות חניה מתרוממות (דלתות מוסך מפנלים מבודדים), שערים חשמליים (הזזה, כנף וקונזולי), מנועים, לוחות פיקוד, עיניות בטיחות, שכפול שלטים, פתיחה מהנייד, מחסומי זרוע ותריסי גלילה בפריסה ארצית ממודיעין-מכבים-רעות.',
+      'טכנאי שערים חשמליים לתיקון, תחזוקה והתקנה של דלתות חניה מתרוממות (דלתות מוסך ושערי הרמה מפנלים מבודדים), שערים חשמליים (שער נגרר, שער כנפיים ושער קונזולי), מנועים, כרטיסי פיקוד, עין אלקטרונית, שכפול שלטים, פתיחה מהנייד (בקר סלולרי), מחסומי זרוע ותריסי גלילה בפריסה ארצית ממודיעין-מכבים-רעות.',
     telephone: SITE.phoneE164,
     priceRange: '$$',
     founder: {
       '@type': 'Person',
       name: SITE.ownerName,
     },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: SITE.phoneE164,
+        contactType: 'customer service',
+        areaServed: 'IL',
+        availableLanguage: ['Hebrew'],
+      },
+    ],
+    knowsAbout: [
+      'תיקון שערים חשמליים',
+      'דלתות חניה מתרוממות',
+      'דלתות מוסך ושערי הרמה',
+      'החלפת קפיץ פיתול לדלת מוסך',
+      'שער הזזה נגרר ושער קונזולי',
+      'שערי כנפיים חשמליים',
+      'מנועים לשערים חשמליים וכרטיסי פיקוד',
+      'עין אלקטרונית ועיניות בטיחות',
+      'שכפול שלטים לשער חשמלי',
+      'פתיחת שער חשמלי מהנייד ובקר סלולרי',
+      'מחסומי זרוע חשמליים לחניונים',
+      'תריסי גלילה חשמליים ותריסי אש',
+    ],
     address: buildPostalAddress(),
     geo: {
       '@type': 'GeoCoordinates',
@@ -63,7 +113,7 @@ function buildLocalBusinessSchema() {
     openingHoursSpecification: SITE.hours.schemaSpec,
     areaServed: [
       { '@type': 'Country', name: 'ישראל' },
-      ...allCities.map((city) => ({ '@type': 'City', name: city })),
+      ...allCities.map(toAreaServedEntry),
     ],
     sameAs: getActiveSocialUrls(),
     hasOfferCatalog: {
@@ -119,18 +169,23 @@ export function resolveRoute(rawPath) {
       path: '/',
       title: 'עדן שערים חשמליים | תיקון והתקנת דלתות מוסך, שערים חשמליים ומנועים בכל הארץ',
       description:
-        'טכנאי שערים חשמליים לתיקון והתקנת דלתות חניה מתרוממות (דלתות מוסך), שערי הזזה וכנף, החלפת קפיצים, מנועים, שלטים, פתיחה מהנייד, מחסומי זרוע ותריסי גלילה. שירות אישי של עדן בניטה בפריסה ארצית. 050-627-2090.',
+        'טכנאי שערים חשמליים לתיקון והתקנת דלתות מוסך (שערי הרמה), שערי הזזה וכנף, קפיצים, מנועים, עין אלקטרונית, שלטים, מחסומים ותריסי גלילה בכל הארץ. 050-627-2090.',
       canonical: `${SITE_URL}/`,
       robots: '',
-      ogImage: SITE.ogImage,
+      ogImage: DEFAULT_OG_IMAGE_META.url,
+      ogImageWidth: DEFAULT_OG_IMAGE_META.width,
+      ogImageHeight: DEFAULT_OG_IMAGE_META.height,
+      ogImageAlt: DEFAULT_OG_IMAGE_META.alt,
       schemas: [
         buildLocalBusinessSchema(),
         {
           '@context': 'https://schema.org',
           '@type': 'WebSite',
           name: SITE.brandName,
+          alternateName: SITE.brandEnglish,
           url: `${SITE_URL}/`,
           inLanguage: 'he-IL',
+          publisher: { '@id': BUSINESS_ID },
         },
         buildFaqSchema(HOME_FAQS),
       ],
@@ -143,10 +198,13 @@ export function resolveRoute(rawPath) {
       path: '/guides/',
       title: 'מדריכים מקצועיים ופתרון תקלות בשערים חשמליים ודלתות מוסך | עדן שערים',
       description:
-        'מדריכים מעשיים ותשובות ברורות של עדן בניטה על זיהוי קפיץ שבור בדלת מוסך, מנוע שער שמזמזם ולא זז, עיניות בטיחות, בחירת מנוע ופתיחת שער מהנייד.',
+        'מדריכים מעשיים ותשובות ברורות של עדן בניטה על קפיץ שבור בדלת מוסך (שער הרמה), מנוע שמזמזם, עין אלקטרונית, קצר שמקפיץ פחת, פתיחה ידנית בהפסקת חשמל, בחירת מנוע ופתיחה מהנייד.',
       canonical: `${SITE_URL}/guides/`,
       robots: '',
-      ogImage: SITE.ogImage,
+      ogImage: DEFAULT_OG_IMAGE_META.url,
+      ogImageWidth: DEFAULT_OG_IMAGE_META.width,
+      ogImageHeight: DEFAULT_OG_IMAGE_META.height,
+      ogImageAlt: DEFAULT_OG_IMAGE_META.alt,
       schemas: [
         buildBreadcrumbSchema([
           { name: 'דף הבית', path: '/' },
@@ -158,6 +216,25 @@ export function resolveRoute(rawPath) {
           name: 'מדריכים מקצועיים לשערים חשמליים ודלתות מוסך',
           url: `${SITE_URL}/guides/`,
           inLanguage: 'he-IL',
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: GUIDES.map((guide, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              item: {
+                '@type': 'TechArticle',
+                headline: guide.title,
+                description: guide.directAnswer,
+                url: `${SITE_URL}/guides/#${guide.slug}`,
+                inLanguage: 'he-IL',
+                author: {
+                  '@type': 'Person',
+                  name: SITE.ownerName,
+                },
+                publisher: buildProviderReference(),
+              },
+            })),
+          },
         },
         buildFaqSchema(
           GUIDES.map((g) => ({
@@ -181,7 +258,10 @@ export function resolveRoute(rawPath) {
         description: area.metaDescription,
         canonical: `${SITE_URL}${area.path}`,
         robots: '',
-        ogImage: SITE.ogImage,
+        ogImage: DEFAULT_OG_IMAGE_META.url,
+        ogImageWidth: DEFAULT_OG_IMAGE_META.width,
+        ogImageHeight: DEFAULT_OG_IMAGE_META.height,
+        ogImageAlt: `שירות דלתות חניה ושערים חשמליים ${area.inLabel}`,
         schemas: [
           {
             '@context': 'https://schema.org',
@@ -190,7 +270,7 @@ export function resolveRoute(rawPath) {
             description: area.directAnswer,
             url: `${SITE_URL}${area.path}`,
             provider: buildProviderReference(),
-            areaServed: area.cities.map((c) => ({ '@type': 'City', name: c })),
+            areaServed: area.cities.map(toAreaServedEntry),
             serviceType: 'תיקון והתקנת דלתות מוסך ושערים חשמליים',
           },
           buildBreadcrumbSchema([
@@ -215,6 +295,9 @@ export function resolveRoute(rawPath) {
       canonical: `${SITE_URL}${service.path}`,
       robots: '',
       ogImage: `${SITE_URL}${service.image}`,
+      ogImageWidth: service.imageWidth,
+      ogImageHeight: service.imageHeight,
+      ogImageAlt: service.imageAlt,
       schemas: [
         {
           '@context': 'https://schema.org',
@@ -243,7 +326,10 @@ export function resolveRoute(rawPath) {
     description: 'העמוד שחיפשתם אינו קיים. חזרו לדף הבית של עדן שערים חשמליים או חייגו 050-627-2090.',
     canonical: '',
     robots: 'noindex, nofollow',
-    ogImage: SITE.ogImage,
+    ogImage: DEFAULT_OG_IMAGE_META.url,
+    ogImageWidth: DEFAULT_OG_IMAGE_META.width,
+    ogImageHeight: DEFAULT_OG_IMAGE_META.height,
+    ogImageAlt: DEFAULT_OG_IMAGE_META.alt,
     schemas: [],
   };
 }

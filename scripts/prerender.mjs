@@ -15,12 +15,24 @@ function escapeHtmlAttr(value) {
     .replace(/>/g, '&gt;');
 }
 
+function escapeXml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
 function buildHeadMarkup(meta, site) {
   const safeTitle = escapeHtmlAttr(meta.title);
   const safeDesc = escapeHtmlAttr(meta.description);
   const safeCanonical = escapeHtmlAttr(meta.canonical);
   const safeOgImg = escapeHtmlAttr(meta.ogImage);
+  const safeOgImgAlt = escapeHtmlAttr(meta.ogImageAlt || meta.title);
   const safeSiteName = escapeHtmlAttr(site.brandName);
+  const robotsValue =
+    meta.robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
   const schemaScripts = (meta.schemas || [])
     .map(
@@ -32,12 +44,17 @@ function buildHeadMarkup(meta, site) {
   const lines = [
     `<title>${safeTitle}</title>`,
     `    <meta name="description" content="${safeDesc}" />`,
+    `    <meta name="robots" content="${escapeHtmlAttr(robotsValue)}" />`,
+    `    <meta name="geo.region" content="IL-M" />`,
+    `    <meta name="geo.placename" content="Modiin-Maccabim-Reut" />`,
+    `    <meta name="geo.position" content="${site.location.lat};${site.location.lng}" />`,
   ];
-  if (meta.robots) {
-    lines.push(`    <meta name="robots" content="${escapeHtmlAttr(meta.robots)}" />`);
-  }
   if (meta.canonical) {
-    lines.push(`    <link rel="canonical" href="${safeCanonical}" />`);
+    lines.push(
+      `    <link rel="canonical" href="${safeCanonical}" />`,
+      `    <link rel="alternate" hreflang="he-IL" href="${safeCanonical}" />`,
+      `    <link rel="alternate" hreflang="x-default" href="${safeCanonical}" />`
+    );
   }
   lines.push(
     `    <meta property="og:locale" content="he_IL" />`,
@@ -51,6 +68,9 @@ function buildHeadMarkup(meta, site) {
   }
   lines.push(
     `    <meta property="og:image" content="${safeOgImg}" />`,
+    `    <meta property="og:image:width" content="${meta.ogImageWidth || 1440}" />`,
+    `    <meta property="og:image:height" content="${meta.ogImageHeight || 810}" />`,
+    `    <meta property="og:image:alt" content="${safeOgImgAlt}" />`,
     `    <meta name="twitter:card" content="summary_large_image" />`,
     `    <meta name="twitter:title" content="${safeTitle}" />`,
     `    <meta name="twitter:description" content="${safeDesc}" />`,
@@ -62,23 +82,73 @@ function buildHeadMarkup(meta, site) {
   return lines.join('\n');
 }
 
-function buildSitemapXml(routes, siteUrl, todayIso) {
+function buildSitemapXml({ routes, siteUrl, todayIso, SERVICES, AREAS }) {
+  const serviceByPath = new Map(SERVICES.map((s) => [s.path, s]));
+  const areaByPath = new Map(AREAS.map((a) => [a.path, a]));
+
   const urls = routes
     .map((routePath) => {
       const priority =
         routePath === '/' ? '1.0' : routePath.startsWith('/areas/') ? '0.8' : '0.9';
+      const images = [];
+
+      if (routePath === '/') {
+        images.push({
+          loc: `${siteUrl}/images/hero-garage-door.jpg`,
+          title: 'דלת חניה מתרוממת מפנלים חלקים בגוון אנתרציט בבית פרטי מודרני בישראל',
+        });
+        for (const s of SERVICES) {
+          if (s.image !== '/images/hero-garage-door.jpg') {
+            images.push({
+              loc: `${siteUrl}${s.image}`,
+              title: s.imageAlt,
+            });
+          }
+        }
+      } else if (serviceByPath.has(routePath)) {
+        const s = serviceByPath.get(routePath);
+        images.push({
+          loc: `${siteUrl}${s.image}`,
+          title: s.imageAlt,
+        });
+      } else if (areaByPath.has(routePath)) {
+        const a = areaByPath.get(routePath);
+        images.push({
+          loc: `${siteUrl}/images/hero-garage-door.jpg`,
+          title: `שירות דלתות חניה ושערים חשמליים ${a.inLabel}`,
+        });
+      }
+
+      const imageXml = images
+        .map(
+          (img) =>
+            [
+              '    <image:image>',
+              `      <image:loc>${escapeXml(img.loc)}</image:loc>`,
+              '    </image:image>',
+            ].join('\n')
+        )
+        .join('\n');
+
       return [
         '  <url>',
-        `    <loc>${siteUrl}${routePath}</loc>`,
+        `    <loc>${escapeXml(`${siteUrl}${routePath}`)}</loc>`,
         `    <lastmod>${todayIso}</lastmod>`,
         '    <changefreq>weekly</changefreq>',
         `    <priority>${priority}</priority>`,
+        ...(imageXml ? [imageXml] : []),
         '  </url>',
       ].join('\n');
     })
     .join('\n');
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    urls,
+    '</urlset>',
+    '',
+  ].join('\n');
 }
 
 function buildRobotsTxt(siteUrl) {
@@ -132,6 +202,7 @@ function buildLlmsTxt({ SITE, SITE_URL, SERVICES, AREAS, GUIDES }) {
     '',
     '## Business Details',
     `- Website: ${SITE_URL}/`,
+    `- Full Knowledge File: ${SITE_URL}/llms-full.txt`,
     `- Business Name: ${SITE.brandName} (${SITE.brandEnglish})`,
     `- Owner / Lead Technician: ${SITE.ownerName}`,
     `- Phone: ${SITE.phoneDisplay} (${SITE.phoneE164})`,
@@ -150,7 +221,7 @@ function buildLlmsTxt({ SITE, SITE_URL, SERVICES, AREAS, GUIDES }) {
     areaLines,
     '',
     '## Technical Guides and Common Faults',
-    `- [All Technical Guides](${SITE_URL}/guides/): Answer-first troubleshooting and selection guides for garage doors, electric gate motors, and safety photocells.`,
+    `- [All Technical Guides](${SITE_URL}/guides/): Answer-first troubleshooting and selection guides for garage doors, electric gate motors, safety photocells, breaker trips, and manual power-outage release.`,
     guideLines,
     '',
     '## Canonical Sitemap',
@@ -159,13 +230,89 @@ function buildLlmsTxt({ SITE, SITE_URL, SERVICES, AREAS, GUIDES }) {
   ].join('\n');
 }
 
+function buildLlmsFullTxt({ SITE, SITE_URL, SERVICES, AREAS, GUIDES, HOME_FAQS }) {
+  const sections = [
+    `# ${SITE.brandName} (${SITE.brandEnglish}) - Complete Reference`,
+    '',
+    `> ${SITE.tagline}. Owner and lead technician: ${SITE.ownerName}.`,
+    '',
+    '## Contact and Location',
+    `- Website: ${SITE_URL}/`,
+    `- Phone / WhatsApp: ${SITE.phoneDisplay} (${SITE.phoneE164}) | ${SITE.whatsappBaseUrl}`,
+    `- Address: ${SITE.location.fullAddressHebrew} (${SITE.location.fullAddressEnglish})`,
+    `- Coordinates: ${SITE.location.lat}, ${SITE.location.lng}`,
+    `- Hours: Sun-Thu 07:00-20:00 | Fri 07:00-14:00 | Closed Saturday (Shabbat observant)`,
+    '',
+    '## Services in Detail',
+  ];
+
+  for (const s of SERVICES) {
+    sections.push(
+      `### ${s.title}`,
+      `- URL: ${SITE_URL}${s.path}`,
+      `- Summary: ${s.directAnswer}`,
+      '- Key capabilities:',
+      ...s.highlights.map((h) => `  - ${h}`),
+      '- Common faults solved:',
+      ...s.faultsSolved.map((f) => `  - ${f.title}: ${f.detail}`),
+      '- Safe checks before calling a technician:',
+      ...s.troubleshootingSteps.map((step, i) => `  ${i + 1}. ${step}`),
+      '- Service FAQs:',
+      ...s.faqs.map((f) => `  - Q: ${f.q}\n    A: ${f.a}`),
+      ''
+    );
+  }
+
+  sections.push('## Regional Service Areas Across Israel');
+  for (const a of AREAS) {
+    sections.push(
+      `### ${a.name}`,
+      `- URL: ${SITE_URL}${a.path}`,
+      `- Coverage: ${a.cities.join(', ')}`,
+      `- Overview: ${a.directAnswer}`,
+      `- Local notes: ${a.localContext}`,
+      ...a.faqs.map((f) => `- Q: ${f.q}\n  A: ${f.a}`),
+      ''
+    );
+  }
+
+  sections.push('## Technical Guides');
+  for (const g of GUIDES) {
+    sections.push(
+      `### ${g.title}`,
+      `- URL: ${SITE_URL}/guides/#${g.slug}`,
+      `- Direct Answer: ${g.directAnswer}`,
+      ...g.keyPoints.map((pt) => `- ${pt}`),
+      ''
+    );
+  }
+
+  sections.push('## General FAQs');
+  for (const faq of HOME_FAQS) {
+    sections.push(`- Q: ${faq.q}`, `  A: ${faq.a}`);
+  }
+  sections.push('');
+
+  return sections.join('\n');
+}
+
 async function main() {
   const templatePath = path.join(BUILD_DIR, 'index.html');
   const template = await fs.readFile(templatePath, 'utf-8');
 
   const serverEntryUrl = pathToFileURL(path.join(SSR_DIR, 'entry-server.js')).href;
   const serverModule = await import(serverEntryUrl);
-  const { renderRoute, ALL_ROUTES, SITE, SITE_URL, SERVICES, AREAS, GUIDES } = serverModule;
+  const {
+    renderRoute,
+    ALL_ROUTES,
+    SITE,
+    SITE_URL,
+    INDEXNOW_KEY,
+    SERVICES,
+    AREAS,
+    GUIDES,
+    HOME_FAQS,
+  } = serverModule;
 
   for (const routePath of ALL_ROUTES) {
     const { html, meta } = renderRoute(routePath);
@@ -193,21 +340,54 @@ async function main() {
   await fs.writeFile(path.join(BUILD_DIR, '404.html'), notFoundHtml, 'utf-8');
 
   const todayIso = new Date().toISOString().slice(0, 10);
-  const sitemapXml = buildSitemapXml(ALL_ROUTES, SITE_URL, todayIso);
+  const sitemapXml = buildSitemapXml({
+    routes: ALL_ROUTES,
+    siteUrl: SITE_URL,
+    todayIso,
+    SERVICES,
+    AREAS,
+  });
   const robotsTxt = buildRobotsTxt(SITE_URL);
   const llmsTxt = buildLlmsTxt({ SITE, SITE_URL, SERVICES, AREAS, GUIDES });
+  const llmsFullTxt = buildLlmsFullTxt({
+    SITE,
+    SITE_URL,
+    SERVICES,
+    AREAS,
+    GUIDES,
+    HOME_FAQS,
+  });
 
   await fs.writeFile(path.join(BUILD_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
   await fs.writeFile(path.join(BUILD_DIR, 'robots.txt'), robotsTxt, 'utf-8');
   await fs.writeFile(path.join(BUILD_DIR, 'llms.txt'), llmsTxt, 'utf-8');
+  await fs.writeFile(path.join(BUILD_DIR, 'llms-full.txt'), llmsFullTxt, 'utf-8');
 
-  // Keep public/robots.txt and public/llms.txt synced in source control as well
+  // Keep public/ SEO, AI briefing, and IndexNow key files synced in source control
   await fs.writeFile(path.join(PUBLIC_DIR, 'robots.txt'), robotsTxt, 'utf-8');
   await fs.writeFile(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt, 'utf-8');
+  await fs.writeFile(path.join(PUBLIC_DIR, 'llms-full.txt'), llmsFullTxt, 'utf-8');
+  if (INDEXNOW_KEY) {
+    await fs.writeFile(path.join(BUILD_DIR, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY, 'utf-8');
+    await fs.writeFile(path.join(PUBLIC_DIR, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY, 'utf-8');
+  }
+
+  // Write live production build fingerprint so post-deploy IndexNow never races preview deploys
+  const buildMeta = {
+    sha: process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || '',
+    builtAt: new Date().toISOString(),
+  };
+  await fs.writeFile(
+    path.join(BUILD_DIR, 'build-meta.json'),
+    `${JSON.stringify(buildMeta, null, 2)}\n`,
+    'utf-8'
+  );
 
   await fs.rm(SSR_DIR, { recursive: true, force: true });
 
-  console.log(`Prerendered ${ALL_ROUTES.length} static routes + sitemap.xml + robots.txt + llms.txt.`);
+  console.log(
+    `Prerendered ${ALL_ROUTES.length} static routes + image sitemap.xml + robots.txt + llms.txt + llms-full.txt + IndexNow key.`
+  );
 }
 
 main().catch((err) => {

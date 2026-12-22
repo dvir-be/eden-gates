@@ -1,10 +1,11 @@
 import { renderToString } from 'react-dom/server';
 import { App } from './App.jsx';
 import { ALL_ROUTES, resolveRoute } from './seo/routeMeta.js';
-import { SITE, SITE_URL } from './config/site.js';
+import { INDEXNOW_KEY, SITE, SITE_URL } from './config/site.js';
 import { SERVICES } from './data/services.js';
 import { AREAS } from './data/areas.js';
 import { GUIDES } from './data/guides.js';
+import { HOME_FAQS } from './data/homeFaqs.js';
 
 export function renderRoute(urlPath) {
   const meta = resolveRoute(urlPath);
@@ -12,4 +13,4 @@ export function renderRoute(urlPath) {
   return { html, meta };
 }
 
-export { ALL_ROUTES, SITE, SITE_URL, SERVICES, AREAS, GUIDES };
+export { ALL_ROUTES, INDEXNOW_KEY, SITE, SITE_URL, SERVICES, AREAS, GUIDES, HOME_FAQS };
