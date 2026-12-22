@@ -22,4 +22,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://eden-gates.vercel.app/sitemap.xml
+Sitemap: https://www.edengates.co.il/sitemap.xml

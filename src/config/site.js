@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://eden-gates.vercel.app';
+export const SITE_URL = 'https://www.edengates.co.il';
 
 export const SITE = {
   brandName: 'עדן שערים חשמליים',
