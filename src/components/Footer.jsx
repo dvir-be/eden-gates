@@ -23,8 +23,8 @@ export function Footer() {
     { key: 'tiktok', label: 'טיקטוק', url: SITE.socialLinks.tiktok },
   ].filter((item) => item.url && item.url.trim().startsWith('https://'));
 
-  const { route } = useRouter();
-  const waHref = buildWhatsAppUrl(route.guide?.message || 'שלום עדן, אשמח לייעוץ או הצעת מחיר לשער חשמלי / דלת מוסך.');
+  const { contactMessage } = useRouter();
+  const waHref = buildWhatsAppUrl(contactMessage || 'שלום עדן, אשמח לייעוץ או הצעת מחיר לשער חשמלי / דלת מוסך.');
 
   return (
     <footer className="site-footer">
@@ -122,6 +122,11 @@ export function Footer() {
           </div>
         </div>
 
+        <details className="privacy-note">
+          <summary>פרטיות ומדידת שימוש באתר</summary>
+          <p>האתר מודד ביקורים ומקורות הגעה באמצעות Vercel Web Analytics. אנחנו סופרים לחיצות על חיוג ועל וואטסאפ לפי יום, עמוד, סוג כפתור ומקור הגעה. המונים נשמרים בסיכום מצטבר ללא שם, מספר טלפון או תוכן הפנייה.</p>
+          <p>פתיחת וואטסאפ מעבירה אליו את טיוטת ההודעה. תוכלו לערוך אותה לפני השליחה לעדן. מומלץ להימנע מצירוף קודי כניסה ופרטים של דיירים אחרים.</p>
+        </details>
         <div className="footer-bottom">
           <span>
             © {year} {SITE.brandName}. כל הזכויות שמורות.

@@ -14,6 +14,13 @@ export default defineConfig({
   build: {
     outDir: 'build',
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/node_modules/')) return 'vendor';
+        },
+      },
+    },
   },
   ssr: {
     noExternal: ['framer-motion', 'lucide-react'],

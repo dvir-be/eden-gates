@@ -73,6 +73,11 @@ for (const path of routes) {
   const schemas = nodes('script').filter(s => attr(s,'type') === 'application/ld+json').map(s => JSON.parse(content(s)));
   assert.deepEqual(schemas,route.schemas,path);
   for(const schema of schemas) {
+    if (schema['@type'] === 'CollectionPage' && route.type === 'guides') {
+      const listed = schema.mainEntity.itemListElement;
+      assert.deepEqual(listed.map(item => item.url), GUIDES.map(g => SITE_URL + g.path));
+      assert(listed.every(item => links.includes(new URL(item.url).pathname) && text.includes(item.name)));
+    }
     if (schema['@type'] === 'FAQPage') for (const q of schema.mainEntity) {
       assert(text.includes(q.name) && text.includes(q.acceptedAnswer.text), path+' hidden FAQ');
     }

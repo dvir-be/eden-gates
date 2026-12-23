@@ -1,6 +1,25 @@
 // First production build with standalone guide URLs, recorded in build-meta.json.
 const launch = '2026-12-23T22:38:58+02:00';
+const expansion = '2026-12-23T21:28:23Z';
 export const guideDates = {
+  "/guides/gate-opens-by-itself/": { published: expansion, modified: expansion },
+  "/guides/gate-remote-not-working/": { published: expansion, modified: expansion },
+  "/guides/lost-gate-remote/": { published: expansion, modified: expansion },
+  "/guides/dented-garage-door-panel/": { published: expansion, modified: expansion },
+  "/guides/garage-spring-replacement-cost/": { published: expansion, modified: expansion },
+  "/guides/electric-gate-installation-cost/": { published: expansion, modified: expansion },
+  "/guides/garage-door-opening-clearance/": { published: expansion, modified: expansion },
+  "/guides/swing-or-sliding-gate/": { published: expansion, modified: expansion },
+  "/guides/sloped-driveway-gate/": { published: expansion, modified: expansion },
+  "/guides/insulated-garage-door/": { published: expansion, modified: expansion },
+  "/guides/parking-barrier-maintenance/": { published: expansion, modified: expansion },
+  "/guides/barrier-arm-hit/": { published: expansion, modified: expansion },
+  "/guides/building-gate-handover/": { published: expansion, modified: expansion },
+  "/guides/parking-gate-phone-access-failure/": { published: expansion, modified: expansion },
+  "/guides/rolling-shutter-repair-or-replace/": { published: expansion, modified: expansion },
+  "/guides/commercial-rolling-shutter-planning/": { published: expansion, modified: expansion },
+  "/guides/sliding-gate-off-track/": { published: expansion, modified: expansion },
+  "/guides/automate-existing-manual-gate/": { published: expansion, modified: expansion },
   "/guides/broken-garage-door-spring/": { published: launch, modified: launch },
   "/guides/photocell-gate-wont-close/": { published: launch, modified: launch },
   "/guides/gate-motor-humming-not-moving/": { published: launch, modified: launch },
