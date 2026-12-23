@@ -36,7 +36,7 @@ export const SITE = {
   },
   hours: {
     // Split into parts that must never break across lines on phones.
-    summarySegments: ["א'-ה' 07:00-20:00", "ו' 07:00-14:00", 'עסק שומר שבת'],
+    summarySegments: ["א'-ה' 07:00-20:00", "ו' 07:00-14:00", 'סגור בשבת'],
     weekdaysLabel: "ימים א'-ה'",
     weekdaysTime: '07:00-20:00',
     fridayLabel: "יום ו' וערבי חג",
