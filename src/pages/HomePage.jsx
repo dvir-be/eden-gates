@@ -312,7 +312,7 @@ export function HomePage({ stopMotion = false }) {
 
           <div className="trust-split">
             <RevealInView stopMotion={stopMotion} className="trust-visual-block">
-              <GuideLinks title="מה קורה אצלכם בחניה?" slugs={['photocell-gate-wont-close','broken-garage-door-spring','repair-vs-replace-gate-motor','parking-barrier-building-committee']} />
+              <GuideLinks title="מה קורה אצלכם בחניה?" slugs={['photocell-gate-wont-close','broken-garage-door-spring','repair-vs-replace-gate-motor','parking-barrier-building-committee','gate-remote-not-working','electric-gate-installation-cost']} />
               <RouteLink to="/guides/" className="btn btn-outline">לכל המדריכים</RouteLink>
             </RevealInView>
 

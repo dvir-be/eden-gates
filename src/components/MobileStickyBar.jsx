@@ -4,8 +4,8 @@ import { SITE, buildWhatsAppUrl } from '../config/site.js';
 import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics.js';
 
 export function MobileStickyBar() {
-  const { route } = useRouter();
-  const waHref = buildWhatsAppUrl(route.guide?.message || 'שלום עדן, אשמח לעזרה או הצעת מחיר לשער חשמלי / דלת מוסך.');
+  const { contactMessage } = useRouter();
+  const waHref = buildWhatsAppUrl(contactMessage || 'שלום עדן, אשמח לעזרה או הצעת מחיר לשער חשמלי / דלת מוסך.');
 
   return (
     <div className="mobile-sticky-bar" role="region" aria-label="פעולות התקשרות מהירות">

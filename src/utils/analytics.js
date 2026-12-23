@@ -1,3 +1,5 @@
+import { countIntent } from './metrics.js';
+
 export function trackEvent(eventName, params = {}) {
   if (typeof window === 'undefined') return;
 
@@ -22,6 +24,7 @@ export function trackEvent(eventName, params = {}) {
 }
 
 export function trackPhoneClick(source) {
+  countIntent('phone', source);
   trackEvent('tel_click', {
     contact_method: 'phone',
     source,
@@ -29,6 +32,7 @@ export function trackPhoneClick(source) {
 }
 
 export function trackWhatsAppClick(source, context = '') {
+  countIntent('whatsapp', source);
   trackEvent('whatsapp_click', {
     contact_method: 'whatsapp',
     source,

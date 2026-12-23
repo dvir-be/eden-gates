@@ -222,7 +222,7 @@ function buildLlmsTxt({ SITE, SITE_URL, SERVICES, AREAS, GUIDES }) {
     areaLines,
     '',
     '## Technical Guides and Common Faults',
-    `- [All Technical Guides](${SITE_URL}/guides/): Answer-first troubleshooting and selection guides for garage doors, electric gate motors, safety photocells, breaker trips, and manual power-outage release.`,
+    `- [All Technical Guides](${SITE_URL}/guides/): Troubleshooting, safety, quotes, access management and installation planning for gates, garage doors, barriers and shutters.`,
     guideLines,
     '',
     '## Canonical Sitemap',
@@ -359,7 +359,7 @@ async function main() {
     HOME_FAQS,
   });
 
-  const items = GUIDES.map(g => {
+  const items = [...GUIDES].sort((a, b) => Date.parse(guideDates[b.path].published) - Date.parse(guideDates[a.path].published)).map(g => {
     const url = SITE_URL + g.path;
     return `<item><title>${escapeXml(g.title)}</title><link>${url}</link><guid>${url}</guid><pubDate>${new Date(guideDates[g.path].published).toUTCString()}</pubDate><description>${escapeXml(g.directAnswer)}</description></item>`;
   });

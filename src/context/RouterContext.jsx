@@ -44,6 +44,7 @@ export function RouterProvider({ initialPath = '/', children }) {
   });
 
   const [navNonce, setNavNonce] = useState(0);
+  const [enquiry, setEnquiry] = useState(null);
   const [contactDraft, setContactDraft] = useState(null);
   const prevPathnameRef = useRef(pathname);
   const skipNextTopScrollRef = useRef(false);
@@ -249,16 +250,26 @@ export function RouterProvider({ initialPath = '/', children }) {
     });
   }, [route]);
 
+  const areaDraft = enquiry?.path === pathname ? enquiry : null;
+  const areaMessage = route.area
+    ? `שלום עדן, אשמח לתאם ביקור בנושא ${areaDraft?.service || 'שער חשמלי או דלת חניה'}. אזור השירות המבוקש הוא ${areaDraft?.city || route.area.name}.`
+    : '';
+  const contactMessage = route.guide?.message || areaMessage ||
+    (route.service ? `שלום עדן, אשמח להתייעץ בנושא ${route.service.shortTitle}.` : '');
+
   const value = useMemo(
     () => ({
       pathname,
       route,
       navigate,
+      areaDraft,
+      setEnquiry,
+      contactMessage,
       contactDraft,
       clearContactDraft,
       transferToContactForm,
     }),
-    [pathname, route, navigate, contactDraft, clearContactDraft, transferToContactForm]
+    [pathname, route, navigate, areaDraft, contactMessage, contactDraft, clearContactDraft, transferToContactForm]
   );
 
   return <RouterContext.Provider value={value}>{children}</RouterContext.Provider>;

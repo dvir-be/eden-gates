@@ -1,3 +1,5 @@
+import { inject } from '@vercel/analytics';
+import { metricsEnabled, safePageview } from './utils/metrics.js';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import '@fontsource-variable/assistant/wght.css';
 import '@fontsource-variable/heebo/wght.css';
@@ -15,3 +17,5 @@ if (rootEl.children.length > 0) {
 } else {
   createRoot(rootEl).render(<App initialPath={initialPath} />);
 }
+
+if (metricsEnabled()) inject({ mode: 'production', beforeSend: safePageview });

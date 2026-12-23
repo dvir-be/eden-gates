@@ -4,16 +4,17 @@ import { ArrowLeft, Info, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { SITE, buildWhatsAppUrl } from '../config/site.js';
 import { SERVICES } from '../data/services.js';
 import { AREAS } from '../data/areas.js';
-import { RouteLink } from '../context/RouterContext.jsx';
+import { RouteLink, useRouter } from '../context/RouterContext.jsx';
 import { FaqAccordion } from '../components/FaqAccordion.jsx';
 import { ContactSection } from '../components/ContactSection.jsx';
 import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics.js';
 
 export function AreaPage({ area }) {
+  const { transferToContactForm, areaDraft, setEnquiry, contactMessage } = useRouter();
+  const { city: selectedCity = '', service = '' } = areaDraft || {};
+  const update = change => setEnquiry({ path: area.path, city: selectedCity, service, ...change });
   const otherAreas = AREAS.filter((a) => a.slug !== area.slug);
-  const waHref = buildWhatsAppUrl(
-    `שלום עדן, אני פונה ${area.fromLabel} בנושא שער חשמלי / דלת מוסך.`
-  );
+  const waHref = buildWhatsAppUrl(contactMessage);
 
   return (
     <>
@@ -82,13 +83,31 @@ export function AreaPage({ area }) {
             <p>{area.localContext}</p>
           </div>
 
-          <div className="city-tags-wrap" style={{ marginBottom: 40 }}>
+          <p className="city-hint">בחרו יישוב כדי להוסיף אותו לפנייה. אם היישוב חסר, אפשר לכתוב אותו בטופס.</p>
+          <div className="city-tags-wrap" role="group" aria-label="יישוב לפנייה">
             {area.cities.map((city) => (
-              <span key={city} className="city-tag">
-                <MapPin size={14} style={{ color: 'var(--color-primary)' }} aria-hidden="true" />
+              <button key={city} type="button" className="city-tag" aria-pressed={city === selectedCity} onClick={() => update({ city: city === selectedCity ? '' : city })}>
+                <MapPin size={14} aria-hidden="true" />
                 <span>{city}</span>
-              </span>
+              </button>
             ))}
+          </div>
+
+          <div className="area-enquiry">
+            <label className="wizard-field">
+              <strong>מה צריך {selectedCity ? `ב${selectedCity}` : area.inLabel}?</strong>
+              <select className="field-input" value={service} onChange={e => update({ service: e.target.value })}>
+                <option value="">בחירת שירות</option>
+                {SERVICES.map(s => <option key={s.slug}>{s.shortTitle}</option>)}
+              </select>
+            </label>
+            <a href={waHref} className="btn btn-whatsapp" target="_blank" rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('area_draft')}>
+              <MessageCircle size={18} aria-hidden="true" />הכנת הודעה בוואטסאפ
+            </a>
+            <button className="btn btn-outline" type="button" onClick={() => transferToContactForm({
+              city: selectedCity, service: service || 'בירור כללי',
+            })}>המשך לטופס</button>
           </div>
 
           <div className="section-head">

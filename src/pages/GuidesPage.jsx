@@ -1,3 +1,4 @@
+import { findGuides } from '../utils/guideSearch.js';
 import { useState } from 'react';
 import { ArrowLeft, MessageCircle, Phone, Search } from 'lucide-react';
 import { SITE, buildWhatsAppUrl } from '../config/site.js';
@@ -18,6 +19,7 @@ export function GuideLinks({ service, slugs, title = 'מדריכים שכדאי 
   </div>;
 }
 
+const topicLabels = { 'מחיר ותיקון': 'עלויות', 'תכנון והתקנה': 'התקנה' };
 const categories = [...new Set(GUIDES.map(g => g.category))];
 
 function Crumbs({ guide }) {
@@ -30,9 +32,10 @@ function Crumbs({ guide }) {
 
 export function GuidesPage() {
   const [query, setQuery] = useState('');
-  const words = query.trim().split(/\s+/);
-  const matches = GUIDES.filter(g => words.every(word =>
-    [g.title, g.shortTitle, g.directAnswer, g.category, ...g.keyPoints, ...g.rows.flat()].join(' ').includes(word)));
+  const [category, setCategory] = useState('');
+  const matches = findGuides(query, category);
+  const groups = query.trim() ? ['תוצאות החיפוש'] : categories;
+  const clear = () => { setQuery(''); setCategory(''); };
   return <>
     <section className="inner-hero">
       <div className="container">
@@ -40,15 +43,26 @@ export function GuidesPage() {
         <h1>מדריכים לשערים חשמליים ולדלתות חניה</h1>
         <label className="guide-search">
           <Search size={20} aria-hidden="true" />
-          <input type="search" aria-label="חיפוש במדריכים" placeholder="חפשו תקלה או נושא, למשל קפיץ או מחיר"
+          <input type="search" aria-label="חיפוש במדריכים" placeholder="למשל, אבד השלט או שער לא נסגר"
             value={query} onChange={e => setQuery(e.target.value)} />
         </label>
-        <div role="status">{query && (matches.length ? `מדריכים שנמצאו: ${matches.length}` : 'לא נמצאו מדריכים. נסו מילה אחרת או פנו לעדן.')}</div>
+        <div role="group" className="topic-tabs" aria-label="סינון לפי נושא">
+          {['', ...categories].map(item => (
+            <button type="button" key={item} aria-pressed={item === category}
+              onClick={() => setCategory(item)}>{topicLabels[item] || item || 'הכול'}</button>
+          ))}
+        </div>
+        <div className="search-feedback">
+          <span role="status">{!matches.length ? 'לא נמצאו מדריכים מתאימים' :
+            matches.length === 1 ? 'נמצא מדריך אחד' : `${matches.length} מדריכים`}</span>
+          {(query || category) && <button type="button" onClick={clear}>ניקוי החיפוש והסינון</button>}
+        </div>
+        {!matches.length && <p>נסו מילה כמו ״שלט״ או ״קפיץ״, או <RouteLink to="/guides/#contact">תארו לעדן מה קרה</RouteLink>.</p>}
       </div>
     </section>
     <div className="container library">
-      {categories.map(category => {
-        const group = matches.filter(g => g.category === category);
+      {groups.map(category => {
+        const group = query.trim() ? matches : matches.filter(g => g.category === category);
         if (!group.length) return null;
         return <section key={category}>
           <h2>{category}</h2>

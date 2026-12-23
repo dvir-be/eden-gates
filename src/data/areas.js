@@ -1,7 +1,7 @@
 export const AREAS = [
   {
     slug: 'modiin',
-    guides: ['broken-garage-door-spring', 'electric-gate-repair-cost-factors'],
+    guides: ['broken-garage-door-spring', 'electric-gate-repair-cost-factors', 'dented-garage-door-panel', 'garage-spring-replacement-cost'],
     path: '/areas/modiin/',
     name: 'מודיעין-מכבים-רעות והסביבה',
     inLabel: 'במודיעין-מכבים-רעות והסביבה',
@@ -46,7 +46,7 @@ export const AREAS = [
   },
   {
     slug: 'center-tel-aviv',
-    guides: ['parking-barrier-building-committee', 'electric-gate-repair-cost-factors'],
+    guides: ['parking-barrier-building-committee', 'electric-gate-repair-cost-factors', 'parking-gate-phone-access-failure', 'building-gate-handover'],
     path: '/areas/center-tel-aviv/',
     name: 'תל אביב וגוש דן',
     inLabel: 'בתל אביב וגוש דן',
@@ -89,7 +89,7 @@ export const AREAS = [
   },
   {
     slug: 'shefela',
-    guides: ['photocell-gate-wont-close', 'electric-gate-repair-cost-factors'],
+    guides: ['photocell-gate-wont-close', 'electric-gate-repair-cost-factors', 'swing-or-sliding-gate', 'sliding-gate-off-track'],
     path: '/areas/shefela/',
     name: 'אזור השפלה',
     inLabel: 'באזור השפלה',
@@ -131,7 +131,7 @@ export const AREAS = [
   },
   {
     slug: 'jerusalem',
-    guides: ['manual-gate-release-power-outage', 'electric-gate-repair-cost-factors'],
+    guides: ['manual-gate-release-power-outage', 'electric-gate-repair-cost-factors', 'sloped-driveway-gate', 'garage-door-opening-clearance'],
     path: '/areas/jerusalem/',
     name: 'ירושלים והסביבה',
     inLabel: 'בירושלים והסביבה',
@@ -172,7 +172,7 @@ export const AREAS = [
   },
   {
     slug: 'sharon-north',
-    guides: ['choosing-electric-gate-motor', 'electric-gate-repair-cost-factors'],
+    guides: ['choosing-electric-gate-motor', 'electric-gate-repair-cost-factors', 'automate-existing-manual-gate', 'electric-gate-installation-cost'],
     path: '/areas/sharon-north/',
     name: 'השרון והצפון',
     inLabel: 'בשרון ובצפון',
@@ -217,7 +217,7 @@ export const AREAS = [
   },
   {
     slug: 'south',
-    guides: ['stuck-commercial-rolling-shutter', 'electric-gate-repair-cost-factors'],
+    guides: ['stuck-commercial-rolling-shutter', 'electric-gate-repair-cost-factors', 'commercial-rolling-shutter-planning', 'rolling-shutter-repair-or-replace'],
     path: '/areas/south/',
     name: 'אזור הדרום',
     inLabel: 'באזור הדרום',

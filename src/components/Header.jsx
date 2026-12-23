@@ -32,7 +32,7 @@ export function Header({
   onOpenA11y,
   stopMotion = false,
 }) {
-  const { pathname, route } = useRouter();
+  const { pathname, contactMessage } = useRouter();
   const [internalMenuOpen, setInternalMenuOpen] = useState(false);
   const menuOpen = typeof controlledMenuOpen === 'boolean' ? controlledMenuOpen : internalMenuOpen;
   const setMenuOpen = setControlledMenuOpen || setInternalMenuOpen;
@@ -138,7 +138,7 @@ export function Header({
   }, [menuOpen, setMenuOpen]);
 
   const waHref = buildWhatsAppUrl(
-    route.guide?.message || 'שלום עדן, אשמח לייעוץ או הצעת מחיר בנושא שער חשמלי / דלת מוסך.'
+    contactMessage || 'שלום עדן, אשמח לייעוץ או הצעת מחיר בנושא שער חשמלי / דלת מוסך.'
   );
 
   return (
