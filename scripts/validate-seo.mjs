@@ -80,8 +80,15 @@ for (const path of routes) {
   }
   if (route.guide) {
     const article = schemas.find(s => s['@type'] === 'Article');
-    assert.equal(article.dateModified,date);
-    assert(article.datePublished <= date && feed.includes('<guid>'+url+'</guid>'));
+    for (const stamp of [article.dateModified, article.datePublished]) {
+      assert.match(stamp, /T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/);
+      assert(Number.isFinite(Date.parse(stamp)));
+    }
+    assert.equal(article.dateModified.slice(0,10),date);
+    assert(Date.parse(article.datePublished) <= Date.parse(article.dateModified));
+    const published = new Date(article.datePublished).toUTCString();
+    assert(feed.includes('<guid>'+url+'</guid><pubDate>'+published+'</pubDate>'));
+    for (const org of [article.author,article.publisher]) assert.equal(org.image,SITE.ogImage);
     assert(links.includes(route.guide.relatedServicePath) && links.includes('/guides/'+route.guide.next+'/'));
     assert(links.some(l => new URL(l,url).searchParams.get('text') === route.guide.message));
     for(const [,src] of route.guide.sources) assert(links.includes(src));
