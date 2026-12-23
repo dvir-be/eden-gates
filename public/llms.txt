@@ -14,7 +14,7 @@
 - Google Maps: https://maps.app.goo.gl/ES8SY7xc1bdr8EZ68
 - Waze: https://waze.com/ul?ll=31.8860792,34.9617894&navigate=yes
 - Service Area: Nationwide across Israel (פריסה ארצית), anchored in Modiin-Maccabim-Reut
-- Working Hours: א'-ה' 07:00-20:00 | ו' 07:00-14:00 | עסק שומר שבת
+- Working Hours: א'-ה' 07:00-20:00 | ו' 07:00-14:00 | סגור בשבת
 
 ## Core and Secondary Services
 - [דלתות חניה מתרוממות, דלתות מוסך ושערי הרמה מפנלים מבודדים](https://www.edengates.co.il/garage-doors/): עדן שערים חשמליים מתמחה בהתקנה ותיקון של דלתות חניה מתרוממות, דלתות מוסך ושערי הרמה מפנלים מבודדים לבתים פרטיים, וילות ועסקים בכל הארץ. השירות כולל החלפת קפיץ שבור, כבלי פלדה קרועים, גלגלים, צירים, מסילות, עיניות בטיחות (עין אלקטרונית) ומנועי תקרה שקטים עם האטה רכה ובדיקת איזון מלאה.

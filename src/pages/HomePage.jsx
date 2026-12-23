@@ -153,7 +153,7 @@ export function HomePage({ stopMotion = false }) {
               <div className="hero-meta-strip">
                 <span className="hero-meta-item">
                   <MapPin size={17} aria-hidden="true" />
-                  <span>פריסה ארצית (מרכז שירות בישפרו סנטר מודיעין)</span>
+                  <span>שירות ממודיעין לכל הארץ</span>
                 </span>
                 <span className="hero-meta-item tabular-nums">
                   <Clock size={17} aria-hidden="true" />
