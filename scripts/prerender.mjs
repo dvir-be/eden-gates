@@ -1,4 +1,4 @@
-import { revisions } from '../src/seo/content-revisions.js';
+import { revisions, guideDates } from '../src/seo/content-revisions.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -361,7 +361,7 @@ async function main() {
 
   const items = GUIDES.map(g => {
     const url = SITE_URL + g.path;
-    return `<item><title>${escapeXml(g.title)}</title><link>${url}</link><guid>${url}</guid><description>${escapeXml(g.directAnswer)}</description></item>`;
+    return `<item><title>${escapeXml(g.title)}</title><link>${url}</link><guid>${url}</guid><pubDate>${new Date(guideDates[g.path].published).toUTCString()}</pubDate><description>${escapeXml(g.directAnswer)}</description></item>`;
   });
   const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>${escapeXml(SITE.brandName)}</title><link>${SITE_URL}/guides/</link><description>מדריכי שערים ודלתות חניה</description><language>he</language>

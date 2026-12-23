@@ -1,4 +1,4 @@
-import { revisions } from './content-revisions.js';
+import { revisions, guideDates } from './content-revisions.js';
 import { SITE, SITE_URL, getActiveSocialUrls, normalizeRoutePath } from '../config/site.js';
 import { SERVICES, getServiceBySlug } from '../data/services.js';
 import { AREAS, getAreaBySlug } from '../data/areas.js';
@@ -39,6 +39,7 @@ function buildProviderReference() {
     name: SITE.brandName,
     url: `${SITE_URL}/`,
     telephone: SITE.phoneE164,
+    image: SITE.ogImage,
     address: buildPostalAddress(),
   };
 }
@@ -214,7 +215,7 @@ export function resolveRoute(rawPath) {
           '@context': 'https://schema.org', '@type': 'Article',
           headline: guide.title, description: guide.directAnswer, url: canonical,
           mainEntityOfPage: canonical, image: SITE_URL + service.image,
-          inLanguage: 'he-IL', dateModified: modified, datePublished: '2026-12-23',
+          inLanguage: 'he-IL', dateModified: guideDates[path].modified, datePublished: guideDates[path].published,
           author: buildProviderReference(), publisher: buildProviderReference(),
           citation: guide.sources.map(([, url]) => url),
         },
