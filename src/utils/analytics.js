@@ -8,12 +8,10 @@ export function trackEvent(eventName, params = {}) {
     ...params,
   };
 
-  if (Array.isArray(window.dataLayer)) {
-    window.dataLayer.push(payload);
-  }
-
   if (typeof window.gtag === 'function') {
-    window.gtag('event', eventName, params);
+    window.gtag('event', eventName, { ...params, page_path: payload.page_path });
+  } else if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push(payload);
   }
 
   try {

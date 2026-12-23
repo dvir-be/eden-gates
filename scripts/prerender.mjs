@@ -1,3 +1,4 @@
+import { revisions } from '../src/seo/content-revisions.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -58,7 +59,7 @@ function buildHeadMarkup(meta, site) {
   }
   lines.push(
     `    <meta property="og:locale" content="he_IL" />`,
-    `    <meta property="og:type" content="website" />`,
+    `    <meta property="og:type" content="${meta.type === 'guide' ? 'article' : 'website'}" />`,
     `    <meta property="og:site_name" content="${safeSiteName}" />`,
     `    <meta property="og:title" content="${safeTitle}" />`,
     `    <meta property="og:description" content="${safeDesc}" />`
@@ -82,7 +83,7 @@ function buildHeadMarkup(meta, site) {
   return lines.join('\n');
 }
 
-function buildSitemapXml({ routes, siteUrl, todayIso, SERVICES, AREAS }) {
+function buildSitemapXml({ routes, siteUrl, SERVICES, AREAS }) {
   const serviceByPath = new Map(SERVICES.map((s) => [s.path, s]));
   const areaByPath = new Map(AREAS.map((a) => [a.path, a]));
 
@@ -133,7 +134,7 @@ function buildSitemapXml({ routes, siteUrl, todayIso, SERVICES, AREAS }) {
       return [
         '  <url>',
         `    <loc>${escapeXml(`${siteUrl}${routePath}`)}</loc>`,
-        `    <lastmod>${todayIso}</lastmod>`,
+        `    <lastmod>${revisions[routePath]}</lastmod>`,
         '    <changefreq>weekly</changefreq>',
         `    <priority>${priority}</priority>`,
         ...(imageXml ? [imageXml] : []),
@@ -192,7 +193,7 @@ function buildLlmsTxt({ SITE, SITE_URL, SERVICES, AREAS, GUIDES }) {
   ).join('\n');
 
   const guideLines = GUIDES.map(
-    (g) => `- [${g.title}](${SITE_URL}/guides/#${g.slug}): ${g.directAnswer}`
+    (g) => `- [${g.title}](${SITE_URL}${g.path}): ${g.directAnswer}`
   ).join('\n');
 
   return [
@@ -212,7 +213,7 @@ function buildLlmsTxt({ SITE, SITE_URL, SERVICES, AREAS, GUIDES }) {
     `- Google Maps: ${SITE.location.googleMapsUrl}`,
     `- Waze: ${SITE.location.wazeUrl}`,
     `- Service Area: Nationwide across Israel (פריסה ארצית), anchored in Modiin-Maccabim-Reut`,
-    `- Working Hours: Sun-Thu 07:00-20:00, Fri 07:00-14:00, Closed Saturday (Shabbat observant / עסק שומר שבת)`,
+    `- Working Hours: ${SITE.hours.summarySegments.join(' | ')}`,
     '',
     '## Core and Secondary Services',
     serviceLines,
@@ -241,7 +242,7 @@ function buildLlmsFullTxt({ SITE, SITE_URL, SERVICES, AREAS, GUIDES, HOME_FAQS }
     `- Phone / WhatsApp: ${SITE.phoneDisplay} (${SITE.phoneE164}) | ${SITE.whatsappBaseUrl}`,
     `- Address: ${SITE.location.fullAddressHebrew} (${SITE.location.fullAddressEnglish})`,
     `- Coordinates: ${SITE.location.lat}, ${SITE.location.lng}`,
-    `- Hours: Sun-Thu 07:00-20:00 | Fri 07:00-14:00 | Closed Saturday (Shabbat observant)`,
+    `- Hours: ${SITE.hours.summarySegments.join(' | ')}`,
     '',
     '## Services in Detail',
   ];
@@ -280,8 +281,10 @@ function buildLlmsFullTxt({ SITE, SITE_URL, SERVICES, AREAS, GUIDES, HOME_FAQS }
   for (const g of GUIDES) {
     sections.push(
       `### ${g.title}`,
-      `- URL: ${SITE_URL}/guides/#${g.slug}`,
+      `- URL: ${SITE_URL}${g.path}`,
       `- Direct Answer: ${g.directAnswer}`,
+      ...g.rows.map(([label, detail]) => `- ${label}: ${detail}`),
+      ...g.sources.map(([label, url]) => `- [${label}](${url})`),
       ...g.keyPoints.map((pt) => `- ${pt}`),
       ''
     );
@@ -339,11 +342,9 @@ async function main() {
     .replace('<!--app-html-->', () => notFound.html);
   await fs.writeFile(path.join(BUILD_DIR, '404.html'), notFoundHtml, 'utf-8');
 
-  const todayIso = new Date().toISOString().slice(0, 10);
   const sitemapXml = buildSitemapXml({
     routes: ALL_ROUTES,
     siteUrl: SITE_URL,
-    todayIso,
     SERVICES,
     AREAS,
   });
@@ -358,6 +359,15 @@ async function main() {
     HOME_FAQS,
   });
 
+  const items = GUIDES.map(g => {
+    const url = SITE_URL + g.path;
+    return `<item><title>${escapeXml(g.title)}</title><link>${url}</link><guid>${url}</guid><description>${escapeXml(g.directAnswer)}</description></item>`;
+  });
+  const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>${escapeXml(SITE.brandName)}</title><link>${SITE_URL}/guides/</link><description>מדריכי שערים ודלתות חניה</description><language>he</language>
+${items.join('\n')}
+</channel></rss>`;
+  await fs.writeFile(path.join(BUILD_DIR, 'feed.xml'), feed);
   await fs.writeFile(path.join(BUILD_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
   await fs.writeFile(path.join(BUILD_DIR, 'robots.txt'), robotsTxt, 'utf-8');
   await fs.writeFile(path.join(BUILD_DIR, 'llms.txt'), llmsTxt, 'utf-8');

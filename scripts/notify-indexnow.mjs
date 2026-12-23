@@ -1,6 +1,7 @@
+import { ALL_ROUTES } from '../src/seo/routeMeta.js';
 import { INDEXNOW_KEY, SITE_URL } from '../src/config/site.js';
 
-const WAIT_FOR_VERCEL = process.argv.includes('--wait-for-vercel');
+const WAIT_FOR_VERCEL = Boolean(process.env.GITHUB_ACTIONS) || process.argv.includes('--wait-for-vercel');
 const DRY_RUN = process.argv.includes('--dry-run');
 const FETCH_TIMEOUT_MS = 15_000;
 
@@ -100,6 +101,9 @@ async function fetchSitemapUrls(sitemapUrl, expectedOrigin) {
   );
   if (urls.length === 0) {
     throw new Error(`No canonical URLs found in ${sitemapUrl} matching ${expectedOrigin}/`);
+  }
+  if (urls.length !== ALL_ROUTES.length || ALL_ROUTES.some(path => !urls.includes(expectedOrigin + path))) {
+    throw new Error('Production sitemap differs from the release routes. Skipping notification.');
   }
   return urls;
 }

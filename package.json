@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=20.19.0"
   },
   "scripts": {
     "dev": "vite --port 4175",
@@ -12,11 +12,15 @@
     "build:client": "vite build",
     "build:ssr": "vite build --ssr src/entry-server.jsx --outDir dist-ssr",
     "prerender": "node scripts/prerender.mjs",
-    "build": "npm run build:client && npm run build:ssr && npm run prerender",
+    "build": "npm run build:client && npm run build:ssr && npm run prerender && npm run validate:seo",
     "preview": "vite preview --port 4175 --strictPort",
-    "notify:indexnow": "node scripts/notify-indexnow.mjs"
+    "notify:indexnow": "node scripts/notify-indexnow.mjs",
+    "validate:seo": "node scripts/validate-seo.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/assistant": "^5.3.1",
+    "@fontsource-variable/heebo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "framer-motion": "^15.0.3",
     "lucide-react": "^0.469.0",
     "react": "^18.3.1",
@@ -24,6 +28,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "parse5": "^8.1.1",
     "vite": "^6.0.7"
   }
 }

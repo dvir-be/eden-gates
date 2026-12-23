@@ -27,8 +27,8 @@
   --color-error: #b91c1c;
   --color-error-tint: #fef2f2;
 
-  --font-display: 'Heebo', 'Assistant', sans-serif;
-  --font-body: 'Assistant', 'Heebo', sans-serif;
+  --font-display: 'Heebo Variable', 'Assistant Variable', sans-serif;
+  --font-body: 'Assistant Variable', 'Heebo Variable', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
 
   --radius-sm: 4px;

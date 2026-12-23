@@ -1,3 +1,4 @@
+import { revisions } from './content-revisions.js';
 import { SITE, SITE_URL, getActiveSocialUrls, normalizeRoutePath } from '../config/site.js';
 import { SERVICES, getServiceBySlug } from '../data/services.js';
 import { AREAS, getAreaBySlug } from '../data/areas.js';
@@ -9,15 +10,16 @@ export const ALL_ROUTES = [
   ...SERVICES.map((s) => s.path),
   ...AREAS.map((a) => a.path),
   '/guides/',
+  ...GUIDES.map(g => g.path),
 ];
 
 const BUSINESS_ID = `${SITE_URL}/#business`;
 
 const DEFAULT_OG_IMAGE_META = {
   url: SITE.ogImage,
-  width: 1440,
-  height: 810,
-  alt: 'דלת חניה מתרוממת מפנלים חלקים בגוון אנתרציט בבית פרטי מודרני בישראל',
+  width: 1200,
+  height: 630,
+  alt: `${SITE.brandName} | ${SITE.phoneDisplay}`,
 };
 
 function buildPostalAddress() {
@@ -75,7 +77,6 @@ function buildLocalBusinessSchema() {
     description:
       'טכנאי שערים חשמליים לתיקון, תחזוקה והתקנה של דלתות חניה מתרוממות (דלתות מוסך ושערי הרמה מפנלים מבודדים), שערים חשמליים (שער נגרר, שער כנפיים ושער קונזולי), מנועים, כרטיסי פיקוד, עין אלקטרונית, שכפול שלטים, פתיחה מהנייד (בקר סלולרי), מחסומי זרוע ותריסי גלילה בפריסה ארצית ממודיעין-מכבים-רעות.',
     telephone: SITE.phoneE164,
-    priceRange: '$$',
     founder: {
       '@type': 'Person',
       name: SITE.ownerName,
@@ -192,13 +193,42 @@ export function resolveRoute(rawPath) {
     };
   }
 
+  const guide = GUIDES.find(g => g.path === path);
+  if (guide) {
+    const canonical = SITE_URL + path;
+    const modified = revisions[path];
+    const service = getServiceBySlug(guide.service);
+    return {
+      type: 'guide', path, guide, modified, canonical,
+      title: `${guide.title} | ${SITE.brandName}`,
+      description: guide.directAnswer,
+      ogImage: SITE_URL + service.image, ogImageAlt: service.imageAlt,
+      ogImageWidth: service.imageWidth, ogImageHeight: service.imageHeight,
+      schemas: [
+        buildBreadcrumbSchema([
+          { name: 'דף הבית', path: '/' },
+          { name: 'מדריכים', path: '/guides/' },
+          { name: guide.shortTitle, path },
+        ]),
+        {
+          '@context': 'https://schema.org', '@type': 'Article',
+          headline: guide.title, description: guide.directAnswer, url: canonical,
+          mainEntityOfPage: canonical, image: SITE_URL + service.image,
+          inLanguage: 'he-IL', dateModified: modified, datePublished: '2026-12-23',
+          author: buildProviderReference(), publisher: buildProviderReference(),
+          citation: guide.sources.map(([, url]) => url),
+        },
+      ],
+    };
+  }
+
   if (path === '/guides/') {
     return {
       type: 'guides',
       path: '/guides/',
       title: 'מדריכים מקצועיים ופתרון תקלות בשערים חשמליים ודלתות מוסך | עדן שערים',
       description:
-        'מדריכים מעשיים ותשובות ברורות של עדן שערים חשמליים על קפיץ שבור בדלת מוסך (שער הרמה), מנוע שמזמזם, עין אלקטרונית, קצר שמקפיץ פחת, פתיחה ידנית בהפסקת חשמל, בחירת מנוע ופתיחה מהנייד.',
+        'מה עושים כששער לא נסגר, איך משווים הצעות לתיקון מנוע ומה בודקים לפני התקנת מחסום חניה? חפשו לפי תקלה או סוג השער.',
       canonical: `${SITE_URL}/guides/`,
       robots: '',
       ogImage: DEFAULT_OG_IMAGE_META.url,
@@ -221,27 +251,11 @@ export function resolveRoute(rawPath) {
             itemListElement: GUIDES.map((guide, idx) => ({
               '@type': 'ListItem',
               position: idx + 1,
-              item: {
-                '@type': 'TechArticle',
-                headline: guide.title,
-                description: guide.directAnswer,
-                url: `${SITE_URL}/guides/#${guide.slug}`,
-                inLanguage: 'he-IL',
-                author: {
-                  '@type': 'Person',
-                  name: SITE.ownerName,
-                },
-                publisher: buildProviderReference(),
-              },
+              name: guide.title,
+              url: SITE_URL + guide.path,
             })),
           },
         },
-        buildFaqSchema(
-          GUIDES.map((g) => ({
-            q: g.title,
-            a: g.directAnswer,
-          }))
-        ),
       ],
     };
   }
@@ -261,7 +275,7 @@ export function resolveRoute(rawPath) {
         ogImage: DEFAULT_OG_IMAGE_META.url,
         ogImageWidth: DEFAULT_OG_IMAGE_META.width,
         ogImageHeight: DEFAULT_OG_IMAGE_META.height,
-        ogImageAlt: `שירות דלתות חניה ושערים חשמליים ${area.inLabel}`,
+        ogImageAlt: DEFAULT_OG_IMAGE_META.alt,
         schemas: [
           {
             '@context': 'https://schema.org',

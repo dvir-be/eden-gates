@@ -20,6 +20,7 @@ import {
 import { isValidIsraeliPhone } from './FaultWizard.jsx';
 
 const SERVICE_SELECT_OPTIONS = [
+  'בירור כללי',
   'דלת חניה מתרוממת / דלת מוסך',
   'שער חשמלי (הזזה, כנף או קונזולי)',
   'מנועים, לוחות פיקוד, עיניות או שלטים',
@@ -30,11 +31,11 @@ const SERVICE_SELECT_OPTIONS = [
 ];
 
 export function ContactSection({ defaultService = '' }) {
-  const { contactDraft, clearContactDraft } = useRouter();
+  const { contactDraft, clearContactDraft, route } = useRouter();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [city, setCity] = useState('');
-  const [service, setService] = useState(defaultService || SERVICE_SELECT_OPTIONS[0]);
+  const [service, setService] = useState(defaultService || 'בירור כללי');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [errorField, setErrorField] = useState('');
@@ -44,6 +45,11 @@ export function ContactSection({ defaultService = '' }) {
   const [copied, setCopied] = useState(false);
   const nameInputRef = useRef(null);
   const phoneInputRef = useRef(null);
+  const notice = useRef(null);
+
+  useEffect(() => {
+    if (statusNote) notice.current?.scrollIntoView({ block: 'center' });
+  }, [statusNote]);
 
   const focusInvalidField = (inputRef) => {
     const el = inputRef.current;
@@ -92,6 +98,8 @@ export function ContactSection({ defaultService = '' }) {
       `טלפון: ${phone.trim()}`,
       `תחום שירות: ${service}`,
     ];
+    if (route.guide) parts.push(`מדריך: ${route.guide.shortTitle}`);
+    if (route.area) parts.push(`אזור שירות: ${route.area.name}`);
     if (city.trim()) parts.push(`עיר / יישוב: ${city.trim()}`);
     if (message.trim()) parts.push(`פירוט: ${message.trim()}`);
     return parts.join('\n');
@@ -157,7 +165,7 @@ export function ContactSection({ defaultService = '' }) {
           'הפנייה נשלחה בהצלחה. למענה מיידי או שליחת תמונה של התקלה ניתן לפתוח גם את ההודעה בוואטסאפ.'
         );
       } catch {
-        trackFormSubmit('contact_section', 'whatsapp_fallback');
+        trackEvent('contact_form_error', { source: 'contact_form' });
         setStatusNote(
           'לא הצלחנו לשלוח במייל כרגע. לחצו על הקישור מטה לשליחה מיידית של ההודעה בוואטסאפ של עדן.'
         );
@@ -167,11 +175,11 @@ export function ContactSection({ defaultService = '' }) {
       return;
     }
 
-    trackFormSubmit('contact_section', 'whatsapp_direct');
+    trackEvent('whatsapp_draft', { source: 'contact_form' });
     trackWhatsAppClick('contact_form', service);
     window.open(waLink, '_blank', 'noopener,noreferrer');
     setStatusNote(
-      'הודעת הפנייה מוכנה. אם וואטסאפ לא נפתח אוטומטית, לחצו על הקישור מטה לשליחה ישירה לעדן.'
+      'ההודעה מוכנה. עברו לוואטסאפ, בדקו את הפרטים ולחצו על שליחה.'
     );
   };
 
@@ -192,16 +200,17 @@ export function ContactSection({ defaultService = '' }) {
         <div className="contact-form-box">
           <h2 id="contact-heading">צרו קשר עם עדן</h2>
           <p className="contact-form-sub">
-            השאירו פרטים לתיאום תיקון, מדידה או הצעת מחיר. השליחה מעבירה הודעה מסודרת ישירות לוואטסאפ של עדן כדי שתוכלו לצרף גם תמונה של השער או הדלת.
+            מלאו את הפרטים כדי להכין הודעה. השליחה מתבצעת בוואטסאפ אחרי שתבדקו את הנוסח. אל תצרפו קוד שער, סיסמה או פרטי גישה.
           </p>
 
           {statusNote && (
-            <div className="form-status-success" role="status">
+            <div ref={notice} className="form-status-success" role="status">
               <p>{statusNote}</p>
               {fallbackWaUrl && (
                 <p style={{ marginTop: 8 }}>
                   <a
                     href={fallbackWaUrl}
+                    onClick={() => trackWhatsAppClick('contact_retry', service)}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ fontWeight: 800 }}
@@ -334,7 +343,7 @@ export function ContactSection({ defaultService = '' }) {
                     ? 'שולח פנייה...'
                     : SITE.formSubmitEmail
                       ? 'שליחת פנייה'
-                      : 'שליחה לוואטסאפ של עדן'}
+                      : 'פתיחת הודעה בוואטסאפ'}
                 </span>
               </button>
 
@@ -352,7 +361,7 @@ export function ContactSection({ defaultService = '' }) {
 
         <div className="location-box">
           <div className="location-details-panel">
-            <h3>מרכז השירות ופרטי הגעה</h3>
+            <h3>פרטי העסק ותיאום הגעה</h3>
 
             <div className="location-row">
               <MapPin size={19} aria-hidden="true" />
@@ -365,7 +374,7 @@ export function ContactSection({ defaultService = '' }) {
             <div className="location-row">
               <Phone size={19} aria-hidden="true" />
               <div>
-                <strong>טלפון או וואטסאפ ישיר:</strong>{' '}
+                <strong>טלפון ישיר:</strong>{' '}
                 <a
                   href={SITE.phoneHref}
                   className="phone-ltr"

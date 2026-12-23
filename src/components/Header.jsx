@@ -10,7 +10,7 @@ const NAV_ITEMS = [
   { label: 'דלתות מוסך', to: '/garage-doors/' },
   { label: 'שערים חשמליים', to: '/electric-gates/' },
   { label: 'מנועים ושלטים', to: '/motors-and-remotes/' },
-  { label: 'מחסומים ותריסים', to: '/arm-barriers/' },
+  { label: 'מחסומים', to: '/arm-barriers/' },
   { label: 'אזורי שירות', to: '/areas/modiin/' },
   { label: 'מדריכים', to: '/guides/' },
 ];
@@ -22,7 +22,7 @@ function isNavItemActive(pathname, targetTo, { includeDrawerAliases = true } = {
   if (includeDrawerAliases && targetTo === '/arm-barriers/') {
     return pathname === '/arm-barriers/' || pathname === '/rolling-shutters/';
   }
-  return pathname === targetTo;
+  return targetTo === '/guides/' ? pathname.startsWith(targetTo) : pathname === targetTo;
 }
 
 export function Header({
@@ -32,7 +32,7 @@ export function Header({
   onOpenA11y,
   stopMotion = false,
 }) {
-  const { pathname } = useRouter();
+  const { pathname, route } = useRouter();
   const [internalMenuOpen, setInternalMenuOpen] = useState(false);
   const menuOpen = typeof controlledMenuOpen === 'boolean' ? controlledMenuOpen : internalMenuOpen;
   const setMenuOpen = setControlledMenuOpen || setInternalMenuOpen;
@@ -138,7 +138,7 @@ export function Header({
   }, [menuOpen, setMenuOpen]);
 
   const waHref = buildWhatsAppUrl(
-    'שלום עדן, אשמח לייעוץ או הצעת מחיר בנושא שער חשמלי / דלת מוסך.'
+    route.guide?.message || 'שלום עדן, אשמח לייעוץ או הצעת מחיר בנושא שער חשמלי / דלת מוסך.'
   );
 
   return (

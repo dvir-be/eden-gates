@@ -262,7 +262,7 @@ export function AccessibilityWidget({
             <div className="a11y-statement">
               <h3>הצהרת נגישות</h3>
               <p>
-                אתר {SITE.brandName} נבנה בהתאם לתקן הישראלי ת"י 5568 ולהנחיות WCAG 2.1 ברמת AA, כולל ניווט מלא במקלדת, תמיכה בקוראי מסך, ניגודיות צבעים ברורה והתאמות תצוגה.
+                אתר {SITE.brandName} כולל אפשרויות לניווט במקלדת, לשינוי ניגודיות ולהתאמת התצוגה.
               </p>
               <p>
                 <strong>רכז נגישות ופניות:</strong> {SITE.ownerName}, טלפון{' '}
