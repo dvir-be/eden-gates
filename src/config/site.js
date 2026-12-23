@@ -58,8 +58,8 @@ export const SITE = {
       },
     ],
   },
-  serviceAreaHeadline: 'שירות בפריסה ארצית ממודיעין-מכבים-רעות לכל הארץ',
-  ogImage: `${SITE_URL}/images/hero-garage-door.jpg`,
+  serviceAreaHeadline: 'יוצאים ממודיעין בתיאום מראש. לפני הגעה לכתובת העסק יש להתקשר.',
+  ogImage: `${SITE_URL}/og-card.png`,
 };
 
 export function buildWhatsAppUrl(message) {

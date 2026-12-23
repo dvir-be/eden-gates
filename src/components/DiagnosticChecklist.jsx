@@ -47,9 +47,9 @@ export function DiagnosticChecklist({ serviceTitle, items }) {
 
   return (
     <aside className="checklist-panel" aria-labelledby="checklist-heading">
-      <h2 id="checklist-heading">מה לבדוק ולצלם לפני ששולחים לנו</h2>
+      <h2 id="checklist-heading">מה ראיתם לפני שהשער נעצר?</h2>
       <p>
-        סמנו את מה שזיהיתם ושלחו הודעה מוכנה ישירות לעדן בוואטסאפ או העבירו לטופס יצירת הקשר.
+        סמנו מה כבר ידוע ושלחו לעדן בוואטסאפ. אל תפעילו את המערכת לצורך בדיקה או צילום.
       </p>
 
       <div className="checklist-items">
@@ -80,7 +80,7 @@ export function DiagnosticChecklist({ serviceTitle, items }) {
           onClick={handleWhatsAppClick}
         >
           <MessageCircle size={18} aria-hidden="true" />
-          <span>שליחה לוואטסאפ (אפשר לצרף תמונה)</span>
+          <span>פתיחת הודעה בוואטסאפ</span>
         </a>
         <button type="button" className="btn btn-outline" onClick={handleTransferForm}>
           <FileText size={17} aria-hidden="true" />

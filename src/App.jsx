@@ -8,7 +8,7 @@ import { MobileStickyBar } from './components/MobileStickyBar.jsx';
 import { HomePage } from './pages/HomePage.jsx';
 import { ServicePage } from './pages/ServicePage.jsx';
 import { AreaPage } from './pages/AreaPage.jsx';
-import { GuidesPage } from './pages/GuidesPage.jsx';
+import { GuidesPage, GuidePage } from './pages/GuidesPage.jsx';
 
 function PageView({ stopMotion }) {
   const { route } = useRouter();
@@ -21,6 +21,9 @@ function PageView({ stopMotion }) {
   }
   if (route.type === 'area') {
     return <AreaPage key={route.area.slug} area={route.area} />;
+  }
+  if (route.type === 'guide') {
+    return <GuidePage key={route.path} guide={route.guide} modified={route.modified} />;
   }
   if (route.type === 'guides') {
     return <GuidesPage />;

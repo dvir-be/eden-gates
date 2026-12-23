@@ -1,3 +1,5 @@
+import { GuideLinks } from './GuidesPage.jsx';
+import { ResponsiveImage } from '../components/ResponsiveImage.jsx';
 import { ArrowLeft, Info, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { SITE, buildWhatsAppUrl } from '../config/site.js';
 import { SERVICES } from '../data/services.js';
@@ -60,9 +62,9 @@ export function AreaPage({ area }) {
             </div>
 
             <div className="inner-hero-photo inner-hero-photo-wide">
-              <img
+              <ResponsiveImage
                 src="/images/hero-garage-door.jpg"
-                alt={`שירות דלתות חניה ושערים חשמליים ${area.inLabel}`}
+                alt="דלת חניה בגוון אנתרציט בבית פרטי, להמחשה"
                 width={1440}
                 height={810}
                 loading="eager"
@@ -114,6 +116,7 @@ export function AreaPage({ area }) {
             <h2>שאלות נפוצות {area.inLabel}</h2>
           </div>
           <FaqAccordion items={area.faqs} />
+          <GuideLinks slugs={area.guides} />
         </div>
       </section>
 

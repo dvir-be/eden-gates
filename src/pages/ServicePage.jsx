@@ -1,3 +1,5 @@
+import { GuideLinks } from './GuidesPage.jsx';
+import { ResponsiveImage } from '../components/ResponsiveImage.jsx';
 import { ArrowLeft, CheckCircle2, Info, MessageCircle, Phone } from 'lucide-react';
 import { SITE, buildWhatsAppUrl } from '../config/site.js';
 import { SERVICES } from '../data/services.js';
@@ -55,13 +57,13 @@ export function ServicePage({ service }) {
                   onClick={() => trackWhatsAppClick(`service_hero_${service.slug}`, service.shortTitle)}
                 >
                   <MessageCircle size={18} aria-hidden="true" />
-                  <span>שליחת תמונה בוואטסאפ</span>
+                  <span>התייעצות בוואטסאפ</span>
                 </a>
               </div>
             </div>
 
             <div className={`inner-hero-photo${isWideImage ? ' inner-hero-photo-wide' : ''}`}>
-              <img
+              <ResponsiveImage
                 src={service.image}
                 alt={service.imageAlt}
                 width={service.imageWidth}
@@ -111,7 +113,7 @@ export function ServicePage({ service }) {
 
             <div>
               <h2 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: 14 }}>
-                מה כדאי לבדוק לבד לפני שמזמינים טכנאי
+                מה חשוב לדווח לטכנאי
               </h2>
               <ol className="troubleshoot-list">
                 {service.troubleshootingSteps.map((step, index) => (
@@ -139,6 +141,7 @@ export function ServicePage({ service }) {
             <h2 id="service-faq-heading">שאלות נפוצות: {service.shortTitle}</h2>
           </div>
           <FaqAccordion items={service.faqs} />
+          <GuideLinks service={service.slug} />
         </div>
       </section>
 
@@ -179,7 +182,7 @@ export function ServicePage({ service }) {
           <div>
             <h2>זקוקים לעזרה או הצעת מחיר בנושא {service.shortTitle}?</h2>
             <p>
-              דברו ישירות עם {SITE.ownerName} בטלפון או שלחו תמונה קצרה בוואטסאפ. <HoursSummary />.
+              דברו ישירות עם {SITE.ownerName} בטלפון או שלחו הודעה בוואטסאפ. <HoursSummary />.
             </p>
           </div>
           <div className="hero-cta-row">

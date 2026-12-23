@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { SITE, buildWhatsAppUrl } from '../config/site.js';
 import { SERVICES } from '../data/services.js';
 import { AREAS } from '../data/areas.js';
-import { RouteLink } from '../context/RouterContext.jsx';
+import { RouteLink, useRouter } from '../context/RouterContext.jsx';
 import { BrandLogo } from './BrandLogo.jsx';
 import { HoursSummary } from './HoursSummary.jsx';
 import { trackEvent, trackPhoneClick, trackWhatsAppClick } from '../utils/analytics.js';
@@ -23,7 +23,8 @@ export function Footer() {
     { key: 'tiktok', label: 'טיקטוק', url: SITE.socialLinks.tiktok },
   ].filter((item) => item.url && item.url.trim().startsWith('https://'));
 
-  const waHref = buildWhatsAppUrl('שלום עדן, אשמח לייעוץ או הצעת מחיר לשער חשמלי / דלת מוסך.');
+  const { route } = useRouter();
+  const waHref = buildWhatsAppUrl(route.guide?.message || 'שלום עדן, אשמח לייעוץ או הצעת מחיר לשער חשמלי / דלת מוסך.');
 
   return (
     <footer className="site-footer">
@@ -126,7 +127,7 @@ export function Footer() {
             © {year} {SITE.brandName}. כל הזכויות שמורות.
           </span>
           <span>
-            עסק שומר שבת | ניווט מלא במקלדת והתאמות נגישות דרך כפתור הנגישות
+            עסק שומר שבת | התמונות באתר להמחשה
           </span>
         </div>
       </div>

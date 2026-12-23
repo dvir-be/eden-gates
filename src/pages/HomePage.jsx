@@ -1,3 +1,5 @@
+import { GuideLinks } from './GuidesPage.jsx';
+import { ResponsiveImage } from '../components/ResponsiveImage.jsx';
 import {
   ArrowLeft,
   Building2,
@@ -60,18 +62,18 @@ const TRUST_POINTS = [
   },
   {
     Icon: Truck,
-    title: 'ניידת שירות מאובזרת וטיפול מהיר במקום',
-    body: 'מגיעים עם ציוד אבחון וחלפים נפוצים (קפיצים, כבלים, עיניות בטיחות, קבלים, שלטים ומנועים) כדי לפתור את התקלה בביקור אחד.',
+    title: 'ניידת שירות עם ציוד וחלפים',
+    body: 'מגיעים עם ציוד אבחון וחלפים נפוצים (קפיצים, כבלים, עיניות בטיחות, קבלים, שלטים ומנועים) בהתאם לסוג התקלה.',
   },
   {
     Icon: ShieldCheck,
-    title: 'בטיחות מלאה והצעת מחיר ברורה מראש',
+    title: 'הצעת מחיר ובדיקת בטיחות',
     body: 'כל תיקון או התקנה מתחילים בהסבר פשוט והצעת מחיר מסודרת לפני שמתחילים לעבוד, ומסתיימים בבדיקת איזון, האטה רכה וכיול עיניות בטיחות.',
   },
   {
     Icon: MapPin,
     title: 'פריסה ארצית ממרכז השירות במודיעין',
-    body: 'מרכז השירות בישפרו סנטר מודיעין (סמוך לכביש 431 וכביש 1) מאפשר הגעה מהירה למודיעין, המרכז, השפלה, ירושלים ושאר הארץ.',
+    body: 'מרכז השירות בישפרו סנטר מודיעין (סמוך לכביש 431 וכביש 1) הוא נקודת היציאה לביקורים בתיאום מראש.',
   },
 ];
 
@@ -79,7 +81,7 @@ const PROCESS_STEPS = [
   {
     num: '01',
     title: 'מדברים בטלפון או שולחים תמונה',
-    body: 'חייגו 050-627-2090 או מלאו את הבדיקה המהירה ב-3 שלבים. תמונה או סרטון קצר בוואטסאפ עוזרים לזהות את התקלה כבר לפני ההגעה.',
+    body: 'חייגו 050-627-2090 או מלאו את הבדיקה המהירה ב-3 שלבים. אם כבר יש לכם תמונה, אפשר לצרף אותה בוואטסאפ. אל תפעילו שער תקול לצורך צילום.',
   },
   {
     num: '02',
@@ -112,13 +114,13 @@ export function HomePage({ stopMotion = false }) {
               <h1 className="hero-title">
                 <span className="hero-title-line">דלתות חניה מתרוממות</span>
                 <span className="hero-title-line">ושערים חשמליים</span>
-                <span className="hero-title-accent">תיקון מהיר והתקנה בהתאמה אישית</span>
+                <span className="hero-title-accent">תיקון והתקנה בהתאמה אישית</span>
               </h1>
             </HeroEntrance>
 
             <HeroEntrance delay={0.07}>
               <p className="hero-subtitle">
-                טכנאי שערים חשמליים ודלתות מוסך (שערי הרמה) בשירות אישי של {SITE.ownerName}, לבתים פרטיים, ועדי בתים ועסקים בכל הארץ. תיקון תקלות, החלפת קפיצים ומנועים, כרטיסי פיקוד, שכפול שלטים, עין אלקטרונית, פתיחה מהנייד, מחסומי זרוע ותריסי גלילה.
+                השער לא נסגר או שהרכב תקוע בחניה? דברו ישירות עם {SITE.ownerName} לתיאום תיקון או מדידה. שירות לבתים פרטיים, לוועדי בתים ולעסקים.
               </p>
             </HeroEntrance>
 
@@ -139,10 +141,10 @@ export function HomePage({ stopMotion = false }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-whatsapp"
-                  onClick={() => trackWhatsAppClick('hero', 'photo_quote')}
+                  onClick={() => trackWhatsAppClick('hero', 'general')}
                 >
                   <MessageCircle size={18} aria-hidden="true" />
-                  <span>שלחו תמונה בוואטסאפ</span>
+                  <span>כתבו לעדן בוואטסאפ</span>
                 </a>
               </div>
             </HeroEntrance>
@@ -173,16 +175,16 @@ export function HomePage({ stopMotion = false }) {
         <div className="container">
           <RevealInView stopMotion={stopMotion}>
             <figure className="hero-photo-frame" style={{ margin: 0 }}>
-              <img
+              <ResponsiveImage
                 src="/images/hero-garage-door.jpg"
-                alt="דלת חניה מתרוממת מפנלים חלקים בגוון אנתרציט בבית פרטי מודרני בישראל"
+                alt="דלת חניה מתרוממת מפנלים חלקים בגוון אנתרציט בבית פרטי"
                 width="1440"
                 height="810"
                 loading="eager"
                 fetchpriority="high"
               />
               <figcaption className="hero-photo-caption">
-                <span>דלתות חניה מתרוממות, שערים חשמליים ומנועים בסטנדרט אדריכלי</span>
+                <span>דלת חניה בגוון אנתרציט, להמחשה</span>
                 <RouteLink to="/garage-doors/" className="hero-caption-link">
                   לעמוד דלתות מוסך
                 </RouteLink>
@@ -219,7 +221,7 @@ export function HomePage({ stopMotion = false }) {
           <RevealInView stopMotion={stopMotion} className="section-head">
             <h2 id="services-heading">השירותים המרכזיים שלנו</h2>
             <p>
-              בחרו את סוג השער או הדלת כדי לראות אילו תקלות אנחנו פותרים, מה אפשר לבדוק לבד לפני שמזמינים טכנאי ואיך לשלוח לנו תמונה מהירה בוואטסאפ.
+              בחרו את סוג השער או הדלת כדי לראות אילו תקלות אנחנו פותרים, מה כדאי לספר לטכנאי ואיך לפנות לעדן בוואטסאפ.
             </p>
           </RevealInView>
 
@@ -237,13 +239,18 @@ export function HomePage({ stopMotion = false }) {
                     <div
                       className={`service-photo-wrap${isWide ? ' service-photo-wrap-wide' : ''}`}
                     >
-                      <img
+                      {service.slug === 'fault-repairs-and-springs' ? (
+                        <div className="repair-sign"><Wrench aria-hidden="true" size={46} />
+                          <span>שער תקוע או דלת עקומה?</span>
+                          <small>הפסיקו את ההפעלה והתרחקו מהפתח</small>
+                        </div>
+                      ) : <ResponsiveImage
                         src={service.image}
                         alt={service.imageAlt}
                         width={service.imageWidth}
                         height={service.imageHeight}
                         loading="lazy"
-                      />
+                      />}
                     </div>
                     <div className="service-card-body">
                       <h3>{service.shortTitle}</h3>
@@ -269,7 +276,7 @@ export function HomePage({ stopMotion = false }) {
                 className="card-reveal-cell"
               >
                 <RouteLink to={service.path} className="secondary-service-row">
-                  <img
+                  <ResponsiveImage
                     src={service.image}
                     alt={service.imageAlt}
                     width={service.imageWidth}
@@ -299,22 +306,14 @@ export function HomePage({ stopMotion = false }) {
           <RevealInView stopMotion={stopMotion} className="section-head">
             <h2 id="trust-heading">למה לקוחות בוחרים בעדן שערים חשמליים</h2>
             <p>
-              עבודה נקייה, מקצועית ובטיחותית שנמדדת בתוצאה בשטח ובשער שעובד חלק ושקט לאורך שנים.
+              אפשר להתייעץ עם עדן לפני ביקור ולברר מה כוללת הצעת המחיר.
             </p>
           </RevealInView>
 
           <div className="trust-split">
             <RevealInView stopMotion={stopMotion} className="trust-visual-block">
-              <img
-                src="/images/gate-motor-hardware.jpg"
-                alt="מנוע חשמלי לשער הזזה עם פס שיניים מגולוון ועינית בטיחות"
-                width="1440"
-                height="1080"
-                loading="lazy"
-              />
-              <div className="trust-owner-note">
-                <strong>מענה אישי של {SITE.ownerName}:</strong> כל שער או דלת חניה עוברים בדיקת איזון, כיוון כוח ובדיקת עיניות בטיחות לפני המסירה.
-              </div>
+              <GuideLinks title="מה קורה אצלכם בחניה?" slugs={['photocell-gate-wont-close','broken-garage-door-spring','repair-vs-replace-gate-motor','parking-barrier-building-committee']} />
+              <RouteLink to="/guides/" className="btn btn-outline">לכל המדריכים</RouteLink>
             </RevealInView>
 
             <ul className="trust-list">
@@ -367,7 +366,7 @@ export function HomePage({ stopMotion = false }) {
       <section id="areas" className="section" aria-labelledby="areas-heading">
         <div className="container">
           <RevealInView stopMotion={stopMotion} className="section-head">
-            <h2 id="areas-heading">שירות בפריסה ארצית ממודיעין לכל הארץ</h2>
+            <h2 id="areas-heading">אזורי שירות ותיאום ביקור</h2>
             <p>
               יוצאים מרחוב הסתת 20 בישפרו סנטר מודיעין ומגיעים לבתים פרטיים, ועדי בתים ועסקים בכל הארץ. בחרו אזור לפרטים:
             </p>

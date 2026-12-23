@@ -1,9 +1,11 @@
+import { useRouter } from '../context/RouterContext.jsx';
 import { MessageCircle, Phone } from 'lucide-react';
 import { SITE, buildWhatsAppUrl } from '../config/site.js';
 import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics.js';
 
 export function MobileStickyBar() {
-  const waHref = buildWhatsAppUrl('שלום עדן, אשמח לעזרה או הצעת מחיר לשער חשמלי / דלת מוסך.');
+  const { route } = useRouter();
+  const waHref = buildWhatsAppUrl(route.guide?.message || 'שלום עדן, אשמח לעזרה או הצעת מחיר לשער חשמלי / דלת מוסך.');
 
   return (
     <div className="mobile-sticky-bar" role="region" aria-label="פעולות התקשרות מהירות">

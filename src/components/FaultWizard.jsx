@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, FileText, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../config/site.js';
-import { useRouter } from '../context/RouterContext.jsx';
+import { RouteLink, useRouter } from '../context/RouterContext.jsx';
 import { trackEvent, trackWhatsAppClick } from '../utils/analytics.js';
 
 const GATE_TYPES = [
@@ -37,7 +37,7 @@ const FAULT_OPTIONS = [
   {
     id: 'spring-track',
     label: 'קפיץ שבור, כבל קרוע, מסילה או רעש חריג',
-    sub: 'תקלה מכנית הדורשת איזון או החלפת חלק',
+    sub: 'דלת עקומה או תנועה לא אחידה',
   },
   {
     id: 'motor-remote',
@@ -52,6 +52,7 @@ const FAULT_OPTIONS = [
 ];
 
 export function isValidIsraeliPhone(raw) {
+  if (!/^\+?[\d() -]+$/.test(raw.trim())) return false;
   const digits = raw.replace(/\D/g, '');
   const local = digits.startsWith('972')
     ? digits.slice(3).replace(/^0/, '')
@@ -83,6 +84,13 @@ export function FaultWizard() {
   const [step, setStep] = useState(1);
   const [gateType, setGateType] = useState('');
   const [faultType, setFaultType] = useState('');
+  const topic = gateType === GATE_TYPES[0].label && faultType === FAULT_OPTIONS[1].label
+    ? ['broken-garage-door-spring', 'מה לעשות כשהדלת עולה עקום']
+    : faultType === FAULT_OPTIONS[2].label
+      ? ['gate-motor-humming-not-moving', 'המנוע מזמזם והשער לא זז']
+      : faultType === FAULT_OPTIONS[3].label
+        ? ['choosing-electric-gate-motor', 'מה לברר לפני בחירת מנוע']
+        : ['electric-gate-repair-cost-factors', 'מה לשאול לפני הזמנת תיקון'];
   const [customerName, setCustomerName] = useState('');
   const [phone, setPhone] = useState('');
   const [city, setCity] = useState('');
@@ -171,7 +179,7 @@ export function FaultWizard() {
     if (!validateStep3()) return;
     const waUrl = buildWhatsAppUrl(buildStructuredMessage());
     setReadyWaUrl(waUrl);
-    trackEvent('wizard_complete', { method: 'whatsapp', gate_type: gateType });
+    trackEvent('whatsapp_draft', { source: 'wizard', gate_type: gateType });
     trackWhatsAppClick('hero_wizard', gateType);
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
@@ -301,6 +309,9 @@ export function FaultWizard() {
               </div>
             </div>
 
+            <p className="wizard-help">
+              <RouteLink to={`/guides/${topic[0]}/`}>{topic[1]}</RouteLink>
+            </p>
             {error && (
               <div id="wizard-form-error" className="field-error" role="alert">
                 {error}
@@ -309,8 +320,8 @@ export function FaultWizard() {
 
             {readyWaUrl && (
               <div className="form-status-success" role="status">
-                ההודעה מוכנה. אם וואטסאפ לא נפתח אוטומטית,{' '}
-                <a href={readyWaUrl} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 800 }}>
+                ההודעה מוכנה. בדקו את הנוסח ולחצו על שליחה בוואטסאפ. אם החלון לא נפתח,{' '}
+                <a href={readyWaUrl} onClick={() => trackWhatsAppClick('wizard_retry', gateType)} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 800 }}>
                   לחצו כאן לפתיחה ישירה בוואטסאפ
                 </a>
                 .
@@ -378,7 +389,7 @@ export function FaultWizard() {
             <div className="wizard-actions">
               <button type="submit" className="btn btn-whatsapp">
                 <MessageCircle size={18} aria-hidden="true" />
-                <span>שליחה לוואטסאפ של עדן</span>
+                <span>פתיחת הודעה בוואטסאפ</span>
               </button>
               <button
                 type="button"
@@ -404,7 +415,7 @@ export function FaultWizard() {
 
       {step === 1 && (
         <div className="wizard-footer-row">
-          <span>אפשר לצרף תמונה או סרטון קצר מיד אחרי השליחה בוואטסאפ</span>
+          <span>אין להפעיל שער תקול לצילום או לשלוח קודי כניסה.</span>
         </div>
       )}
     </section>

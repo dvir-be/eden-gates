@@ -1,4 +1,8 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
+import '@fontsource-variable/assistant/wght.css';
+import '@fontsource-variable/heebo/wght.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-600.css';
 import './styles/tokens.css';
 import './styles/global.css';
 import { App } from './App.jsx';

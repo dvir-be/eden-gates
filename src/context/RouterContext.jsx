@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { normalizeRoutePath } from '../config/site.js';
+import { GUIDES } from '../data/guides.js';
 import { resolveRoute } from '../seo/routeMeta.js';
 
 const RouterContext = createContext(null);
@@ -140,6 +141,16 @@ export function RouterProvider({ initialPath = '/', children }) {
 
   useEffect(() => {
     if (typeof window === 'undefined' || !pendingHash) return undefined;
+    // Old links point to fragments on the former single-page library.
+    if (pathname === '/guides/') {
+      const guide = GUIDES.find(g => g.slug === pendingHash);
+      if (guide) {
+        window.history.replaceState({}, '', guide.path + window.location.search);
+        setPendingHash('');
+        setPathname(guide.path);
+        return;
+      }
+    }
     const frameId = window.requestAnimationFrame(() => {
       const el = document.getElementById(pendingHash);
       if (el) {
@@ -176,6 +187,7 @@ export function RouterProvider({ initialPath = '/', children }) {
 
     setMeta('meta[name="description"]', 'name', 'description', route.description);
     setMeta('meta[name="robots"]', 'name', 'robots', robotsValue);
+    setMeta('meta[property="og:type"]', 'property', 'og:type', route.type === 'guide' ? 'article' : 'website');
     setMeta('meta[property="og:title"]', 'property', 'og:title', route.title);
     setMeta('meta[property="og:description"]', 'property', 'og:description', route.description);
     setMeta('meta[property="og:url"]', 'property', 'og:url', route.canonical);
