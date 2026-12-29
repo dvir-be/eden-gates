@@ -47,9 +47,6 @@ function buildHeadMarkup(meta, site) {
     `<title>${safeTitle}</title>`,
     `    <meta name="description" content="${safeDesc}" />`,
     `    <meta name="robots" content="${escapeHtmlAttr(robotsValue)}" />`,
-    `    <meta name="geo.region" content="IL-M" />`,
-    `    <meta name="geo.placename" content="Modiin-Maccabim-Reut" />`,
-    `    <meta name="geo.position" content="${site.location.lat};${site.location.lng}" />`,
   ];
   if (meta.canonical) {
     lines.push(
@@ -211,11 +208,11 @@ function buildLlmsTxt({ SITE, SITE_URL, SERVICES, AREAS, GUIDES }) {
     `- Owner / Lead Technician: ${SITE.ownerName}`,
     `- Phone: ${SITE.phoneDisplay} (${SITE.phoneE164})`,
     `- WhatsApp: ${SITE.whatsappBaseUrl}`,
-    `- Headquarters Address: ${SITE.location.fullAddressHebrew} (${SITE.location.fullAddressEnglish})`,
+    `- Business address (visits by appointment): ${SITE.location.fullAddressHebrew} (${SITE.location.fullAddressEnglish})`,
     `- Coordinates: ${SITE.location.lat}, ${SITE.location.lng} (Plus Code: ${SITE.location.plusCode})`,
     `- Google Maps: ${SITE.location.googleMapsUrl}`,
     `- Waze: ${SITE.location.wazeUrl}`,
-    `- Service Area: Nationwide across Israel (פריסה ארצית), anchored in Modiin-Maccabim-Reut`,
+    `- Service Area: Nationwide across Israel`,
     `- Working Hours: ${SITE.hours.summarySegments.join(' | ')}`,
     '',
     '## Core and Secondary Services',
@@ -248,7 +245,7 @@ function buildLlmsFullTxt({ SITE, SITE_URL, SERVICES, AREAS, GUIDES, HOME_FAQS }
     `- Contact and visiting details: ${SITE_URL}/#business-details`,
     `- ${SITE.serviceAreaHeadline}`,
     `- Phone / WhatsApp: ${SITE.phoneDisplay} (${SITE.phoneE164}) | ${SITE.whatsappBaseUrl}`,
-    `- Address: ${SITE.location.fullAddressHebrew} (${SITE.location.fullAddressEnglish})`,
+    `- Business address (visits by appointment): ${SITE.location.fullAddressHebrew} (${SITE.location.fullAddressEnglish})`,
     `- Coordinates: ${SITE.location.lat}, ${SITE.location.lng}`,
     `- Hours: ${SITE.hours.summarySegments.join(' | ')}`,
     '',
