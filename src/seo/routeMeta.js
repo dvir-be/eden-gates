@@ -168,9 +168,9 @@ export function resolveRoute(rawPath) {
     return {
       type: 'home',
       path: '/',
-      title: 'עדן שערים חשמליים | תיקון והתקנת דלתות מוסך, שערים חשמליים ומנועים בכל הארץ',
+      title: 'עדן שערים חשמליים | תיקון והתקנה של דלתות מוסך ושערים חשמליים',
       description:
-        'טכנאי שערים חשמליים לתיקון והתקנת דלתות מוסך (שערי הרמה), שערי הזזה וכנף, קפיצים, מנועים, עין אלקטרונית, שלטים, מחסומים ותריסי גלילה בכל הארץ. 050-627-2090.',
+        'עדן מתקין ומתקן שערים חשמליים, דלתות מוסך, מחסומי חניה ותריסי גלילה בכל הארץ. לתיאום ביקור טכנאי או להחלפת קפיץ, מנוע או שלט חייגו 050-627-2090.',
       canonical: `${SITE_URL}/`,
       robots: '',
       ogImage: DEFAULT_OG_IMAGE_META.url,
@@ -287,7 +287,7 @@ export function resolveRoute(rawPath) {
             url: `${SITE_URL}${area.path}`,
             provider: buildProviderReference(),
             areaServed: area.cities.map(toAreaServedEntry),
-            serviceType: 'תיקון והתקנת דלתות מוסך ושערים חשמליים',
+            serviceType: 'תיקון והתקנה של דלתות מוסך ושערים חשמליים',
           },
           buildBreadcrumbSchema([
             { name: 'דף הבית', path: '/' },

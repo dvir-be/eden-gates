@@ -5,7 +5,7 @@ import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics.js';
 
 export function MobileStickyBar() {
   const { contactMessage } = useRouter();
-  const waHref = buildWhatsAppUrl(contactMessage || 'שלום עדן, אשמח לעזרה או הצעת מחיר לשער חשמלי / דלת מוסך.');
+  const waHref = buildWhatsAppUrl(contactMessage || 'שלום עדן, אשמח להתייעץ ולקבל הצעת מחיר.');
 
   return (
     <div className="mobile-sticky-bar" role="region" aria-label="פעולות התקשרות מהירות">

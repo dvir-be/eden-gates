@@ -18,8 +18,8 @@ export function DiagnosticChecklist({ serviceTitle, items }) {
     const selectedLines =
       checked.length > 0
         ? checked.map((item) => `- ${item}`).join('\n')
-        : '- אשמח לייעוץ או הצעת מחיר בנושא';
-    return `שלום עדן, פנייה מעמוד ${serviceTitle}:\n${selectedLines}`;
+        : 'אשמח לקבל הצעת מחיר.';
+    return `שלום עדן, אשמח להתייעץ בנושא ${serviceTitle}.\n${selectedLines}`;
   };
 
   const summary = buildSummary();
@@ -49,9 +49,9 @@ export function DiagnosticChecklist({ serviceTitle, items }) {
 
   return (
     <aside className="checklist-panel" aria-labelledby="checklist-heading">
-      <h2 id="checklist-heading">מה ראיתם לפני שהשער נעצר?</h2>
+      <h2 id="checklist-heading">מה תרצו לספר לעדן?</h2>
       <p>
-        סמנו מה כבר ידוע ושלחו לעדן בוואטסאפ. אל תפעילו את המערכת לצורך בדיקה או צילום.
+        סמנו את הפרטים שמתאימים לכם ושלחו לעדן בוואטסאפ. אל תפעילו את המערכת לצורך בדיקה או צילום.
       </p>
 
       <div className="checklist-items">

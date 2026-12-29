@@ -24,7 +24,7 @@ export function Footer() {
   ].filter((item) => item.url && item.url.trim().startsWith('https://'));
 
   const { contactMessage } = useRouter();
-  const waHref = buildWhatsAppUrl(contactMessage || 'שלום עדן, אשמח לייעוץ או הצעת מחיר לשער חשמלי / דלת מוסך.');
+  const waHref = buildWhatsAppUrl(contactMessage || 'שלום עדן, אשמח להתייעץ ולקבל הצעת מחיר.');
 
   return (
     <footer className="site-footer">

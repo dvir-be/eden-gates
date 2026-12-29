@@ -253,7 +253,7 @@ export function RouterProvider({ initialPath = '/', children }) {
 
   const areaDraft = enquiry?.path === pathname ? enquiry : null;
   const areaMessage = route.area
-    ? `שלום עדן, אשמח לתאם ביקור בנושא ${areaDraft?.service || 'שער חשמלי או דלת חניה'}. אזור השירות המבוקש הוא ${areaDraft?.city || route.area.name}.`
+    ? `שלום עדן, אשמח לתאם ביקור ${areaDraft?.city ? `ב${areaDraft.city}` : route.area.inLabel}.${areaDraft?.service ? `\nנושא הפנייה: ${areaDraft.service}` : ''}`
     : '';
   const selectedMessage = quickDraft?.path === pathname ? quickDraft.message : '';
   const contactMessage = selectedMessage || route.guide?.message || areaMessage ||
