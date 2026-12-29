@@ -31,10 +31,11 @@ const SERVICE_SELECT_OPTIONS = [
 ];
 
 export function ContactSection({ defaultService = '' }) {
-  const { contactDraft, clearContactDraft, route } = useRouter();
+  const { contactDraft, clearContactDraft, route, activeCity, areaDraft } = useRouter();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [city, setCity] = useState('');
+  const initialCity = activeCity?.name || areaDraft?.city || '';
+  const [city, setCity] = useState(initialCity);
   const [service, setService] = useState(defaultService || 'בירור כללי');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -72,9 +73,15 @@ export function ContactSection({ defaultService = '' }) {
   };
 
   useEffect(() => {
-    if (defaultService) {
-      setService(defaultService);
-    }
+    setCity(initialCity);
+    setFallbackWaUrl('');
+    setStatusNote('');
+  }, [initialCity]);
+
+  useEffect(() => {
+    setService(defaultService || 'בירור כללי');
+    setFallbackWaUrl('');
+    setStatusNote('');
   }, [defaultService]);
 
   useEffect(() => {

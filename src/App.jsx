@@ -1,3 +1,4 @@
+import { CityNavigation } from './components/CityNavigation.jsx';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { RouterProvider, RouteLink, useRouter } from './context/RouterContext.jsx';
@@ -17,7 +18,7 @@ function PageView({ stopMotion }) {
     return <HomePage stopMotion={stopMotion} />;
   }
   if (route.type === 'service') {
-    return <ServicePage key={route.service.slug} service={route.service} />;
+    return <ServicePage key={route.path} service={route.service} />;
   }
   if (route.type === 'area') {
     return <AreaPage key={route.area.slug} area={route.area} />;
@@ -109,6 +110,7 @@ export function App({ initialPath = '/' }) {
         </div>
         <div ref={curtainRef}>
           <main id="main-content" tabIndex={-1}>
+            <CityNavigation />
             <PageView stopMotion={stopMotion} />
           </main>
         </div>

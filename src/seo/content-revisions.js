@@ -1,3 +1,5 @@
+import { CITY_PAGES } from '../data/cityServices.js';
+
 // First production build with standalone guide URLs, recorded in build-meta.json.
 const launch = '2026-12-23T22:38:58+02:00';
 const expansion = '2026-12-23T21:28:23Z';
@@ -36,6 +38,7 @@ export const guideDates = {
 };
 
 export const revisions = {
+  ...Object.fromEntries(CITY_PAGES.map(({ service }) => [service.path, '2026-12-29'])),
   "/": "2026-12-29",
   "/garage-doors/": "2026-12-29",
   "/electric-gates/": "2026-12-29",

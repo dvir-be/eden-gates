@@ -1,3 +1,5 @@
+import { CityLinks } from '../components/CityNavigation.jsx';
+import { LOCAL_SERVICES, inCity } from '../data/cityServices.js';
 import { GuideLinks } from './GuidesPage.jsx';
 import { ResponsiveImage } from '../components/ResponsiveImage.jsx';
 import { ArrowLeft, CheckCircle2, Info, MessageCircle, Phone } from 'lucide-react';
@@ -13,18 +15,24 @@ import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics.js';
 
 export function ServicePage({ service }) {
   const otherServices = SERVICES.filter((s) => s.slug !== service.slug);
-  const { contactMessage } = useRouter();
+  const { contactMessage, route, activeCity } = useRouter();
+  const local = route.local;
+  const region = local && AREAS.find(area => area.slug === local.city.region);
   const waHref = buildWhatsAppUrl(contactMessage);
   const isWideImage = service.imageWidth / service.imageHeight > 1.5;
 
   return (
     <>
-      <section className="inner-hero">
+      <section className={local ? 'inner-hero local-hero' : 'inner-hero'}>
         <div className="container">
           <nav className="breadcrumbs" aria-label="פירורי לחם">
             <RouteLink to="/">דף הבית</RouteLink>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">{service.shortTitle}</span>
+            {region && <>
+              <RouteLink to={region.path}>{region.name}</RouteLink>
+              <span aria-hidden="true">/</span>
+            </>}
+            <span aria-current="page">{local ? local.city.name : service.shortTitle}</span>
           </nav>
 
           <div className="inner-hero-grid">
@@ -34,7 +42,7 @@ export function ServicePage({ service }) {
               <div className="direct-answer-box">
                 <div className="direct-answer-label">
                   <Info size={16} aria-hidden="true" />
-                  <span>בקצרה על השירות</span>
+                  <span>{local ? 'לקראת הביקור ב' + local.city.name : 'בקצרה על השירות'}</span>
                 </div>
                 <p>{service.directAnswer}</p>
               </div>
@@ -98,7 +106,11 @@ export function ServicePage({ service }) {
               </ul>
             </div>
 
-            <div>
+            {local ? <div className="city-visit">
+              <h2>תיאום ביקור ב{local.city.name}</h2>
+              <p>{local.city.note}</p>
+              <RouteLink to={local.base.path} national>מידע נוסף על השירות בכל הארץ</RouteLink>
+            </div> : <div>
               <h2 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: 14 }}>
                 באילו מקרים אפשר לפנות לעדן?
               </h2>
@@ -110,7 +122,7 @@ export function ServicePage({ service }) {
                   </article>
                 ))}
               </div>
-            </div>
+            </div>}
 
             <div>
               <h2 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: 14 }}>
@@ -139,27 +151,28 @@ export function ServicePage({ service }) {
       <section className="section section-low" aria-labelledby="service-faq-heading">
         <div className="container">
           <div className="section-head">
-            <h2 id="service-faq-heading">שאלות נפוצות: {service.shortTitle}</h2>
+            <h2 id="service-faq-heading">{local ? 'שאלות נפוצות' : 'שאלות נפוצות: ' + service.shortTitle}</h2>
           </div>
           <FaqAccordion items={service.faqs} />
-          <GuideLinks service={service.slug} />
+          {local ? <GuideLinks slugs={[local.topic.guide]} title="מדריך בנושא" />
+            : <GuideLinks service={service.slug} />}
         </div>
       </section>
 
       <section className="section" aria-labelledby="related-services-heading">
         <div className="container">
           <div className="section-head">
-            <h2 id="related-services-heading">שירותים נוספים ואזורי פעילות</h2>
+            <h2 id="related-services-heading">{activeCity ? 'שירותים נוספים ב' + activeCity.name : 'שירותים נוספים ואזורי פעילות'}</h2>
             <p>
               עדן יוצא ממודיעין לתיקונים ולהתקנות בכל הארץ בתיאום מראש.
             </p>
           </div>
 
-          <div className="areas-grid" style={{ marginBottom: 24 }}>
-            {otherServices.map((rel) => (
+          <div className={local ? 'areas-grid local-services' : 'areas-grid'} style={{ marginBottom: 24 }}>
+            {otherServices.filter(rel => !local || LOCAL_SERVICES[rel.slug]).map((rel) => (
               <RouteLink key={rel.slug} to={rel.path} className="area-link-card">
-                <h3>{rel.shortTitle}</h3>
-                <p className="area-cities-preview">{rel.summary}</p>
+                <h3>{inCity(rel.path, activeCity)?.title || rel.shortTitle}</h3>
+                {!local && <p className="area-cities-preview">{rel.summary}</p>}
                 <span className="service-card-cta">
                   <span>לעמוד השירות</span>
                   <ArrowLeft size={15} aria-hidden="true" />
@@ -168,6 +181,10 @@ export function ServicePage({ service }) {
             ))}
           </div>
 
+          {LOCAL_SERVICES[service.slug] && <div className="city-directory">
+            <h3>{LOCAL_SERVICES[service.slug]} לפי עיר</h3>
+            <CityLinks service={service.slug} />
+          </div>}
           <div className="city-tags-wrap">
             {AREAS.map((area) => (
               <RouteLink key={area.slug} to={area.path} className="city-tag">

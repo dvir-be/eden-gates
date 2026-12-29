@@ -15,12 +15,9 @@ const NAV_ITEMS = [
   { label: 'מדריכים', to: '/guides/' },
 ];
 
-function isNavItemActive(pathname, targetTo, { includeDrawerAliases = true } = {}) {
+function isNavItemActive(pathname, targetTo) {
   if (targetTo === '/#areas') {
     return pathname.startsWith('/areas/');
-  }
-  if (includeDrawerAliases && targetTo === '/arm-barriers/') {
-    return pathname === '/arm-barriers/' || pathname === '/rolling-shutters/';
   }
   return targetTo === '/guides/' ? pathname.startsWith(targetTo) : pathname === targetTo;
 }
@@ -32,7 +29,8 @@ export function Header({
   onOpenA11y,
   stopMotion = false,
 }) {
-  const { pathname, contactMessage } = useRouter();
+  const { pathname, contactMessage, route } = useRouter();
+  const navigationPath = route.local?.base.path || pathname;
   const [internalMenuOpen, setInternalMenuOpen] = useState(false);
   const menuOpen = typeof controlledMenuOpen === 'boolean' ? controlledMenuOpen : internalMenuOpen;
   const setMenuOpen = setControlledMenuOpen || setInternalMenuOpen;
@@ -155,7 +153,7 @@ export function Header({
 
         <nav className="header-nav" aria-label="תפריט ראשי">
           {NAV_ITEMS.map((item) => {
-            const active = isNavItemActive(pathname, item.to);
+            const active = isNavItemActive(navigationPath, item.to);
             return (
               <RouteLink
                 key={item.to}
@@ -232,7 +230,7 @@ export function Header({
               דף הבית
             </RouteLink>
             {NAV_ITEMS.map((item) => {
-              const active = isNavItemActive(pathname, item.to, { includeDrawerAliases: false });
+              const active = isNavItemActive(navigationPath, item.to);
               return (
                 <RouteLink
                   key={item.to}
@@ -255,8 +253,8 @@ export function Header({
             </RouteLink>
             <RouteLink
               to="/rolling-shutters/"
-              className={pathname === '/rolling-shutters/' ? 'active' : ''}
-              aria-current={pathname === '/rolling-shutters/' ? 'page' : undefined}
+              className={navigationPath === '/rolling-shutters/' ? 'active' : ''}
+              aria-current={navigationPath === '/rolling-shutters/' ? 'page' : undefined}
               onClick={() => setMenuOpen(false)}
             >
               תריסי גלילה ותריסי אש

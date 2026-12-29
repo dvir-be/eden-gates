@@ -1,3 +1,4 @@
+import { cityForName, cityForSlug, inCity } from '../data/cityServices.js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { normalizeRoutePath } from '../config/site.js';
 import { GUIDES } from '../data/guides.js';
@@ -52,6 +53,23 @@ export function RouterProvider({ initialPath = '/', children }) {
 
   const route = useMemo(() => resolveRoute(pathname), [pathname]);
 
+  // Only carry a public city slug across internal visits to shared pages.
+  // A fresh direct visit always renders the canonical content of its URL.
+  const [contextSlug, setContextSlug] = useState('');
+  const areaDraft = enquiry?.path === pathname ? enquiry : null;
+  const activeCity = route.local?.city || (route.area
+    ? cityForName(areaDraft?.city) : cityForSlug(contextSlug));
+
+  useEffect(() => {
+    setContextSlug(window.history.state?.city || '');
+  }, []);
+
+  const changeContextCity = useCallback(city => {
+    const slug = city?.slug || '';
+    window.history.replaceState({ ...window.history.state, city: slug }, '', window.location.href);
+    setContextSlug(slug);
+  }, []);
+
   const navigate = useCallback((to, options = {}) => {
     if (typeof window === 'undefined') return;
     const [rawPath, hashPart = ''] = to.split('#');
@@ -61,10 +79,17 @@ export function RouterProvider({ initialPath = '/', children }) {
 
     if (targetPath !== currentPath) {
       skipNextTopScrollRef.current = Boolean(hashPart || options.preserveScroll);
-      window.history.pushState({}, '', fullUrl);
+      const city = !options.national && !targetPath.startsWith('/areas/') ? activeCity?.slug : '';
+      window.history.pushState({ city }, '', fullUrl);
+      setContextSlug(city);
+      setEnquiry(null);
       setPathname(targetPath);
-    } else if (hashPart || window.location.hash) {
-      window.history.replaceState({}, '', fullUrl);
+    } else if (options.national || hashPart || window.location.hash) {
+      if (options.national) {
+        setContextSlug('');
+        setEnquiry(null);
+      }
+      window.history.replaceState(options.national ? {} : window.history.state, '', fullUrl);
     }
 
     if (hashPart) {
@@ -80,7 +105,7 @@ export function RouterProvider({ initialPath = '/', children }) {
         }
       }
     }
-  }, []);
+  }, [activeCity]);
 
   const clearContactDraft = useCallback(() => {
     setContactDraft(null);
@@ -113,6 +138,8 @@ export function RouterProvider({ initialPath = '/', children }) {
       const nextPath = normalizeRoutePath(window.location.pathname);
       const nextHash = window.location.hash ? window.location.hash.slice(1) : '';
       skipNextTopScrollRef.current = Boolean(nextHash);
+      setContextSlug(window.history.state?.city || '');
+      if (nextPath !== prevPathnameRef.current) setEnquiry(null);
       setPathname(nextPath);
       setPendingHash(nextHash);
       setNavNonce((n) => n + 1);
@@ -147,7 +174,7 @@ export function RouterProvider({ initialPath = '/', children }) {
     if (pathname === '/guides/') {
       const guide = GUIDES.find(g => g.slug === pendingHash);
       if (guide) {
-        window.history.replaceState({}, '', guide.path + window.location.search);
+        window.history.replaceState(window.history.state, '', guide.path + window.location.search);
         setPendingHash('');
         setPathname(guide.path);
         return;
@@ -251,19 +278,23 @@ export function RouterProvider({ initialPath = '/', children }) {
     });
   }, [route]);
 
-  const areaDraft = enquiry?.path === pathname ? enquiry : null;
   const areaMessage = route.area
     ? `שלום עדן, אשמח לתאם ביקור ${areaDraft?.city ? `ב${areaDraft.city}` : route.area.inLabel}.${areaDraft?.service ? `\nנושא הפנייה: ${areaDraft.service}` : ''}`
     : '';
   const selectedMessage = quickDraft?.path === pathname ? quickDraft.message : '';
-  const contactMessage = selectedMessage || route.guide?.message || areaMessage ||
+  const message = selectedMessage || route.guide?.message ||
     (route.service ? `שלום עדן, אשמח להתייעץ בנושא ${route.service.shortTitle}.` : '');
+  const contactMessage = route.local && !selectedMessage
+    ? `שלום עדן, אשמח להתייעץ לגבי ${route.service.shortTitle} ב${activeCity.name}.`
+    : areaMessage || withCity(message, activeCity);
 
   const value = useMemo(
     () => ({
       pathname,
       route,
       navigate,
+      activeCity,
+      changeContextCity,
       areaDraft,
       setEnquiry,
       contactMessage,
@@ -272,7 +303,7 @@ export function RouterProvider({ initialPath = '/', children }) {
       clearContactDraft,
       transferToContactForm,
     }),
-    [pathname, route, navigate, areaDraft, contactMessage, contactDraft, clearContactDraft, transferToContactForm]
+    [pathname, route, navigate, activeCity, changeContextCity, areaDraft, contactMessage, contactDraft, clearContactDraft, transferToContactForm]
   );
 
   return <RouterContext.Provider value={value}>{children}</RouterContext.Provider>;
@@ -294,8 +325,15 @@ export function useQuickContact(message) {
   }, [pathname, message, setQuickDraft]);
 }
 
-export function RouteLink({ to, onClick, className, children, ...rest }) {
-  const { navigate } = useRouter();
+export function withCity(message, city) {
+  if (!city) return message;
+  if (!message) return `שלום עדן, אשמח לתאם ביקור ב${city.name}.`;
+  return `${message}\nיישוב: ${city.name}`;
+}
+
+export function RouteLink({ to, onClick, className, children, national = false, ...rest }) {
+  const { navigate, activeCity } = useRouter();
+  const href = national ? to : inCity(to, activeCity)?.path || to;
 
   const handleClick = (event) => {
     if (
@@ -310,11 +348,11 @@ export function RouteLink({ to, onClick, className, children, ...rest }) {
     }
     if (onClick) onClick(event);
     event.preventDefault();
-    navigate(to);
+    navigate(href, { national });
   };
 
   return (
-    <a href={to} onClick={handleClick} className={className} {...rest}>
+    <a href={href} onClick={handleClick} className={className} {...rest}>
       {children}
     </a>
   );

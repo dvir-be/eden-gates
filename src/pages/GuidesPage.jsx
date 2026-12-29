@@ -4,7 +4,7 @@ import { ArrowLeft, Copy, MessageCircle, Phone, Search } from 'lucide-react';
 import { SITE, SITE_URL, buildWhatsAppUrl } from '../config/site.js';
 import { GUIDES } from '../data/guides.js';
 import { getServiceBySlug } from '../data/services.js';
-import { RouteLink } from '../context/RouterContext.jsx';
+import { RouteLink, useRouter } from '../context/RouterContext.jsx';
 import { ContactSection } from '../components/ContactSection.jsx';
 import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics.js';
 
@@ -54,7 +54,7 @@ export function GuidesPage() {
           ))}
         </div>
         <div className="search-feedback">
-          <span role="status">{!matches.length ? 'לא נמצאו מדריכים מתאימים' :
+          <span role="status">{!matches.length ? (destination ? 'נמצא עמוד שירות מתאים' : 'לא נמצאו מדריכים מתאימים') :
             matches.length === 1 ? 'נמצא מדריך אחד' : `${matches.length} מדריכים`}</span>
           {(query || category) && <button type="button" onClick={clear}>ניקוי החיפוש והסינון</button>}
         </div>
@@ -107,6 +107,7 @@ function GuideNotes({ guide }) {
 }
 
 export function GuidePage({ guide, modified }) {
+  const { contactMessage } = useRouter();
   const service = getServiceBySlug(guide.service);
   return <>
     <article>
@@ -129,7 +130,7 @@ export function GuidePage({ guide, modified }) {
           <h2><RouteLink to={service.path}>{service.shortTitle}</RouteLink></h2>
           <p>כשאתם פונים לעדן, ציינו את שם היישוב, תארו את המערכת וספרו מה קרה. אל תשלחו קודי כניסה.</p>
           <div className="hero-cta-row">
-            <a className="btn btn-whatsapp" href={buildWhatsAppUrl(guide.message)} target="_blank" rel="noopener noreferrer"
+            <a className="btn btn-whatsapp" href={buildWhatsAppUrl(contactMessage)} target="_blank" rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick('guide',guide.slug)}><MessageCircle size={18} aria-hidden="true" />התייעצות בוואטסאפ</a>
             <a className="btn btn-primary" href={SITE.phoneHref} onClick={() => trackPhoneClick('guide')}>
               <Phone size={18} aria-hidden="true" /><bdi dir="ltr">{SITE.phoneDisplay}</bdi>

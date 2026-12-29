@@ -1,3 +1,4 @@
+import { CITY_PAGES } from '../src/data/cityServices.js';
 import { revisions, guideDates } from '../src/seo/content-revisions.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -84,7 +85,7 @@ function buildHeadMarkup(meta, site) {
 }
 
 function buildSitemapXml({ routes, siteUrl, SERVICES, AREAS }) {
-  const serviceByPath = new Map(SERVICES.map((s) => [s.path, s]));
+  const serviceByPath = new Map([...SERVICES, ...CITY_PAGES.map(p => p.service)].map(s => [s.path, s]));
   const areaByPath = new Map(AREAS.map((a) => [a.path, a]));
 
   const urls = routes
@@ -223,6 +224,9 @@ function buildLlmsTxt({ SITE, SITE_URL, SERVICES, AREAS, GUIDES }) {
     '## Nationwide Regional Coverage',
     areaLines,
     '',
+    '## Services by City',
+    ...CITY_PAGES.map(({ service }) => `- [${service.title}](${SITE_URL}${service.path})`),
+    '',
     '## Technical Guides and Common Faults',
     `- [All Technical Guides](${SITE_URL}/guides/): Troubleshooting, safety, quotes, access management and installation planning for gates, garage doors, barriers and shutters.`,
     guideLines,
@@ -279,6 +283,12 @@ function buildLlmsFullTxt({ SITE, SITE_URL, SERVICES, AREAS, GUIDES, HOME_FAQS }
       ...a.faqs.map((f) => `- Q: ${f.q}\n  A: ${f.a}`),
       ''
     );
+  }
+
+  sections.push('## Services by City');
+  for (const { city, service, topic } of CITY_PAGES) {
+    sections.push(`### ${service.title}`, SITE_URL + service.path, topic.intro, city.note,
+      topic.faq.q, topic.faq.a, '');
   }
 
   sections.push('## Technical Guides');
