@@ -17,7 +17,7 @@ test('common service searches find a relevant guide and a direct service link', 
     assert.equal(findGuides(term)[0]?.slug, topic, term);
   }
   assert.equal(findDestination('לוחות פיקוד למנועים')?.path, '/motors-and-remotes/');
-  assert.equal(findDestination('תיקון שערים חשמליים בירושלים')?.path, '/areas/jerusalem/');
+  assert.equal(findDestination('תיקון שערים חשמליים בירושלים')?.path, '/areas/jerusalem/electric-gates/');
   assert.equal(findDestination('מחסומים חשמליים בדרום')?.path, '/areas/south/');
   assert.equal(findDestination('מעלית'), undefined);
   assert.equal(findDestination(''), undefined);

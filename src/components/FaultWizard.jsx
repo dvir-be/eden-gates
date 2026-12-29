@@ -80,7 +80,7 @@ function StepQuestion({ shouldFocus, children }) {
 }
 
 export function FaultWizard() {
-  const { transferToContactForm } = useRouter();
+  const { transferToContactForm, activeCity } = useRouter();
   const [step, setStep] = useState(1);
   const [gateType, setGateType] = useState('');
   const [faultType, setFaultType] = useState('');
@@ -95,10 +95,14 @@ export function FaultWizard() {
         : ['electric-gate-repair-cost-factors', 'מה לשאול לפני הזמנת תיקון'];
   const [customerName, setCustomerName] = useState('');
   const [phone, setPhone] = useState('');
-  const [city, setCity] = useState('');
+  const [city, setCity] = useState(activeCity?.name || '');
   const [error, setError] = useState('');
   const [errorField, setErrorField] = useState('');
   const [readyWaUrl, setReadyWaUrl] = useState('');
+  useEffect(() => {
+    setCity(activeCity?.name || '');
+    setReadyWaUrl('');
+  }, [activeCity]);
   const hasInteractedStepRef = useRef(false);
   const nameInputRef = useRef(null);
   const phoneInputRef = useRef(null);

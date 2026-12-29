@@ -2605,3 +2605,56 @@ button.city-tag[aria-pressed="true"] { background: var(--color-primary); color: 
 .guide-byline a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 4px; }
 .guide-copy { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-block: 16px 24px; }
 .guide-copy span { color: var(--color-ink-secondary); font-size: 1rem; }
+
+.city-directory {
+  margin: 24px 0;
+  padding-block: 20px;
+  border-block: 1px solid var(--color-border);
+}
+.city-directory label, .city-bar summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-weight: 700;
+}
+.city-directory select { width: auto; max-width: 100%; }
+.city-bar {
+  color: var(--color-primary);
+  background: var(--color-primary-tint);
+  border-bottom: 1px solid var(--color-primary-border);
+}
+.city-bar .container {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: start;
+}
+.city-bar summary, .city-bar .container > a {
+  cursor: pointer;
+  min-height: 46px;
+  padding-block: 9px;
+  font-size: 1rem;
+}
+.city-bar summary { list-style: none; width: fit-content; gap: 6px; }
+.city-bar summary::-webkit-details-marker { display: none; }
+.city-bar summary span { margin-inline-start: 8px; }
+.city-bar summary span, .city-bar .container > a { text-decoration: underline; text-underline-offset: 3px; }
+.city-bar details[open] summary svg:last-child { transform: rotate(180deg); }
+.city-options { padding-block: 10px 20px; }
+.city-tag[aria-current="location"] { color: white; background: var(--color-primary); }
+.city-visit { border-inline-start: 3px solid var(--color-primary); padding-inline-start: 18px; }
+.city-visit h2 { font-size: 1.4rem; margin-bottom: 8px; }
+.city-visit p { margin: 0; color: var(--color-ink-secondary); }
+.city-visit a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+html.a11y-high-contrast .city-bar { background: black; color: white; }
+@media (min-width: 900px) {
+  .local-services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 1080px) {
+  .local-hero { padding-block: 8px 24px; }
+  .local-hero .inner-hero-photo { order: 0; }
+  .local-hero .inner-hero-photo img { aspect-ratio: 16/9; }
+  .local-hero .breadcrumbs { margin-bottom: 8px; }
+  .local-hero .inner-hero-grid { gap: 20px; }
+}

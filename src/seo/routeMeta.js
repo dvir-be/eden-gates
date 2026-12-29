@@ -1,3 +1,4 @@
+import { CITY_PAGES, cityPage } from '../data/cityServices.js';
 import { revisions, guideDates } from './content-revisions.js';
 import { SITE, SITE_URL, getActiveSocialUrls, normalizeRoutePath } from '../config/site.js';
 import { SERVICES, getServiceBySlug } from '../data/services.js';
@@ -9,6 +10,7 @@ export const ALL_ROUTES = [
   '/',
   ...SERVICES.map((s) => s.path),
   ...AREAS.map((a) => a.path),
+  ...CITY_PAGES.map(p => p.service.path),
   '/guides/',
   ...GUIDES.map(g => g.path),
 ];
@@ -300,10 +302,13 @@ export function resolveRoute(rawPath) {
   }
 
   const serviceSlug = path.replace(/^\/|\/$/g, '');
-  const service = getServiceBySlug(serviceSlug);
+  const local = cityPage(path);
+  const service = local?.service || getServiceBySlug(serviceSlug);
+  const region = local && getAreaBySlug(local.city.region);
   if (service) {
     return {
       type: 'service',
+      local,
       path: service.path,
       service,
       title: service.metaTitle,
@@ -323,12 +328,13 @@ export function resolveRoute(rawPath) {
           url: `${SITE_URL}${service.path}`,
           image: `${SITE_URL}${service.image}`,
           provider: buildProviderReference(),
-          areaServed: { '@type': 'Country', name: 'ישראל' },
+          areaServed: local ? toAreaServedEntry(local.city.name) : { '@type': 'Country', name: 'ישראל' },
           serviceType: service.shortTitle,
         },
         buildBreadcrumbSchema([
           { name: 'דף הבית', path: '/' },
-          { name: service.shortTitle, path: service.path },
+          ...(region ? [{ name: region.name, path: region.path }] : []),
+          { name: local ? service.title : service.shortTitle, path: service.path },
         ]),
         buildFaqSchema(service.faqs),
       ],

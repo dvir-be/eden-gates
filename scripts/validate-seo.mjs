@@ -4,6 +4,7 @@ import { parse } from 'parse5';
 import { ALL_ROUTES, resolveRoute } from '../src/seo/routeMeta.js';
 import { revisions } from '../src/seo/content-revisions.js';
 import { SITE, SITE_URL, INDEXNOW_KEY } from '../src/config/site.js';
+import { inCity, LOCAL_SERVICES } from '../src/data/cityServices.js';
 import { GUIDES } from '../src/data/guides.js';
 
 const read = path => readFileSync('build' + path, 'utf8');
@@ -97,6 +98,28 @@ for (const path of routes) {
     if (schema['@type'] === 'BreadcrumbList') assert.equal(schema.itemListElement.at(-1).item,url);
   }
   assert(ids.includes('business-details') && content(nodes('footer').at(-1)).includes(SITE.description), path);
+  for (const link of nodes('a').filter(n => attr(n, 'class') === 'city-tag' && attr(n, 'aria-label'))) {
+    assert(attr(link, 'aria-label').startsWith(content(link)), path + ' city link label');
+  }
+  if (route.local) {
+    const { city, topic, base } = route.local;
+    assert.equal(content(nodes('h1')[0]), route.service.title);
+    for (const part of [topic.intro, topic.option, city.note, topic.faq.q, topic.faq.a]) {
+      assert(text.includes(part), path + ' missing local content');
+    }
+    for (const slug of Object.keys(LOCAL_SERVICES)) {
+      const destination = inCity('/' + slug + '/', city);
+      assert(links.includes(destination.path), path + ' missing city navigation');
+    }
+    assert(links.includes(base.path) && links.includes('/guides/' + topic.guide + '/'));
+    const cityInput = nodes('input').find(n => attr(n, 'id') === 'contact-city');
+    assert.equal(attr(cityInput, 'value'), city.name);
+    for (const href of links.filter(h => h.startsWith(SITE.whatsappBaseUrl))) {
+      const message = new URL(href).searchParams.get('text');
+      assert(message.includes(route.service.shortTitle), path + ' missing service in contact link');
+      assert.equal(message.split(city.name).length, 2, path + ' missing or repeated city');
+    }
+  }
   if (route.type === 'home') {
     const business = schemas.find(s => s['@id'] === SITE_URL + '/#business');
     assert.equal(business.name, SITE.brandName);

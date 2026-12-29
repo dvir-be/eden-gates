@@ -1,3 +1,5 @@
+import { CityLinks } from '../components/CityNavigation.jsx';
+import { CITIES, inCity } from '../data/cityServices.js';
 import { GuideLinks } from './GuidesPage.jsx';
 import { ResponsiveImage } from '../components/ResponsiveImage.jsx';
 import { ArrowLeft, Info, MapPin, MessageCircle, Phone } from 'lucide-react';
@@ -10,7 +12,7 @@ import { ContactSection } from '../components/ContactSection.jsx';
 import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics.js';
 
 export function AreaPage({ area }) {
-  const { transferToContactForm, areaDraft, setEnquiry, contactMessage } = useRouter();
+  const { transferToContactForm, activeCity, areaDraft, setEnquiry, contactMessage } = useRouter();
   const { city: selectedCity = '', service = '' } = areaDraft || {};
   const update = change => setEnquiry({ path: area.path, city: selectedCity, service, ...change });
   const otherAreas = AREAS.filter((a) => a.slug !== area.slug);
@@ -111,14 +113,14 @@ export function AreaPage({ area }) {
           </div>
 
           <div className="section-head">
-            <h2>השירותים הזמינים {area.inLabel}</h2>
+            <h2>השירותים הזמינים {selectedCity ? 'ב' + selectedCity : area.inLabel}</h2>
           </div>
 
           <div className="areas-grid">
             {SERVICES.map((service) => (
               <RouteLink key={service.slug} to={service.path} className="area-link-card">
                 <h3>{service.shortTitle}</h3>
-                <p className="area-cities-preview">{service.summary}</p>
+                <p className="area-cities-preview">{inCity(service.path, activeCity)?.directAnswer || service.summary}</p>
                 <span className="service-card-cta">
                   <span>לפירוט השירות</span>
                   <ArrowLeft size={15} aria-hidden="true" />
@@ -135,6 +137,10 @@ export function AreaPage({ area }) {
             <h2>שאלות נפוצות {area.inLabel}</h2>
           </div>
           <FaqAccordion items={area.faqs} />
+          {CITIES.some(c => c.region === area.slug) && <div className="city-directory">
+            <h3>שערים חשמליים לפי עיר</h3>
+            <CityLinks region={area.slug} />
+          </div>}
           <GuideLinks slugs={area.guides} />
         </div>
       </section>
@@ -158,7 +164,7 @@ export function AreaPage({ area }) {
         </div>
       </section>
 
-      <ContactSection />
+      <ContactSection defaultService={service} />
     </>
   );
 }

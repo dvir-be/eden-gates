@@ -1,3 +1,4 @@
+import { CityDirectory } from '../components/CityNavigation.jsx';
 import { GuideLinks } from './GuidesPage.jsx';
 import { ResponsiveImage } from '../components/ResponsiveImage.jsx';
 import {
@@ -101,7 +102,7 @@ const PROCESS_STEPS = [
 ];
 
 export function HomePage({ stopMotion = false }) {
-  const { contactMessage } = useRouter();
+  const { contactMessage, activeCity } = useRouter();
   const heroWaUrl = buildWhatsAppUrl(
     contactMessage || 'שלום עדן, אשמח להתייעץ ולקבל הצעת מחיר.'
   );
@@ -115,7 +116,7 @@ export function HomePage({ stopMotion = false }) {
               <h1 className="hero-title">
                 <span className="hero-title-line">דלתות חניה מתרוממות</span>
                 <span className="hero-title-line">ושערים חשמליים</span>
-                <span className="hero-title-accent">תיקון והתקנה בהתאמה אישית</span>
+                <span className="hero-title-accent">{activeCity ? 'תיקון והתקנה ב' + activeCity.name : 'תיקון והתקנה בהתאמה אישית'}</span>
               </h1>
             </HeroEntrance>
 
@@ -373,6 +374,7 @@ export function HomePage({ stopMotion = false }) {
             </p>
           </RevealInView>
 
+          <CityDirectory />
           <div className="areas-grid">
             {AREAS.map((area, idx) => (
               <RevealInView

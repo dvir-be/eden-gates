@@ -1,3 +1,4 @@
+import { CITIES, inCity } from '../data/cityServices.js';
 import { GUIDES } from '../data/guides.js';
 import { getServiceBySlug } from '../data/services.js';
 import { getAreaBySlug } from '../data/areas.js';
@@ -34,16 +35,31 @@ function clean(value) {
 
 // Only link to a known service or area. Never send the search string to analytics.
 export function findDestination(query) {
-  const text = clean(query);
+  const text = clean(query)
+    .replace(/(^| )([בל]?)ת א(?= |$)/g, '$1$2תל אביב')
+    .replace(/ראשל צ(?= |$)/g, 'ראשון לציון')
+    .replace(/(^| )([בל]?)פ ת(?= |$)/g, '$1$2פתח תקווה')
+    .replace(/פתח תקוה/g, 'פתח תקווה')
+    .replace(/(^| )([בל]?)יפו(?= |$)/g, '$1$2תל אביב');
   const service = [
+    [/תריס/, 'rolling-shutters'],
     [/מחסו[םמ]|זרוע/, 'arm-barriers'],
-    [/שלט|מנוע|פיקוד|חייגן|סלולר|עינית|עיניות/, 'motors-and-remotes'],
+    [/שלט|מנוע|פיקוד|חייגן|סלולר|עינית|עיניות|מהטלפון|מהנייד|אפליקציה/, 'motors-and-remotes'],
     [/קפיץ|קפיצים|כבל/, 'fault-repairs-and-springs'],
     [/דלת|מוסך|שער הרמה/, 'garage-doors'],
-    [/תריס/, 'rolling-shutters'],
     [/שער|הזזה|קונזולי/, 'electric-gates'],
   ].find(([pattern]) => pattern.test(text));
   if (!service) return undefined;
+  const city = CITIES.find(c => {
+    const name = clean(c.name).replace('תל אביב יפו', 'תל אביב');
+    return new RegExp('(^| )[בל]?' + name + '( |$)').test(text);
+  });
+  if (city && !text.includes('מודיעין עילית')) {
+    const slug = service[1] === 'fault-repairs-and-springs' && /דלת|מוסך|הרמה/.test(text)
+      ? 'garage-doors' : service[1];
+    const local = inCity('/' + slug + '/', city);
+    if (local) return { path: local.path, title: local.title };
+  }
   const area = [
     [/ירושלים|בית שמש|מבשרת ציון/, 'jerusalem'],
     [/מודיעין|מכבים|רעות/, 'modiin'],

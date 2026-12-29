@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { FileText, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../config/site.js';
-import { useQuickContact, useRouter } from '../context/RouterContext.jsx';
+import { useQuickContact, useRouter, withCity } from '../context/RouterContext.jsx';
 import { trackEvent, trackWhatsAppClick } from '../utils/analytics.js';
 
 export function DiagnosticChecklist({ serviceTitle, items }) {
-  const { transferToContactForm } = useRouter();
+  const { transferToContactForm, activeCity } = useRouter();
   const [checked, setChecked] = useState([]);
 
   const toggleItem = (item) => {
@@ -24,7 +24,7 @@ export function DiagnosticChecklist({ serviceTitle, items }) {
 
   const summary = buildSummary();
   useQuickContact(checked.length ? summary : '');
-  const waHref = buildWhatsAppUrl(summary);
+  const waHref = buildWhatsAppUrl(withCity(summary, activeCity));
 
   const handleWhatsAppClick = () => {
     trackEvent('checklist_transfer', {
@@ -43,7 +43,7 @@ export function DiagnosticChecklist({ serviceTitle, items }) {
     });
     transferToContactForm({
       service: serviceTitle,
-      message: summary,
+      message: checked.length ? checked.join('\n') : 'אשמח לקבל הצעת מחיר.',
     });
   };
 
