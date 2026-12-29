@@ -164,7 +164,7 @@ export function ServicePage({ service }) {
           <div className="section-head">
             <h2 id="related-services-heading">{activeCity ? 'שירותים נוספים ב' + activeCity.name : 'שירותים נוספים ואזורי פעילות'}</h2>
             <p>
-              עדן יוצא ממודיעין לתיקונים ולהתקנות בכל הארץ בתיאום מראש.
+              {activeCity ? 'בחרו את השירות הדרוש לכם כדי לראות מה כדאי להכין לקראת הביקור.' : 'מגיעים אליכם לתיקונים, למדידות ולהתקנות בכל הארץ בתיאום מראש.'}
             </p>
           </div>
 

@@ -340,7 +340,7 @@ export function FaultWizard() {
                 type="text"
                 autoComplete="address-level2"
                 className="field-input"
-                placeholder="לדוגמה: מודיעין, רחובות, תל אביב..."
+                placeholder="שם העיר או היישוב"
                 value={city}
                 onChange={(e) => {
                   setCity(e.target.value);

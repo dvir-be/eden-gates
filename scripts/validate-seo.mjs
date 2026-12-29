@@ -101,6 +101,14 @@ for (const path of routes) {
   for (const link of nodes('a').filter(n => attr(n, 'class') === 'city-tag' && attr(n, 'aria-label'))) {
     assert(attr(link, 'aria-label').startsWith(content(link)), path + ' city link label');
   }
+  const contact = content(dom.find(n => attr(n, 'id') === 'business-details'));
+  const serviceLabel = route.local ? 'שירות ב' + route.local.city.name
+    : route.area ? 'שירות ' + route.area.inLabel : SITE.serviceAreaHeadline;
+  assert(contact.includes(serviceLabel), path + ' missing coverage in contact panel');
+  assert(nodes('details').some(n => content(n).includes(SITE.location.fullAddressHebrew)),
+    path + ' missing business address in directions');
+  assert(!/יוצא(?:ים)? מ(?:מודיעין|רחוב הסתת|ישפרו)|שירות ממודיעין|הגעה ממודיעין/.test(html),
+    path + ' unexpected departure point in service copy');
   if (route.local) {
     const { city, topic, base } = route.local;
     assert.equal(content(nodes('h1')[0]), route.service.title);

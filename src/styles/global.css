@@ -1370,6 +1370,23 @@ select.field-input {
   padding-block: 4px;
 }
 
+.location-details-panel.visit-details {
+  display: block;
+  padding-block: 10px;
+}
+
+.visit-details summary {
+  min-height: 44px;
+  padding-block: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.visit-details .map-embed-wrap {
+  margin-block: 14px;
+}
+
 .map-actions-row {
   display: flex;
   flex-wrap: wrap;

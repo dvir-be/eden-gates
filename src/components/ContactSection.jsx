@@ -35,6 +35,7 @@ export function ContactSection({ defaultService = '' }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const initialCity = activeCity?.name || areaDraft?.city || '';
+  const serviceArea = initialCity ? 'ב' + initialCity : route.area?.inLabel;
   const [city, setCity] = useState(initialCity);
   const [service, setService] = useState(defaultService || 'בירור כללי');
   const [message, setMessage] = useState('');
@@ -288,7 +289,7 @@ export function ContactSection({ defaultService = '' }) {
                   type="text"
                   autoComplete="address-level2"
                   className="field-input"
-                  placeholder="מודיעין, תל אביב, רחובות..."
+                  placeholder="שם העיר או היישוב"
                   value={city}
                   onChange={(e) => {
                     setCity(e.target.value);
@@ -368,13 +369,13 @@ export function ContactSection({ defaultService = '' }) {
 
         <div className="location-box">
           <div id="business-details" className="location-details-panel">
-            <h3>{SITE.brandName} | פרטי העסק ותיאום הגעה</h3>
+            <h3>תיאום ביקור ושעות הפעילות</h3>
 
             <div className="location-row">
               <MapPin size={19} aria-hidden="true" />
               <div>
-                <strong>{SITE.location.fullAddressHebrew}</strong>
-                <div>{SITE.serviceAreaHeadline}</div>
+                <strong>{serviceArea ? 'שירות ' + serviceArea : SITE.serviceAreaHeadline}</strong>
+                <div>לתיאום תיקון או מדידה אצלכם, ציינו {initialCity ? 'את סוג השער או הדלת' : 'את היישוב ואת סוג השער או הדלת'}. אפשר לברר את עלות הביקור לפני שקובעים מועד.</div>
               </div>
             </div>
 
@@ -407,7 +408,12 @@ export function ContactSection({ defaultService = '' }) {
                 </div>
               </div>
             </div>
+          </div>
 
+          <details className="location-details-panel visit-details">
+            <summary>כתובת העסק ודרכי הגעה</summary>
+            <p>{SITE.location.fullAddressHebrew}</p>
+            <p>לפני הגעה לעסק יש לתאם ביקור בטלפון.</p>
             <div className="map-actions-row">
               <a
                 href={SITE.location.wazeUrl}
@@ -430,17 +436,16 @@ export function ContactSection({ defaultService = '' }) {
                 <span>Google Maps</span>
               </a>
             </div>
-          </div>
-
-          <div className="map-embed-wrap">
-            <iframe
-              title={`מפת מיקום ${SITE.brandName} - ${SITE.location.fullAddressHebrew}`}
-              src={SITE.location.googleMapsEmbedUrl}
-              className="map-embed-frame"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+            <div className="map-embed-wrap">
+              <iframe
+                title={`מפת מיקום ${SITE.brandName} - ${SITE.location.fullAddressHebrew}`}
+                src={SITE.location.googleMapsEmbedUrl}
+                className="map-embed-frame"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </details>
         </div>
       </div>
     </section>
