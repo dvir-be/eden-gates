@@ -84,7 +84,7 @@ export function ContactSection({ defaultService = '' }) {
     if (contactDraft.city !== undefined) setCity(contactDraft.city);
     if (contactDraft.service !== undefined) setService(contactDraft.service);
     if (contactDraft.message !== undefined) setMessage(contactDraft.message);
-    setStatusNote('הפרטים הועברו לטופס בהצלחה. בדקו והשלימו את השליחה.');
+    setStatusNote('הפרטים הועברו לטופס. בדקו אותם לפני השליחה.');
     setFallbackWaUrl('');
     setError('');
     setErrorField('');
@@ -93,7 +93,7 @@ export function ContactSection({ defaultService = '' }) {
 
   const composeText = () => {
     const parts = [
-      'שלום עדן, פנייה מהאתר:',
+      'שלום עדן, אשמח לעזרה.',
       ...(name.trim() ? [`שם: ${name.trim()}`] : []),
       ...(phone.trim() ? [`טלפון: ${phone.trim()}`] : []),
       `תחום שירות: ${service}`,
@@ -410,7 +410,7 @@ export function ContactSection({ defaultService = '' }) {
                 onClick={() => trackEvent('waze_click', { source: 'contact_card' })}
               >
                 <Navigation size={17} aria-hidden="true" />
-                <span>ניווט Waze</span>
+                <span>ניווט ב-Waze</span>
               </a>
               <a
                 href={SITE.location.googleMapsUrl}

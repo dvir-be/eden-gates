@@ -127,7 +127,7 @@ export function GuidePage({ guide, modified }) {
         {guide.keyPoints.map(point => <p key={point}>{point}</p>)}
         <div className="guide-contact">
           <h2><RouteLink to={service.path}>{service.shortTitle}</RouteLink></h2>
-          <p>לשיחה עם עדן ציינו את היישוב, סוג המערכת ומה קרה. אין צורך לשלוח קודי כניסה.</p>
+          <p>כשאתם פונים לעדן, ציינו את שם היישוב, תארו את המערכת וספרו מה קרה. אל תשלחו קודי כניסה.</p>
           <div className="hero-cta-row">
             <a className="btn btn-whatsapp" href={buildWhatsAppUrl(guide.message)} target="_blank" rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick('guide',guide.slug)}><MessageCircle size={18} aria-hidden="true" />התייעצות בוואטסאפ</a>

@@ -79,7 +79,7 @@ export function AreaPage({ area }) {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <h2>יישובים וערים מרכזיות {area.inLabel}</h2>
+            <h2>יישובים שבהם אנחנו נותנים שירות {area.inLabel}</h2>
             <p>{area.localContext}</p>
           </div>
 
@@ -95,7 +95,7 @@ export function AreaPage({ area }) {
 
           <div className="area-enquiry">
             <label className="wizard-field">
-              <strong>מה צריך {selectedCity ? `ב${selectedCity}` : area.inLabel}?</strong>
+              <strong>איזה שירות דרוש לכם{selectedCity ? ` ב${selectedCity}` : ''}?</strong>
               <select className="field-input" value={service} onChange={e => update({ service: e.target.value })}>
                 <option value="">בחירת שירות</option>
                 {SERVICES.map(s => <option key={s.slug}>{s.shortTitle}</option>)}
@@ -142,7 +142,7 @@ export function AreaPage({ area }) {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <h2>אזורי שירות נוספים בפריסה הארצית</h2>
+            <h2>אזורי שירות נוספים</h2>
           </div>
           <div className="areas-grid">
             {otherAreas.map((other) => (

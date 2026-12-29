@@ -138,7 +138,7 @@ export function Header({
   }, [menuOpen, setMenuOpen]);
 
   const waHref = buildWhatsAppUrl(
-    contactMessage || 'שלום עדן, אשמח לייעוץ או הצעת מחיר בנושא שער חשמלי / דלת מוסך.'
+    contactMessage || 'שלום עדן, אשמח להתייעץ ולקבל הצעת מחיר.'
   );
 
   return (

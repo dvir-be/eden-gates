@@ -36,17 +36,17 @@ const FAULT_OPTIONS = [
   },
   {
     id: 'spring-track',
-    label: 'קפיץ שבור, כבל קרוע, מסילה או רעש חריג',
+    label: 'קפיץ שבור, כבל קרוע, תקלה במסילה או רעש חריג',
     sub: 'דלת עקומה או תנועה לא אחידה',
   },
   {
     id: 'motor-remote',
-    label: 'המנוע מזמזם, עיניות בטיחות או שלט לא מגיב',
-    sub: 'תקלת פיקוד, בקרה או קליטת שלטים',
+    label: 'המנוע מזמזם, השלט לא עובד או שיש תקלה בעיניות',
+    sub: 'בדיקת המנוע, לוח הפיקוד והמקלט',
   },
   {
     id: 'new-install',
-    label: 'התקנה חדשה או שדרוג דלת / שער / מנוע',
+    label: 'התקנה או שדרוג של שער, דלת או מנוע',
     sub: 'מדידה, התאמה אישית והצעת מחיר מסודרת',
   },
 ];
@@ -87,7 +87,7 @@ export function FaultWizard() {
   const selection = `סוג שער / דלת: ${gateType}\nהתקלה או השירות: ${faultType}`;
   useQuickContact(step === 3 ? 'שלום עדן, אשמח לעזרה.\n' + selection : '');
   const topic = gateType === GATE_TYPES[0].label && faultType === FAULT_OPTIONS[1].label
-    ? ['broken-garage-door-spring', 'מה לעשות כשהדלת עולה עקום']
+    ? ['broken-garage-door-spring', 'מה עושים כשהדלת עולה באלכסון?']
     : faultType === FAULT_OPTIONS[2].label
       ? ['gate-motor-humming-not-moving', 'המנוע מזמזם והשער לא זז']
       : faultType === FAULT_OPTIONS[3].label
@@ -147,7 +147,7 @@ export function FaultWizard() {
 
   const buildStructuredMessage = () => {
     const lines = [
-      'שלום עדן, פנייה מהאתר (בדיקה מהירה):',
+      'שלום עדן, אשמח לעזרה.',
       selection,
       ...(customerName.trim() ? [`שם: ${customerName.trim()}`] : []),
       ...(phone.trim() ? [`טלפון: ${phone.trim()}`] : []),
@@ -233,7 +233,7 @@ export function FaultWizard() {
             transition={{ duration: 0.16, ease: 'easeOut' }}
           >
             <StepQuestion shouldFocus={hasInteractedStepRef.current}>
-              1. על איזה שער או דלת מדובר?
+              1. במה מדובר?
             </StepQuestion>
             <div className="wizard-options">
               {GATE_TYPES.map((opt) => (
@@ -263,7 +263,7 @@ export function FaultWizard() {
             transition={{ duration: 0.16, ease: 'easeOut' }}
           >
             <StepQuestion shouldFocus={hasInteractedStepRef.current}>
-              2. מה התקלה או השירות שאתם צריכים?
+              2. איך אפשר לעזור?
             </StepQuestion>
             <div className="wizard-options">
               {FAULT_OPTIONS.map((opt) => (
@@ -330,7 +330,7 @@ export function FaultWizard() {
             )}
 
             <div className="wizard-field">
-              <label htmlFor="wizard-city">עיר / יישוב (אופציונלי)</label>
+              <label htmlFor="wizard-city">עיר או יישוב (לא חובה)</label>
               <input
                 id="wizard-city"
                 type="text"

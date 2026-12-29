@@ -100,7 +100,7 @@ export function ServicePage({ service }) {
 
             <div>
               <h2 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: 14 }}>
-                תקלות ושירותים נפוצים שאנו פותרים
+                באילו מקרים אפשר לפנות לעדן?
               </h2>
               <div className="faults-list">
                 {service.faultsSolved.map((fault) => (
@@ -151,7 +151,7 @@ export function ServicePage({ service }) {
           <div className="section-head">
             <h2 id="related-services-heading">שירותים נוספים ואזורי פעילות</h2>
             <p>
-              אנו זמינים בפריסה ארצית ממודיעין-מכבים-רעות לכל שירותי השערים ודלתות המוסך.
+              עדן יוצא ממודיעין לתיקונים ולהתקנות בכל הארץ בתיאום מראש.
             </p>
           </div>
 
@@ -181,7 +181,7 @@ export function ServicePage({ service }) {
       <section className="bottom-cta-band">
         <div className="container bottom-cta-inner">
           <div>
-            <h2>זקוקים לעזרה או הצעת מחיר בנושא {service.shortTitle}?</h2>
+            <h2>רוצים להתייעץ או לקבל הצעת מחיר?</h2>
             <p>
               דברו ישירות עם {SITE.ownerName} בטלפון או שלחו הודעה בוואטסאפ. <HoursSummary />.
             </p>
