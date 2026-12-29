@@ -360,8 +360,8 @@ export function ContactSection({ defaultService = '' }) {
         </div>
 
         <div className="location-box">
-          <div className="location-details-panel">
-            <h3>פרטי העסק ותיאום הגעה</h3>
+          <div id="business-details" className="location-details-panel">
+            <h3>{SITE.brandName} | פרטי העסק ותיאום הגעה</h3>
 
             <div className="location-row">
               <MapPin size={19} aria-hidden="true" />

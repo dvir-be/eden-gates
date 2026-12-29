@@ -75,8 +75,7 @@ function buildLocalBusinessSchema() {
       width: 512,
       height: 512,
     },
-    description:
-      'טכנאי שערים חשמליים לתיקון, תחזוקה והתקנה של דלתות חניה מתרוממות (דלתות מוסך ושערי הרמה מפנלים מבודדים), שערים חשמליים (שער נגרר, שער כנפיים ושער קונזולי), מנועים, כרטיסי פיקוד, עין אלקטרונית, שכפול שלטים, פתיחה מהנייד (בקר סלולרי), מחסומי זרוע ותריסי גלילה בפריסה ארצית ממודיעין-מכבים-רעות.',
+    description: SITE.description,
     telephone: SITE.phoneE164,
     founder: {
       '@type': 'Person',
@@ -217,6 +216,8 @@ export function resolveRoute(rawPath) {
           mainEntityOfPage: canonical, image: SITE_URL + service.image,
           inLanguage: 'he-IL', dateModified: guideDates[path].modified, datePublished: guideDates[path].published,
           author: buildProviderReference(), publisher: buildProviderReference(),
+          about: { '@type': 'Service', name: service.shortTitle, url: SITE_URL + service.path },
+          isPartOf: { '@type': 'CollectionPage', url: SITE_URL + '/guides/' },
           citation: guide.sources.map(([, url]) => url),
         },
       ],
@@ -227,7 +228,7 @@ export function resolveRoute(rawPath) {
     return {
       type: 'guides',
       path: '/guides/',
-      title: 'תקלות בשערים חשמליים ודלתות חניה | מדריכים של עדן שערים',
+      title: 'מדריכים מקצועיים ופתרון תקלות בשערים חשמליים ודלתות מוסך | עדן שערים',
       description:
         'מה עושים כששער לא נסגר, איך משווים הצעות לתיקון מנוע ומה בודקים לפני התקנת מחסום חניה? חפשו לפי תקלה או סוג השער.',
       canonical: `${SITE_URL}/guides/`,

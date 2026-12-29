@@ -2602,3 +2602,6 @@ button.city-tag[aria-pressed="true"] { background: var(--color-primary); color: 
   padding-block: 10px;
   cursor: pointer;
 }
+.guide-byline a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 4px; }
+.guide-copy { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-block: 16px 24px; }
+.guide-copy span { color: var(--color-ink-secondary); font-size: 1rem; }

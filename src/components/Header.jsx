@@ -11,12 +11,12 @@ const NAV_ITEMS = [
   { label: 'שערים חשמליים', to: '/electric-gates/' },
   { label: 'מנועים ושלטים', to: '/motors-and-remotes/' },
   { label: 'מחסומים', to: '/arm-barriers/' },
-  { label: 'אזורי שירות', to: '/areas/modiin/' },
+  { label: 'אזורי שירות', to: '/#areas' },
   { label: 'מדריכים', to: '/guides/' },
 ];
 
 function isNavItemActive(pathname, targetTo, { includeDrawerAliases = true } = {}) {
-  if (targetTo === '/areas/modiin/') {
+  if (targetTo === '/#areas') {
     return pathname.startsWith('/areas/');
   }
   if (includeDrawerAliases && targetTo === '/arm-barriers/') {

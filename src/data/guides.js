@@ -23,7 +23,7 @@ const articles = [
       ['המנוע נשמע והדלת נשארה למטה', 'ציינו אם יש רכב בפנים ואם יש דרך יציאה אחרת. אל תנסו להרים שוב.'],
     ],
     keyPoints: ['קפיץ הפיתול מסייע באיזון משקל הדלת. כשהאיזון נפגע, משיכה בחבל השחרור עלולה לגרום לתנועה בלתי צפויה. אל תמשכו בחבל ואל תיגעו בקפיץ או בכבלים.', 'בקשו מהטכנאי להסביר מה נפגע, אילו חלקים דורשים החלפה ואיך יבדוק את איזון הדלת לאחר התיקון.'],
-    sources: [garage, safety], next: 'electric-gate-repair-cost-factors',
+    sources: [garage, safety], next: 'electric-gate-repair-cost-factors', related: 'garage-spring-replacement-cost',
   },
   {
     slug: 'photocell-gate-wont-close', category: 'תקלות', service: 'electric-gates',
@@ -37,7 +37,7 @@ const articles = [
       ['אחרי פגיעת רכב', 'הרחיקו אנשים גם מהעמוד ומהמסילה. ציינו היכן הייתה הפגיעה.'],
     ],
     keyPoints: ['עינית היא חיישן שמזהה הפרעה בקו הקרן. היא אינה מכסה בהכרח את כל טווח התנועה. אל תעבירו יד מול העינית, אל תעקפו אותה ואל תנסו לסגור בכוח.', 'בחניון משותף עדכנו את הוועד כדי שאחרים לא ינסו להפעיל את השער בזמן ההמתנה.'],
-    sources: [standards, safety], next: 'gate-motor-humming-not-moving',
+    sources: [standards, safety], next: 'gate-motor-humming-not-moving', related: 'gate-opens-by-itself',
   },
   {
     slug: 'gate-motor-humming-not-moving', category: 'תקלות', service: 'motors-and-remotes',
@@ -51,7 +51,7 @@ const articles = [
       ['דלת מוסך', 'האם הדלת נוטה לצד או שנשמע רעש חזק לפני העצירה? התרחקו מהפתח.'],
     ],
     keyPoints: ['אין צורך לשחזר את התקלה. מסרו מה כבר ראיתם ואת דגם המנוע אם הוא מופיע בחשבונית.', 'לפני החלפה שאלו מה נבדק במנגנון התנועה ואיזה ממצא מצביע על המנוע עצמו. אם מדובר בעבודת חשמל נדרש בעל רישיון מתאים.'],
-    sources: [standards, electricity], next: 'repair-vs-replace-gate-motor',
+    sources: [standards, electricity], next: 'repair-vs-replace-gate-motor', related: 'gate-remote-not-working',
   },
   {
     slug: 'electric-gate-tripping-breaker', category: 'תקלות', service: 'fault-repairs-and-springs',
@@ -65,7 +65,7 @@ const articles = [
       ['מי צריך לדעת', 'בחניון משותף עדכנו את האחראי על הבניין והרחיקו אחרים מהאזור.'],
     ],
     keyPoints: ['הסמיכות לגשם היא פרט חשוב לבירור. רק בדיקה מקצועית יכולה לקבוע היכן התקלה.', 'גם אם השער חזר להגיב, המתינו לאישור בעל המקצוע לפני חזרה לשימוש. לאחר בירור החשמל אפשר לתאם גם בדיקה של מנגנון השער.'],
-    sources: [electricity, standards], next: 'manual-gate-release-power-outage',
+    sources: [electricity, standards], next: 'manual-gate-release-power-outage', related: 'gate-opens-by-itself',
   },
   {
     slug: 'manual-gate-release-power-outage', category: 'תקלות', service: 'garage-doors',
@@ -79,7 +79,7 @@ const articles = [
       ['מחסום בחניון', 'פנו לאחראי החניון לבירור חלופה. אל תעברו מתחת לזרוע.'],
     ],
     keyPoints: ['הוראות השחרור שונות מדגם לדגם. גם דלת סגורה עלולה להיות פגומה. אם אין הוראות מתאימות או שיש ספק, המתינו לטכנאי.', 'בהתקנה חדשה בקשו הדרכה לדגם המסוים ושמרו את ההוראות מחוץ לחניה במקום נגיש. אל תשלחו תמונות של מפתחות או קודי כניסה.'],
-    sources: [garage, safety], next: 'broken-garage-door-spring',
+    sources: [garage, safety], next: 'broken-garage-door-spring', related: 'photocell-gate-wont-close',
   },
   {
     slug: 'electric-gate-repair-cost-factors', category: 'מחיר ותיקון', service: 'fault-repairs-and-springs',
@@ -94,7 +94,7 @@ const articles = [
       ['אחריות', 'מה משך האחריות על העבודה ועל החלק, ומה קורה אם התקלה חוזרת?'],
     ],
     keyPoints: ['לדוגמה, אם הצעה אחת כוללת החלפת מנוע והשנייה תיקון של לוח פיקוד, בקשו משני הצדדים להסביר מה נמצא בבדיקה. הפער יכול לנבוע מהיקף עבודה שונה.', 'בקשו לכלול בדיקת תנועה ואמצעי הגנה בסיום. לצורך תיאום מספיק לתאר את התקלה, בלי להפעיל שער פגום.'],
-    sources: [standards], next: 'repair-vs-replace-gate-motor',
+    sources: [standards], next: 'repair-vs-replace-gate-motor', related: 'electric-gate-installation-cost',
   },
   {
     slug: 'repair-vs-replace-gate-motor', category: 'מחיר ותיקון', service: 'motors-and-remotes',
@@ -108,7 +108,7 @@ const articles = [
       ['מה נשאר מהמערכת הקיימת?', 'בררו אם צריך לשנות תושבות, לוח, מקלט, עיניות או שלטים, ומי אחראי להתאמה ולבדיקה.'],
     ],
     keyPoints: ['בבית פרטי שבו רק שלט אחד הפסיק לעבוד, כדאי לברר על השלט והמקלט לפני הזמנת מנוע. בחניון שבו שוב ושוב נעצרת התנועה בשעות העומס, בקשו לבדוק גם את התאמת הדגם לשימוש.', 'בקשו שתי הצעות כתובות לאותו שער. השוו עבודה, חלפים, בדיקות בטיחות, אחריות וזמן השבתה צפוי.'],
-    sources: [equipment, standards], next: 'choosing-electric-gate-motor',
+    sources: [equipment, standards], next: 'choosing-electric-gate-motor', related: 'electric-gate-repair-cost-factors',
   },
   {
     slug: 'choosing-electric-gate-motor', category: 'תכנון והתקנה', service: 'motors-and-remotes',
@@ -122,7 +122,7 @@ const articles = [
       ['חניה משותפת', 'השוואת עומס רצוף בשעת השיא למחזורי העבודה המותרים בדגם.'],
     ],
     keyPoints: ['מחזור עבודה הוא רצף פעולה שהיצרן מגדיר במפרט. בקשו לברר אם הנתון מתייחס לפתיחה וסגירה יחד ובאילו תנאים נמדד.', 'שני שערים באותו משקל יכולים לשרת חניה פרטית וחניון עמוס. ציינו מראש גם שימושים מרוכזים כמו יציאה בבוקר או חילופי משמרת.'],
-    sources: [equipment, standards], next: 'sliding-gate-vs-cantilever-gate',
+    sources: [equipment, standards], next: 'sliding-gate-vs-cantilever-gate', related: 'automate-existing-manual-gate',
   },
   {
     slug: 'sliding-gate-vs-cantilever-gate', category: 'תכנון והתקנה', service: 'electric-gates',
@@ -136,7 +136,7 @@ const articles = [
       ['גישה בטוחה', 'איפה ינועו הולכי רגל, ומה יגן על המרווח שבין השער לקיר בזמן תנועה?'],
     ],
     keyPoints: ['למשל, אם ארון תשתית נמצא לצד החניה, רוחב הכניסה לבדו לא מספיק כדי לבחור שער. חשוב שהמתקין יבדוק גם את מלוא מסלול הפתיחה.', 'בקשו הצעה שמפרטת בנפרד עבודות תשתית, מנוע, אמצעי הגנה ותחזוקה.'],
-    sources: [standards, safety], next: 'choosing-electric-gate-motor',
+    sources: [standards, safety], next: 'choosing-electric-gate-motor', related: 'swing-or-sliding-gate',
   },
   {
     slug: 'parking-barrier-building-committee', category: 'חניונים ועסקים', service: 'arm-barriers',
@@ -151,7 +151,7 @@ const articles = [
       ['שירות ועלויות', 'מה כלול בבדיקות, מי מטפל בתקלה ומה העלות השנתית של מנוי ותחזוקה?'],
     ],
     keyPoints: ['לדוגמה, בחניון עם כניסה ויציאה באותו נתיב שאלו איך המערכת מתמודדת עם רכב שמגיע מהכיוון הנגדי בזמן הפתיחה.', 'בקשו מהמתקין לפרט את אמצעי ההגנה, הבדיקה לאחר ההתקנה, המענה להפסקת חשמל וההדרכה לאחראי. שמרו את פרטי השירות במקום נגיש לדיירים.'],
-    sources: [standards, equipment], next: 'cellular-gate-opener-guide',
+    sources: [standards, equipment], next: 'cellular-gate-opener-guide', related: 'parking-barrier-maintenance',
   },
   {
     slug: 'cellular-gate-opener-guide', category: 'חניונים ועסקים', service: 'motors-and-remotes',
@@ -165,7 +165,7 @@ const articles = [
       ['עלויות', 'מה כוללת ההתקנה וכמה עולים כרטיס התקשורת, המנוי ותוספת משתמשים?'],
     ],
     keyPoints: ['כששוכר עוזב, בקשו מאחראי המערכת לבטל את הרשאתו ולברר אם נמסר לו גם שלט פיזי. אופן הביטול תלוי במערכת.', 'לבירור ראשוני די במספר המשתמשים המשוער. אל תשלחו רשימות טלפונים של דיירים, קוד שער או סיסמה. בקשו בדיקת אמצעי ההגנה לאחר השינוי.'],
-    sources: [standards, safety], next: 'parking-barrier-building-committee',
+    sources: [standards, safety], next: 'parking-barrier-building-committee', related: 'parking-gate-phone-access-failure',
   },
   {
     slug: 'stuck-commercial-rolling-shutter', category: 'חניונים ועסקים', service: 'rolling-shutters',
@@ -179,7 +179,7 @@ const articles = [
       ['תיאום עם האתר', 'מי מקבל את הטכנאי, מתי מתאפשרת גישה והאם יש מגבלת גובה לרכב?'],
     ],
     keyPoints: ['אם התריס חוסם דרך מילוט או קשור למערכת בטיחות אש, עדכנו מיד את הגורם האחראי לבטיחות במקום ופעלו לפי נוהל החירום של העסק.', 'אם יש תמונה קיימת שאפשר לשתף, ודאו שאינה חושפת קודים, פרטי לקוחות או אמצעי אבטחה. אין להפעיל את התריס לצורך צילום.'],
-    sources: [safety, electricity], next: 'electric-gate-repair-cost-factors',
+    sources: [safety, electricity], next: 'electric-gate-repair-cost-factors', related: 'rolling-shutter-repair-or-replace',
   },
   {
     slug: 'gate-opens-by-itself', category: 'תקלות', service: 'electric-gates',
@@ -193,7 +193,7 @@ const articles = [
       ['התקלה חוזרת', 'אם יש יומן אירועים במערכת הניהול, בקשו מהאחראי להשוות את שעת התנועה לשעת הפקודה. אין צורך לשלוח את היומן.'],
     ],
     keyPoints: ['בכניסה משותפת בררו אם דייר אחר פתח דרך הטלפון או האינטרקום. גם אם נמצאה פקודה, תנועה חריגה או פגיעה בשער מצריכות בדיקה.', 'אל תנסו לשחזר את האירוע, לעמוד מול עינית או לפתוח את לוח הפיקוד. אם אין דרך מעבר חלופית, ציינו זאת כבר בשיחה.'],
-    sources: [standards, safety], next: 'photocell-gate-wont-close',
+    sources: [standards, safety], next: 'photocell-gate-wont-close', related: 'gate-remote-not-working',
   },
   {
     slug: 'gate-remote-not-working', category: 'תקלות', service: 'motors-and-remotes',
@@ -207,7 +207,7 @@ const articles = [
       ['אף אמצעי לא עובד', 'ציינו אם דווח על הפסקת חשמל, האם נשמע מנוע והאם השער נע חלקית.'],
     ],
     keyPoints: ['אין צורך לבצע ניסיונות פתיחה נוספים. די במה שכבר קרה ובדיווחים של משתמשים אחרים.', 'לפני רכישת שלט חדש בקשו אישור התאמה למקלט ולשיטת הרישום של הבניין. שני שלטים עם מארז זהה יכולים לדרוש הגדרות שונות.'],
-    sources: [equipment, safety], next: 'lost-gate-remote',
+    sources: [equipment, safety], next: 'lost-gate-remote', related: 'parking-gate-phone-access-failure',
   },
   {
     slug: 'lost-gate-remote', category: 'חניונים ועסקים', service: 'motors-and-remotes',
@@ -221,7 +221,7 @@ const articles = [
       ['נמסר גם טלפון לדייר', 'במקרה של עזיבת דירה, בדקו בנפרד את הרשאת החיוג או האפליקציה.'],
     ],
     keyPoints: ['שלט אחד יכול להפעיל כמה כניסות. מנו בפני אחראי החניון אילו מהן פתח השלט, כולל שער חיצוני ודלת פנימית.', 'אל תפרסמו מספרי שלטים או קודים בקבוצה פתוחה. פנו ישירות למנהל המורשה של הבניין.'],
-    sources: [lost, equipment], next: 'cellular-gate-opener-guide',
+    sources: [lost, equipment], next: 'cellular-gate-opener-guide', related: 'building-gate-handover',
   },
   {
     slug: 'dented-garage-door-panel', category: 'תקלות', service: 'garage-doors',
@@ -235,7 +235,7 @@ const articles = [
       ['איך תיבדק הדלת?', 'בקשו שההצעה תפרט בדיקת איזון, תנועה ואמצעי הגנה לאחר התיקון.'],
     ],
     keyPoints: ['פנל חדש עשוי להיות שונה בגוון מדלת שעמדה בשמש. כדאי לראות דוגמה של הגימור לפני שמאשרים את ההזמנה.', 'אם יש תמונה קיימת של הדלת לפני הפגיעה, היא עשויה לעזור לזהות את הדוגמה. אל תנסו ליישר את הפנל או להרים את הדלת כדי לצלם.'],
-    sources: [panels, garage], next: 'broken-garage-door-spring',
+    sources: [panels, garage], next: 'broken-garage-door-spring', related: 'garage-spring-replacement-cost',
   },
   {
     slug: 'garage-spring-replacement-cost', category: 'מחיר ותיקון', service: 'fault-repairs-and-springs',
@@ -250,7 +250,7 @@ const articles = [
       ['סיום העבודה', 'שאלו על בדיקת איזון ובטיחות, אחריות לחלק ולעבודה וסכום סופי כולל מע״מ.'],
     ],
     keyPoints: ['אם ההצעה הראשונית ניתנת בטלפון, בררו מה ישולם אם תחליטו לוותר על התיקון אחרי הביקור.', 'דלת עם קפיץ שבור עלולה לרדת בפתאומיות. הרחיקו אנשים מהפתח ואל תמשכו בחבל השחרור או בכבלים.'],
-    sources: [garage, panels], next: 'broken-garage-door-spring',
+    sources: [garage, panels], next: 'broken-garage-door-spring', related: 'dented-garage-door-panel',
   },
   {
     slug: 'electric-gate-installation-cost', category: 'מחיר ותיקון', service: 'electric-gates',
@@ -265,7 +265,7 @@ const articles = [
       ['עלות כוללת', 'בררו אם יש צורך בחשמלאי בנפרד, אם יש דמי מנוי ומה המחיר כולל הובלה, התקנה ומע״מ.'],
     ],
     keyPoints: ['אם הצעה אחת מתייחסת לכנף והשנייה להזזה, סמנו קודם היכן יחנה הרכב בזמן הפתיחה. לפעמים מגבלת המקום מכריעה לפני המחיר.', 'לשיחה ראשונה אפשר להיעזר בתוכנית קיימת של הכניסה. לפני ייצור נדרשת מדידה במקום ובדיקה של סביבת התנועה.'],
-    sources: [standards, equipment, electricity], next: 'swing-or-sliding-gate',
+    sources: [standards, equipment, electricity], next: 'swing-or-sliding-gate', related: 'sliding-gate-vs-cantilever-gate',
   },
   {
     slug: 'garage-door-opening-clearance', category: 'תכנון והתקנה', service: 'garage-doors',
@@ -280,7 +280,7 @@ const articles = [
       ['גובה מעבר בפועל', 'בקשו לדעת מה יישאר פנוי כשהדלת פתוחה לגמרי, כולל מקום לגגון או למתקן אופניים.'],
     ],
     keyPoints: ['בקשו מהמתקין להראות בחתך היכן יסתיימו המסילה והמנוע. כך אפשר לתאם את התאורה והאחסון לפני סגירת התקרה.', 'המידות הנדרשות משתנות בין דגמים. אין לטפס או לעמוד מתחת לדלת לצורך בירור ראשוני.'],
-    sources: [opening, garage], next: 'insulated-garage-door',
+    sources: [opening, garage], next: 'insulated-garage-door', related: 'sloped-driveway-gate',
   },
   {
     slug: 'swing-or-sliding-gate', category: 'תכנון והתקנה', service: 'electric-gates',
@@ -294,7 +294,7 @@ const articles = [
       ['בין העמודים', 'השוו את רוחב המעבר הפנוי אחרי התקנת הצירים, המעצורים והמנוע, כולל זווית הפנייה מהכביש.'],
     ],
     keyPoints: ['בכניסה עם שתי מכוניות זו לצד זו, כדאי לצייר גם מצב שבו רכב אחד חונה והשני נכנס. בדקו היכן יעברו הולכי רגל בשני המצבים.', 'לפני בחירה בקשו מהמתקין לסמן אזורי לכידה לאורך הגדר ובצירים ולהסביר כיצד יוגנו.'],
-    sources: [safety, equipment], next: 'sliding-gate-vs-cantilever-gate',
+    sources: [safety, equipment], next: 'sliding-gate-vs-cantilever-gate', related: 'electric-gate-installation-cost',
   },
   {
     slug: 'sloped-driveway-gate', category: 'תכנון והתקנה', service: 'electric-gates',
@@ -308,7 +308,7 @@ const articles = [
       ['שינוי מפלס מתוכנן', 'אם מחליפים ריצוף או מוסיפים תעלת ניקוז, העבירו את גובה הגמר המתוכנן לפני ייצור השער.'],
     ],
     keyPoints: ['כדאי לסמן בתוכנית גם את המקום שבו רכב ממתין לפתיחה ואת הדרך של הולכי הרגל ליד הרמפה.', 'בקשו הסבר לגבי התנהגות השער בהפסקת חשמל. אל תשחררו שער משופע כדי לבדוק אם הוא נע מעצמו.'],
-    sources: [standards, safety], next: 'swing-or-sliding-gate',
+    sources: [standards, safety], next: 'swing-or-sliding-gate', related: 'sliding-gate-vs-cantilever-gate',
   },
   {
     slug: 'insulated-garage-door', category: 'תכנון והתקנה', service: 'garage-doors',
@@ -322,7 +322,7 @@ const articles = [
       ['מה מקור הרעש?', 'אם הבעיה היא רעש בפתיחה, בררו בנפרד מה מצב המסילה, הגלגלים, החיבורים והמנוע.'],
     ],
     keyPoints: ['במקרה של החלפת דלת קיימת, בקשו לוודא התאמה בין משקל הדלת, הקפיצים ומנגנון ההרמה לפני שמחליטים אילו חלקים להשאיר.', 'אם מתוכננים חלונות בפנלים, שאלו מה יהיה המפרט של הדלת עם החלונות שבחרתם.'],
-    sources: [insulation, garage], next: 'garage-door-opening-clearance',
+    sources: [insulation, garage], next: 'garage-door-opening-clearance', related: 'dented-garage-door-panel',
   },
   {
     slug: 'parking-barrier-maintenance', category: 'חניונים ועסקים', service: 'arm-barriers',
@@ -337,7 +337,7 @@ const articles = [
       ['עלויות', 'הפרידו בין תחזוקה מתוכננת, ביקור לתקלה וחלפים בעקבות פגיעת רכב.'],
     ],
     keyPoints: ['אחרי פגיעה בזרוע או שינוי בתנועה, הפסיקו את השימוש והזמינו בדיקה גם אם מועד הטיפול התקופתי רחוק.', 'דוגמת היצרן המצורפת מתייחסת לדגם מסוים. בקשו מסמך שמתאים לדגם שלכם ושמרו אותו עם היסטוריית הטיפולים.'],
-    sources: [maintenance, safety], next: 'barrier-arm-hit',
+    sources: [maintenance, safety], next: 'barrier-arm-hit', related: 'building-gate-handover',
   },
   {
     slug: 'barrier-arm-hit', category: 'תקלות', service: 'arm-barriers',
@@ -351,7 +351,7 @@ const articles = [
       ['הציוד', 'אם קיים תיק התקנה, מצאו בו את הדגם, אורך הזרוע והאביזרים המחוברים אליה.'],
     ],
     keyPoints: ['בקשו פירוט של חלקי החילוף ושל בדיקות האיזון ואמצעי הבטיחות לאחר ההחלפה.', 'תמונה קיימת של הפגיעה יכולה לסייע. טשטשו לוחיות רישוי ופנים לפני שיתוף, ואל תיכנסו לנתיב כדי לצלם.'],
-    sources: [maintenance, safety], next: 'parking-barrier-maintenance',
+    sources: [maintenance, safety], next: 'parking-barrier-maintenance', related: 'parking-barrier-building-committee',
   },
   {
     slug: 'building-gate-handover', category: 'חניונים ועסקים', service: 'motors-and-remotes',
@@ -366,7 +366,7 @@ const articles = [
       ['היסטוריית שירות', 'אספו הוראות שימוש, מסמכי אחריות, דוח הבדיקה האחרון ורשימת תקלות פתוחות.'],
     ],
     keyPoints: ['לתיאום עם טכנאי מספיקה רשימת סוגי המערכות ומספר הכניסות. שמות דיירים, קודי גישה וסיסמאות אינם נדרשים לפנייה ראשונית.', 'אם השער והמחסום מנוהלים בנפרד, ודאו שביצעתם מסירה לכל מערכת, כולל בקרי כניסה משניים.'],
-    sources: [lost, safety], next: 'lost-gate-remote',
+    sources: [lost, safety], next: 'lost-gate-remote', related: 'parking-gate-phone-access-failure',
   },
   {
     slug: 'parking-gate-phone-access-failure', category: 'תקלות', service: 'motors-and-remotes',
@@ -380,7 +380,7 @@ const articles = [
       ['כמה דיירים יחד', 'רכזו את שעת התקלה ואת שם הכניסה. בקשו מהספק לבדוק את זמינות השירות והתקשורת לבקר.'],
     ],
     keyPoints: ['אם מופיעה הודעת שגיאה, העתיקו רק את הנוסח הכללי שלה. אין צורך להעביר קישור הזמנה, סיסמה או קוד אימות.', 'כשהשער התחיל לנוע ונעצר, הרחיקו אנשים מהמעבר ודווחו על התנועה עצמה. במקרה כזה צריך לבדוק גם את השער בשטח.'],
-    sources: [equipment, safety], next: 'cellular-gate-opener-guide',
+    sources: [equipment, safety], next: 'cellular-gate-opener-guide', related: 'gate-remote-not-working',
   },
   {
     slug: 'rolling-shutter-repair-or-replace', category: 'מחיר ותיקון', service: 'rolling-shutters',
@@ -394,7 +394,7 @@ const articles = [
       ['זמן השבתה', 'השוו זמינות חלקים, זמן עבודה והסדר סגירה מקצועי לעסק אם נדרש ביקור נוסף.'],
     ],
     keyPoints: ['אל תנסו לגלול את האזור הפגום לתוך הארגז כדי לפנות מעבר. השתמשו בכניסה חלופית בטוחה, אם קיימת.', 'אם מדובר בתריס אש, ציינו זאת מראש ופנו לאחראי בטיחות האש של המבנה כדי לתאם טיפול מתאים למערכת.'],
-    sources: [safety], next: 'stuck-commercial-rolling-shutter',
+    sources: [safety], next: 'stuck-commercial-rolling-shutter', related: 'commercial-rolling-shutter-planning',
   },
   {
     slug: 'commercial-rolling-shutter-planning', category: 'חניונים ועסקים', service: 'rolling-shutters',
@@ -409,7 +409,7 @@ const articles = [
       ['תכנון בטיחות', 'בקשו להגדיר מעבר הולכי רגל, מיקום הפיקוד והגנות מפני פגיעה בזמן התנועה.'],
     ],
     keyPoints: ['אם הפתח נמצא בקניון או במרכז מסחרי, כדאי לבקש מהנהלת המתחם את דרישות החזית ושעות העבודה לפני אישור ההזמנה.', 'בפתח הקשור למילוט או להפרדת אש, תאמו את המפרט עם הגורם האחראי לבטיחות במבנה.'],
-    sources: [safety, electricity], next: 'rolling-shutter-repair-or-replace',
+    sources: [safety, electricity], next: 'rolling-shutter-repair-or-replace', related: 'stuck-commercial-rolling-shutter',
   },
   {
     slug: 'sliding-gate-off-track', category: 'תקלות', service: 'fault-repairs-and-springs',
@@ -423,7 +423,7 @@ const articles = [
       ['גישה למקום', 'האם יש כניסה חלופית? מי מוסמך לתאם חסימה של אזור העבודה בבניין או בעסק?'],
     ],
     keyPoints: ['אם קיימת סכנה מיידית לעוברי אורח, התרחקו ופנו לשירותי החירום המתאימים.', 'לפני החזרה לשימוש בקשו הסבר על מצב הגלגלים, ההובלה העליונה, המעצורים ואמצעי מניעת נפילה.'],
-    sources: [standards, safety], next: 'electric-gate-repair-cost-factors',
+    sources: [standards, safety], next: 'electric-gate-repair-cost-factors', related: 'sliding-gate-vs-cantilever-gate',
   },
   {
     slug: 'automate-existing-manual-gate', category: 'תכנון והתקנה', service: 'electric-gates',
@@ -438,7 +438,7 @@ const articles = [
       ['שימוש יום יומי', 'ספרו כמה משפחות משתמשות בשער ובאילו שעות יש רצף של כניסות ויציאות.'],
     ],
     keyPoints: ['בקשו שתי חלופות מפורטות אם נדרש שיקום נרחב. באחת יופיעו תיקוני המבנה והוספת הנעה, ובאחרת החלפת השער כמכלול.', 'סכמו מראש מי אחראי לבדיקת המערכת המוגמרת ולהדרכה על שימוש בטוח ועל הפסקת חשמל.'],
-    sources: [safety, standards, electricity], next: 'choosing-electric-gate-motor',
+    sources: [safety, standards, electricity], next: 'choosing-electric-gate-motor', related: 'electric-gate-installation-cost',
   },
 ];
 

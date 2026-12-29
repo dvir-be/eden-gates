@@ -45,9 +45,9 @@ export const revisions = {
   "/areas/modiin/": "2026-12-23",
   "/areas/center-tel-aviv/": "2026-12-23",
   "/areas/shefela/": "2026-12-23",
-  "/areas/jerusalem/": "2026-12-29",
+  "/areas/jerusalem/": "2026-12-23",
   "/areas/sharon-north/": "2026-12-23",
-  "/areas/south/": "2026-12-29",
+  "/areas/south/": "2026-12-23",
   "/guides/": "2026-12-29",
   ...Object.fromEntries(Object.entries(guideDates).map(([path, dates]) => [path, dates.modified.slice(0, 10)])),
 };
