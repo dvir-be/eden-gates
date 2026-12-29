@@ -4,7 +4,7 @@ import { ArrowLeft, CheckCircle2, Info, MessageCircle, Phone } from 'lucide-reac
 import { SITE, buildWhatsAppUrl } from '../config/site.js';
 import { SERVICES } from '../data/services.js';
 import { AREAS } from '../data/areas.js';
-import { RouteLink } from '../context/RouterContext.jsx';
+import { RouteLink, useRouter } from '../context/RouterContext.jsx';
 import { DiagnosticChecklist } from '../components/DiagnosticChecklist.jsx';
 import { FaqAccordion } from '../components/FaqAccordion.jsx';
 import { ContactSection } from '../components/ContactSection.jsx';
@@ -13,7 +13,8 @@ import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics.js';
 
 export function ServicePage({ service }) {
   const otherServices = SERVICES.filter((s) => s.slug !== service.slug);
-  const waHref = buildWhatsAppUrl(`שלום עדן, אשמח לשירות או הצעת מחיר בנושא: ${service.shortTitle}.`);
+  const { contactMessage } = useRouter();
+  const waHref = buildWhatsAppUrl(contactMessage);
   const isWideImage = service.imageWidth / service.imageHeight > 1.5;
 
   return (

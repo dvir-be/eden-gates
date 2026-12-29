@@ -45,6 +45,7 @@ export function RouterProvider({ initialPath = '/', children }) {
 
   const [navNonce, setNavNonce] = useState(0);
   const [enquiry, setEnquiry] = useState(null);
+  const [quickDraft, setQuickDraft] = useState(null);
   const [contactDraft, setContactDraft] = useState(null);
   const prevPathnameRef = useRef(pathname);
   const skipNextTopScrollRef = useRef(false);
@@ -254,7 +255,8 @@ export function RouterProvider({ initialPath = '/', children }) {
   const areaMessage = route.area
     ? `שלום עדן, אשמח לתאם ביקור בנושא ${areaDraft?.service || 'שער חשמלי או דלת חניה'}. אזור השירות המבוקש הוא ${areaDraft?.city || route.area.name}.`
     : '';
-  const contactMessage = route.guide?.message || areaMessage ||
+  const selectedMessage = quickDraft?.path === pathname ? quickDraft.message : '';
+  const contactMessage = selectedMessage || route.guide?.message || areaMessage ||
     (route.service ? `שלום עדן, אשמח להתייעץ בנושא ${route.service.shortTitle}.` : '');
 
   const value = useMemo(
@@ -265,6 +267,7 @@ export function RouterProvider({ initialPath = '/', children }) {
       areaDraft,
       setEnquiry,
       contactMessage,
+      setQuickDraft,
       contactDraft,
       clearContactDraft,
       transferToContactForm,
@@ -279,6 +282,16 @@ export function useRouter() {
   const ctx = useContext(RouterContext);
   if (!ctx) throw new Error('useRouter must be used within RouterProvider');
   return ctx;
+}
+
+// Only predefined choices belong in quick links. Keep personal fields inside the form.
+export function useQuickContact(message) {
+  const { pathname, setQuickDraft } = useRouter();
+  useEffect(() => {
+    if (!message) return;
+    setQuickDraft({ path: pathname, message });
+    return () => setQuickDraft(null);
+  }, [pathname, message, setQuickDraft]);
 }
 
 export function RouteLink({ to, onClick, className, children, ...rest }) {

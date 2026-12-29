@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FileText, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../config/site.js';
-import { useRouter } from '../context/RouterContext.jsx';
+import { useQuickContact, useRouter } from '../context/RouterContext.jsx';
 import { trackEvent, trackWhatsAppClick } from '../utils/analytics.js';
 
 export function DiagnosticChecklist({ serviceTitle, items }) {
@@ -22,7 +22,9 @@ export function DiagnosticChecklist({ serviceTitle, items }) {
     return `שלום עדן, פנייה מעמוד ${serviceTitle}:\n${selectedLines}`;
   };
 
-  const waHref = buildWhatsAppUrl(buildSummary());
+  const summary = buildSummary();
+  useQuickContact(checked.length ? summary : '');
+  const waHref = buildWhatsAppUrl(summary);
 
   const handleWhatsAppClick = () => {
     trackEvent('checklist_transfer', {
@@ -41,7 +43,7 @@ export function DiagnosticChecklist({ serviceTitle, items }) {
     });
     transferToContactForm({
       service: serviceTitle,
-      message: buildSummary(),
+      message: summary,
     });
   };
 

@@ -2577,3 +2577,28 @@ button.city-tag[aria-pressed="true"] { background: var(--color-primary); color: 
   .area-enquiry { padding: 14px; }
   .area-enquiry .btn { width: 100%; }
 }
+
+.search-destination {
+  max-width: 580px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 14px;
+  padding: 12px 16px;
+  background: var(--color-primary-tint);
+  border-inline-start: 3px solid var(--color-primary);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+.search-destination span { font-size: 0.95rem; color: var(--color-ink-secondary); }
+.search-destination svg { grid-area: 1 / 2 / 3 / 3; }
+.search-destination:hover strong { text-decoration: underline; }
+.test-notice { padding: 9px 16px; background: #fff1c4; color: #17233b; text-align: center; }
+.test-notice a { font-weight: bold; color: inherit; text-decoration: underline; }
+.wizard-callback summary {
+  color: var(--color-primary);
+  font-weight: 700;
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+}

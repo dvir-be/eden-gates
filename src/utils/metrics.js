@@ -15,7 +15,10 @@ export function validCount(data) {
     ['google', 'maps', 'bing', 'other', 'direct'].includes(data.channel);
 }
 
-export function channelFor(referrer) {
+export function channelFor(referrer, search = '') {
+  const params = new URLSearchParams(search);
+  if (params.get('utm_source') === 'google' && params.get('utm_medium') === 'organic' &&
+      params.get('utm_campaign') === 'parking_committee') return 'maps';
   if (!referrer) return 'direct';
   try {
     const { hostname, pathname } = new URL(referrer);
@@ -37,14 +40,31 @@ export function surfaceFor(source) {
   return 'inline';
 }
 
+let testing = false;
+let entryChannel;
+const testKey = 'eden.excludeVisits';
+
+export function configureTestMode(hash, storage) {
+  try {
+    const settings = storage ?? window.localStorage;
+    if (hash === '#eden-test') settings.setItem(testKey, '1');
+    if (hash === '#eden-live') settings.removeItem(testKey);
+    testing = settings.getItem(testKey) === '1';
+  } catch {
+    testing = hash === '#eden-test';
+  }
+  entryChannel = channelFor(document.referrer, location.search);
+  return testing;
+}
+
 export function metricsEnabled() {
-  return typeof window !== 'undefined' && location.origin === SITE_URL &&
+  return !testing && typeof window !== 'undefined' && location.origin === SITE_URL &&
     !navigator.globalPrivacyControl && navigator.doNotTrack !== '1' && !navigator.webdriver;
 }
 
 export function countIntent(method, source) {
   if (!metricsEnabled()) return;
-  const data = { method, surface: surfaceFor(source), page: location.pathname, channel: channelFor(document.referrer) };
+  const data = { method, surface: surfaceFor(source), page: location.pathname, channel: entryChannel ?? channelFor(document.referrer) };
   if (!validCount(data)) return;
   fetch('/api/interest/', {
     method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json' },

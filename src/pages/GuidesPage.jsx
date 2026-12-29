@@ -1,4 +1,4 @@
-import { findGuides } from '../utils/guideSearch.js';
+import { findGuides, findDestination } from '../utils/guideSearch.js';
 import { useState } from 'react';
 import { ArrowLeft, MessageCircle, Phone, Search } from 'lucide-react';
 import { SITE, buildWhatsAppUrl } from '../config/site.js';
@@ -33,6 +33,7 @@ function Crumbs({ guide }) {
 export function GuidesPage() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
+  const destination = findDestination(query);
   const matches = findGuides(query, category);
   const groups = query.trim() ? ['תוצאות החיפוש'] : categories;
   const clear = () => { setQuery(''); setCategory(''); };
@@ -57,7 +58,12 @@ export function GuidesPage() {
             matches.length === 1 ? 'נמצא מדריך אחד' : `${matches.length} מדריכים`}</span>
           {(query || category) && <button type="button" onClick={clear}>ניקוי החיפוש והסינון</button>}
         </div>
-        {!matches.length && <p>נסו מילה כמו ״שלט״ או ״קפיץ״, או <RouteLink to="/guides/#contact">תארו לעדן מה קרה</RouteLink>.</p>}
+        {destination && <RouteLink to={destination.path} className="search-destination">
+          <span>לתיאום שירות עם עדן</span>
+          <strong>{destination.shortTitle || destination.title}</strong>
+          <ArrowLeft aria-hidden="true" size={20} />
+        </RouteLink>}
+        {!matches.length && !destination && <p>נסו מילה כמו ״שלט״ או ״קפיץ״, או <RouteLink to="/guides/#contact">תארו לעדן מה קרה</RouteLink>.</p>}
       </div>
     </section>
     <div className="container library">
