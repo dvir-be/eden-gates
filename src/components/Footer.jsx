@@ -35,7 +35,7 @@ export function Footer() {
               <BrandLogo inverted />
             </RouteLink>
             <p className="footer-desc">
-              תיקון, שדרוג והתקנה של דלתות חניה מתרוממות, שערים חשמליים, מנועים, מחסומי זרוע ותריסי גלילה בפריסה ארצית ממודיעין-מכבים-רעות.
+              {SITE.description}
             </p>
           </div>
 

@@ -94,8 +94,8 @@ export function ContactSection({ defaultService = '' }) {
   const composeText = () => {
     const parts = [
       'שלום עדן, פנייה מהאתר:',
-      `שם: ${name.trim()}`,
-      `טלפון: ${phone.trim()}`,
+      ...(name.trim() ? [`שם: ${name.trim()}`] : []),
+      ...(phone.trim() ? [`טלפון: ${phone.trim()}`] : []),
       `תחום שירות: ${service}`,
     ];
     if (route.guide) parts.push(`מדריך: ${route.guide.shortTitle}`);
@@ -106,7 +106,7 @@ export function ContactSection({ defaultService = '' }) {
   };
 
   const validate = () => {
-    if (name.trim().length < 2) {
+    if ((SITE.formSubmitEmail || name.trim()) && name.trim().length < 2) {
       setError('אנא הזינו שם מלא.');
       setErrorField('name');
       setStatusNote('');
@@ -114,7 +114,7 @@ export function ContactSection({ defaultService = '' }) {
       focusInvalidField(nameInputRef);
       return false;
     }
-    if (!isValidIsraeliPhone(phone)) {
+    if ((SITE.formSubmitEmail || phone.trim()) && !isValidIsraeliPhone(phone)) {
       setError('אנא הזינו מספר טלפון ישראלי תקין (10 ספרות לנייד או 9 ספרות לנייח).');
       setErrorField('phone');
       setStatusNote('');
@@ -200,7 +200,7 @@ export function ContactSection({ defaultService = '' }) {
         <div className="contact-form-box">
           <h2 id="contact-heading">צרו קשר עם עדן</h2>
           <p className="contact-form-sub">
-            מלאו את הפרטים כדי להכין הודעה. השליחה מתבצעת בוואטסאפ אחרי שתבדקו את הנוסח. אל תצרפו קוד שער, סיסמה או פרטי גישה.
+            {SITE.formSubmitEmail ? 'מלאו שם וטלפון לחזרה.' : 'תארו את התקלה או את העבודה המבוקשת. אפשר לפתוח את ההודעה בוואטסאפ גם בלי להזין שם וטלפון.'} אל תצרפו קוד שער, סיסמה או פרטי גישה.
           </p>
 
           {statusNote && (
@@ -231,7 +231,7 @@ export function ContactSection({ defaultService = '' }) {
           <form onSubmit={handleSubmit} noValidate>
             <div className="form-grid-2">
               <div className="wizard-field">
-                <label htmlFor="contact-name">שם מלא</label>
+                <label htmlFor="contact-name">שם מלא{!SITE.formSubmitEmail && ' (לא חובה)'}</label>
                 <input
                   ref={nameInputRef}
                   id="contact-name"
@@ -246,12 +246,12 @@ export function ContactSection({ defaultService = '' }) {
                     setName(e.target.value);
                     clearSubmissionState();
                   }}
-                  required
+                  required={Boolean(SITE.formSubmitEmail)}
                 />
               </div>
 
               <div className="wizard-field">
-                <label htmlFor="contact-phone">טלפון לחזרה</label>
+                <label htmlFor="contact-phone">טלפון לחזרה{!SITE.formSubmitEmail && ' (לא חובה)'}</label>
                 <input
                   ref={phoneInputRef}
                   id="contact-phone"
@@ -268,7 +268,7 @@ export function ContactSection({ defaultService = '' }) {
                     setPhone(e.target.value);
                     clearSubmissionState();
                   }}
-                  required
+                  required={Boolean(SITE.formSubmitEmail)}
                 />
               </div>
             </div>
@@ -360,8 +360,8 @@ export function ContactSection({ defaultService = '' }) {
         </div>
 
         <div className="location-box">
-          <div className="location-details-panel">
-            <h3>פרטי העסק ותיאום הגעה</h3>
+          <div id="business-details" className="location-details-panel">
+            <h3>{SITE.brandName} | פרטי העסק ותיאום הגעה</h3>
 
             <div className="location-row">
               <MapPin size={19} aria-hidden="true" />

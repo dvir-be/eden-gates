@@ -19,7 +19,7 @@ import { SITE, buildWhatsAppUrl } from '../config/site.js';
 import { PRIMARY_SERVICES, SECONDARY_SERVICES } from '../data/services.js';
 import { AREAS } from '../data/areas.js';
 import { HOME_FAQS } from '../data/homeFaqs.js';
-import { RouteLink } from '../context/RouterContext.jsx';
+import { RouteLink, useRouter } from '../context/RouterContext.jsx';
 import { FaultWizard } from '../components/FaultWizard.jsx';
 import { FaqAccordion } from '../components/FaqAccordion.jsx';
 import { ContactSection } from '../components/ContactSection.jsx';
@@ -101,8 +101,9 @@ const PROCESS_STEPS = [
 ];
 
 export function HomePage({ stopMotion = false }) {
+  const { contactMessage } = useRouter();
   const heroWaUrl = buildWhatsAppUrl(
-    'שלום עדן, אשמח לעזרה או הצעת מחיר לשער חשמלי / דלת חניה מתרוממת.'
+    contactMessage || 'שלום עדן, אשמח לעזרה או הצעת מחיר לשער חשמלי / דלת חניה מתרוממת.'
   );
 
   return (

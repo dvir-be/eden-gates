@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, FileText, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../config/site.js';
-import { RouteLink, useRouter } from '../context/RouterContext.jsx';
+import { RouteLink, useRouter, useQuickContact } from '../context/RouterContext.jsx';
 import { trackEvent, trackWhatsAppClick } from '../utils/analytics.js';
 
 const GATE_TYPES = [
@@ -84,6 +84,8 @@ export function FaultWizard() {
   const [step, setStep] = useState(1);
   const [gateType, setGateType] = useState('');
   const [faultType, setFaultType] = useState('');
+  const selection = `סוג שער / דלת: ${gateType}\nהתקלה או השירות: ${faultType}`;
+  useQuickContact(step === 3 ? 'שלום עדן, אשמח לעזרה.\n' + selection : '');
   const topic = gateType === GATE_TYPES[0].label && faultType === FAULT_OPTIONS[1].label
     ? ['broken-garage-door-spring', 'מה לעשות כשהדלת עולה עקום']
     : faultType === FAULT_OPTIONS[2].label
@@ -104,6 +106,8 @@ export function FaultWizard() {
   const focusInvalidField = (inputRef) => {
     const el = inputRef.current;
     if (!el) return;
+    const group = el.closest('details');
+    if (group) group.open = true;
     el.focus({ preventScroll: true });
     const instant =
       typeof document !== 'undefined' &&
@@ -123,6 +127,7 @@ export function FaultWizard() {
   const handleSelectGate = (label) => {
     hasInteractedStepRef.current = true;
     setGateType(label);
+    setFaultType('');
     setError('');
     setErrorField('');
     setReadyWaUrl('');
@@ -143,10 +148,9 @@ export function FaultWizard() {
   const buildStructuredMessage = () => {
     const lines = [
       'שלום עדן, פנייה מהאתר (בדיקה מהירה):',
-      `סוג שער / דלת: ${gateType}`,
-      `התקלה או השירות: ${faultType}`,
-      `שם: ${customerName.trim()}`,
-      `טלפון: ${phone.trim()}`,
+      selection,
+      ...(customerName.trim() ? [`שם: ${customerName.trim()}`] : []),
+      ...(phone.trim() ? [`טלפון: ${phone.trim()}`] : []),
     ];
     if (city.trim()) {
       lines.push(`עיר / יישוב: ${city.trim()}`);
@@ -155,14 +159,14 @@ export function FaultWizard() {
   };
 
   const validateStep3 = () => {
-    if (customerName.trim().length < 2) {
+    if (customerName.trim() && customerName.trim().length < 2) {
       setError('אנא הזינו שם מלא (לפחות 2 תווים).');
       setErrorField('name');
       setReadyWaUrl('');
       focusInvalidField(nameInputRef);
       return false;
     }
-    if (!isValidIsraeliPhone(phone)) {
+    if (phone.trim() && !isValidIsraeliPhone(phone)) {
       setError('אנא הזינו מספר טלפון ישראלי תקין (10 ספרות לנייד או 9 ספרות לנייח).');
       setErrorField('phone');
       setReadyWaUrl('');
@@ -192,7 +196,7 @@ export function FaultWizard() {
       phone: phone.trim(),
       city: city.trim(),
       service: gateType,
-      message: `סוג שער / דלת: ${gateType}\nהתקלה או השירות: ${faultType}`,
+      message: selection,
     });
   };
 
@@ -297,7 +301,7 @@ export function FaultWizard() {
             transition={{ duration: 0.16, ease: 'easeOut' }}
           >
             <StepQuestion shouldFocus={hasInteractedStepRef.current}>
-              3. השאירו שם וטלפון ונפתח הודעה מוכנה לעדן
+              3. בדקו את הפרטים ופתחו הודעה בוואטסאפ
             </StepQuestion>
 
             <div className="wizard-summary-box">
@@ -309,9 +313,6 @@ export function FaultWizard() {
               </div>
             </div>
 
-            <p className="wizard-help">
-              <RouteLink to={`/guides/${topic[0]}/`}>{topic[1]}</RouteLink>
-            </p>
             {error && (
               <div id="wizard-form-error" className="field-error" role="alert">
                 {error}
@@ -329,48 +330,6 @@ export function FaultWizard() {
             )}
 
             <div className="wizard-field">
-              <label htmlFor="wizard-name">שם מלא</label>
-              <input
-                ref={nameInputRef}
-                id="wizard-name"
-                type="text"
-                autoComplete="name"
-                className="field-input"
-                placeholder="לדוגמה: ישראל ישראלי"
-                value={customerName}
-                aria-invalid={errorField === 'name' ? 'true' : undefined}
-                aria-describedby={errorField === 'name' ? 'wizard-form-error' : undefined}
-                onChange={(e) => {
-                  setCustomerName(e.target.value);
-                  clearStep3Status();
-                }}
-                required
-              />
-            </div>
-
-            <div className="wizard-field">
-              <label htmlFor="wizard-phone">טלפון לחזרה</label>
-              <input
-                ref={phoneInputRef}
-                id="wizard-phone"
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                dir="ltr"
-                className="field-input"
-                placeholder="050-000-0000"
-                value={phone}
-                aria-invalid={errorField === 'phone' ? 'true' : undefined}
-                aria-describedby={errorField === 'phone' ? 'wizard-form-error' : undefined}
-                onChange={(e) => {
-                  setPhone(e.target.value);
-                  clearStep3Status();
-                }}
-                required
-              />
-            </div>
-
-            <div className="wizard-field">
               <label htmlFor="wizard-city">עיר / יישוב (אופציונלי)</label>
               <input
                 id="wizard-city"
@@ -386,6 +345,50 @@ export function FaultWizard() {
               />
             </div>
 
+            <details className="wizard-callback">
+              <summary>הוספת שם וטלפון לחזרה (לא חובה)</summary>
+              <div className="wizard-field">
+                <label htmlFor="wizard-name">שם מלא</label>
+                <input
+                  ref={nameInputRef}
+                  id="wizard-name"
+                  type="text"
+                  autoComplete="name"
+                  className="field-input"
+                  placeholder="לדוגמה: ישראל ישראלי"
+                  value={customerName}
+                  aria-invalid={errorField === 'name' ? 'true' : undefined}
+                  aria-describedby={errorField === 'name' ? 'wizard-form-error' : undefined}
+                  onChange={(e) => {
+                    setCustomerName(e.target.value);
+                    clearStep3Status();
+                  }}
+                />
+              </div>
+
+              <div className="wizard-field">
+                <label htmlFor="wizard-phone">טלפון לחזרה</label>
+                <input
+                  ref={phoneInputRef}
+                  id="wizard-phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  dir="ltr"
+                  className="field-input"
+                  placeholder="050-000-0000"
+                  value={phone}
+                  aria-invalid={errorField === 'phone' ? 'true' : undefined}
+                  aria-describedby={errorField === 'phone' ? 'wizard-form-error' : undefined}
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+                    clearStep3Status();
+                  }}
+                />
+              </div>
+
+            </details>
+
             <div className="wizard-actions">
               <button type="submit" className="btn btn-whatsapp">
                 <MessageCircle size={18} aria-hidden="true" />
@@ -397,10 +400,13 @@ export function FaultWizard() {
                 onClick={handleTransferToForm}
               >
                 <FileText size={17} aria-hidden="true" />
-                <span>העברה לטופס יצירת הקשר</span>
+                <span>הוספת פרטים בטופס</span>
               </button>
             </div>
 
+            <p className="wizard-help">
+              <RouteLink to={`/guides/${topic[0]}/`}>{topic[1]}</RouteLink>
+            </p>
             <div className="wizard-footer-row">
               <button type="button" className="link-btn" onClick={() => setStep(2)}>
                 חזרה לשלב 2

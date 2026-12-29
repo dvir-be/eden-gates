@@ -26,6 +26,19 @@ function attr(node, name) {
   return node.attrs?.find(a => a.name === name)?.value;
 }
 const routes = ALL_ROUTES.slice().sort();
+const reviewedHosts = new Set([
+  'www.sii.org.il', 'www.gov.il', 'www.hse.gov.uk', 'www.niceforyou.com',
+  'www.clopaydoor.com', 'www.geniecompany.com', 'store.geniecompany.com',
+]);
+const normalize = value => value.normalize('NFKD').replace(/[^א-תa-z0-9]/gi, '').toLowerCase();
+for (const key of ['title', 'slug', 'shortTitle', 'directAnswer']) {
+  const values = GUIDES.map(g => normalize(g[key]));
+  assert(values.every(Boolean) && new Set(values).size === values.length, 'Missing or duplicate guide '+key);
+}
+for (const doc of docs) {
+  for (const fact of [SITE.description, SITE.phoneDisplay, SITE.phoneE164, SITE.location.fullAddressHebrew,
+    SITE.serviceAreaHeadline, SITE_URL + '/#business-details']) assert(doc.includes(fact), 'Missing business detail '+fact);
+}
 assert.deepEqual(Object.keys(revisions).sort(), routes);
 assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).sort(), routes.map(p => SITE_URL+p));
 assert.equal(read('/'+INDEXNOW_KEY+'.txt').trim(), INDEXNOW_KEY);
@@ -83,7 +96,31 @@ for (const path of routes) {
     }
     if (schema['@type'] === 'BreadcrumbList') assert.equal(schema.itemListElement.at(-1).item,url);
   }
+  assert(ids.includes('business-details') && content(nodes('footer').at(-1)).includes(SITE.description), path);
+  if (route.type === 'home') {
+    const business = schemas.find(s => s['@id'] === SITE_URL + '/#business');
+    assert.equal(business.name, SITE.brandName);
+    assert.equal(business.description, SITE.description);
+    assert.equal(business.telephone, SITE.phoneE164);
+  }
   if (route.guide) {
+    const g = route.guide;
+    const body = flatten(nodes('article')[0]);
+    const paragraphs = body.filter(node => node.tagName === 'p');
+    assert.equal(content(paragraphs[0]), g.directAnswer, path+' opening');
+    assert(g.directAnswer.length <= 220 && g.rows.length >= 2, path+' summary and comparison rows');
+    const bodyLinks = body.filter(node => node.tagName === 'a').map(node => attr(node,'href'));
+    const destinations = [g.relatedServicePath, '/guides/'+g.next+'/', '/guides/'+g.related+'/'];
+    assert.equal(new Set(destinations).size, 3, path+' repeated links');
+    for (const target of destinations) {
+      assert(target !== path && bodyLinks.includes(target), path+' missing contextual link '+target);
+    }
+    assert(g.sources.length && new Set(g.sources.map(([,src])=>src)).size === g.sources.length, path+' sources');
+    for (const [label,src] of g.sources) {
+      const source = new URL(src);
+      assert(source.protocol === 'https:' && reviewedHosts.has(source.hostname), path+' unreviewed source '+src);
+      assert(label.trim() && source.pathname !== '/' && bodyLinks.includes(src) && docs[1].includes(src), path+' missing citation '+src);
+    }
     const article = schemas.find(s => s['@type'] === 'Article');
     for (const stamp of [article.dateModified, article.datePublished]) {
       assert.match(stamp, /T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/);
@@ -94,9 +131,10 @@ for (const path of routes) {
     const published = new Date(article.datePublished).toUTCString();
     assert(feed.includes('<guid>'+url+'</guid><pubDate>'+published+'</pubDate>'));
     for (const org of [article.author,article.publisher]) assert.equal(org.image,SITE.ogImage);
-    assert(links.includes(route.guide.relatedServicePath) && links.includes('/guides/'+route.guide.next+'/'));
+    assert.equal(article.about.url, SITE_URL + g.relatedServicePath);
+    assert.equal(article.isPartOf.url, SITE_URL + '/guides/');
+    assert.deepEqual(article.citation, g.sources.map(([,src])=>src));
     assert(links.some(l => new URL(l,url).searchParams.get('text') === route.guide.message));
-    for(const [,src] of route.guide.sources) assert(links.includes(src));
   }
   assert(links.includes(SITE.phoneHref) && links.some(l=>l.startsWith(SITE.whatsappBaseUrl)));
   assert(links.includes(SITE.location.googleMapsUrl) && links.includes(SITE.location.wazeUrl));

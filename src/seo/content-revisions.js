@@ -35,12 +35,12 @@ export const guideDates = {
 };
 
 export const revisions = {
-  "/": "2026-12-23",
-  "/garage-doors/": "2026-12-23",
-  "/electric-gates/": "2026-12-23",
-  "/motors-and-remotes/": "2026-12-23",
+  "/": "2026-12-29",
+  "/garage-doors/": "2026-12-29",
+  "/electric-gates/": "2026-12-29",
+  "/motors-and-remotes/": "2026-12-29",
   "/fault-repairs-and-springs/": "2026-12-23",
-  "/arm-barriers/": "2026-12-23",
+  "/arm-barriers/": "2026-12-29",
   "/rolling-shutters/": "2026-12-23",
   "/areas/modiin/": "2026-12-23",
   "/areas/center-tel-aviv/": "2026-12-23",
@@ -48,6 +48,6 @@ export const revisions = {
   "/areas/jerusalem/": "2026-12-23",
   "/areas/sharon-north/": "2026-12-23",
   "/areas/south/": "2026-12-23",
-  "/guides/": "2026-12-23",
+  "/guides/": "2026-12-29",
   ...Object.fromEntries(Object.entries(guideDates).map(([path, dates]) => [path, dates.modified.slice(0, 10)])),
 };

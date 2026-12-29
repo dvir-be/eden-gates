@@ -1,7 +1,7 @@
-import { findGuides } from '../utils/guideSearch.js';
+import { findGuides, findDestination } from '../utils/guideSearch.js';
 import { useState } from 'react';
-import { ArrowLeft, MessageCircle, Phone, Search } from 'lucide-react';
-import { SITE, buildWhatsAppUrl } from '../config/site.js';
+import { ArrowLeft, Copy, MessageCircle, Phone, Search } from 'lucide-react';
+import { SITE, SITE_URL, buildWhatsAppUrl } from '../config/site.js';
 import { GUIDES } from '../data/guides.js';
 import { getServiceBySlug } from '../data/services.js';
 import { RouteLink } from '../context/RouterContext.jsx';
@@ -33,6 +33,7 @@ function Crumbs({ guide }) {
 export function GuidesPage() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
+  const destination = findDestination(query);
   const matches = findGuides(query, category);
   const groups = query.trim() ? ['תוצאות החיפוש'] : categories;
   const clear = () => { setQuery(''); setCategory(''); };
@@ -57,7 +58,12 @@ export function GuidesPage() {
             matches.length === 1 ? 'נמצא מדריך אחד' : `${matches.length} מדריכים`}</span>
           {(query || category) && <button type="button" onClick={clear}>ניקוי החיפוש והסינון</button>}
         </div>
-        {!matches.length && <p>נסו מילה כמו ״שלט״ או ״קפיץ״, או <RouteLink to="/guides/#contact">תארו לעדן מה קרה</RouteLink>.</p>}
+        {destination && <RouteLink to={destination.path} className="search-destination">
+          <span>לתיאום שירות עם עדן</span>
+          <strong>{destination.shortTitle || destination.title}</strong>
+          <ArrowLeft aria-hidden="true" size={20} />
+        </RouteLink>}
+        {!matches.length && !destination && <p>נסו מילה כמו ״שלט״ או ״קפיץ״, או <RouteLink to="/guides/#contact">תארו לעדן מה קרה</RouteLink>.</p>}
       </div>
     </section>
     <div className="container library">
@@ -77,6 +83,29 @@ export function GuidesPage() {
   </>;
 }
 
+function GuideNotes({ guide }) {
+  const [status, setStatus] = useState('');
+  const copy = async () => {
+    const text = [
+      guide.title, guide.directAnswer, guide.caption,
+      ...guide.rows.map(([label, detail]) => [label, detail].join(' | ')),
+      ...guide.keyPoints, SITE.brandName, SITE_URL + guide.path,
+    ].join('\n\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus('הרשימה הועתקה. אפשר להדביק אותה בפתקים או בוואטסאפ.');
+    } catch {
+      setStatus('אפשר לסמן את הטקסט בטבלה ולהעתיק אותו ידנית.');
+    }
+  };
+  return <div className="guide-copy">
+    <button type="button" className="btn btn-outline" onClick={copy}>
+      <Copy size={17} aria-hidden="true" />העתקת הרשימה
+    </button>
+    <span role="status">{status}</span>
+  </div>;
+}
+
 export function GuidePage({ guide, modified }) {
   const service = getServiceBySlug(guide.service);
   return <>
@@ -86,7 +115,7 @@ export function GuidePage({ guide, modified }) {
           <Crumbs guide={guide} />
           <h1>{guide.title}</h1>
           <p className="guide-lead">{guide.directAnswer}</p>
-          <p>{SITE.brandName} · עדכון אחרון <time style={{ marginInline: 4 }} dir="ltr" dateTime={modified}>{modified.split('-').reverse().join('.')}</time></p>
+          <p className="guide-byline">{SITE.brandName} · עדכון אחרון <time style={{ marginInline: 4 }} dir="ltr" dateTime={modified}>{modified.split('-').reverse().join('.')}</time> · <a href="#guide-sources">מקורות מקצועיים</a></p>
         </div>
       </header>
       <div className="container reading guide-detail">
@@ -94,6 +123,7 @@ export function GuidePage({ guide, modified }) {
           <caption>{guide.caption}</caption>
           <tbody>{guide.rows.map(([label, text]) => <tr key={label}><th scope="row">{label}</th><td>{text}</td></tr>)}</tbody>
         </table>
+        {guide.category !== 'תקלות' && <GuideNotes guide={guide} />}
         {guide.keyPoints.map(point => <p key={point}>{point}</p>)}
         <div className="guide-contact">
           <h2><RouteLink to={service.path}>{service.shortTitle}</RouteLink></h2>
@@ -106,10 +136,10 @@ export function GuidePage({ guide, modified }) {
             </a>
           </div>
         </div>
-        <h2>מקורות ומידע נוסף</h2>
+        <h2 id="guide-sources">מקורות ומידע נוסף</h2>
         <ul className="guide-points">{guide.sources.map(([label, url]) =>
           <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul>
-        <GuideLinks slugs={[guide.next]} title="מדריך נוסף בנושא" />
+        <GuideLinks slugs={[guide.next, guide.related]} title="מדריכים להמשך" />
         <RouteLink to="/guides/">כל המדריכים</RouteLink>
       </div>
     </article>
